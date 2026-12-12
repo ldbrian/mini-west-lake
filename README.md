@@ -26,12 +26,30 @@
 
 ## 运行
 
-零依赖，无需 `npm install`。需要一个 Node 18+：
+零依赖，无需 `npm install`，需要 Node 18+：
 
 ```bash
-E:/SmartThing/.runtime/node/node.exe serve.js
+node serve.js
 # 浏览器打开 http://127.0.0.1:4173
 ```
+
+`serve.js` 只做静态文件 + 两个本地写回接口（`/api/calibration`、`/api/lab-overrides`），
+没有框架也没有打包器。| 页面 | 说明 |
+| --- | --- |
+| `index.html` | 正式矢量地图（四档语义缩放、图层、地标） |
+| `lab.html` | 微缩视觉实验页：全湖岸带、六分区植被、苏堤六桥、环湖三路（视角 7 全湖 / 8 苏堤） |
+| `lab2.html` | 实验页第二版（同一套相机与场景，用于 A/B 对照） |
+| `calib.html` | 坐标校准页：拖道路控制点 / 地标框 / 自定义点位，保存写回 `src/data/lab-overrides.json` |
+
+### 关于底图
+
+`assets/basemap/` 下的栅格是 **OSM 衍生底图（© OpenStreetMap contributors, ODbL）**，
+在本项目里只作「几何提取源 + 本地校准基准」，不作为产品底图。按《测绘法》与地图审核要求，
+境外地图数据不能作为国内地图产品的底图对外发布，因此**底图不随本仓库分发**（见 `.gitignore`）。
+
+缺少底图时项目照常运行：矢量地图、实验页、校准页都不依赖它，只有 index.html 里
+「底图参考」图层会加载失败（该图层默认关闭）。要恢复校准对照，把自己的底图按
+`docs/BASEMAP_INTEGRATION.md` 的投影约定放回 `assets/basemap/` 即可。
 
 ## 操作
 
@@ -61,9 +79,12 @@ http://127.0.0.1:4173/?level=3&season=autumn&weather=rainy&time=night
 ## 目录结构
 
 ```
-E:/Westlake/
+.
 ├── index.html              页面骨架与 UI 面板
 ├── styles.css              主题变量 + 图层样式 + 响应式
+├── lab.html                微缩视觉实验页（全湖铺填 / 六桥 / 环湖三路）
+├── lab2.html               实验页第二版（A/B 对照）
+├── calib.html              坐标校准页（拖点改位置，保存写回）
 ├── sample.html             高完成度视觉样板（纸上湖山方向）
 ├── sample.css / sample.js  样板样式与程序化矢量场景
 ├── serve.js                零依赖静态服务器
