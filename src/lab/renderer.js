@@ -724,6 +724,23 @@ export class MiniRenderer {
       if (r) items.push({ name: '阮公墩', at: [r.centroid[0], r.centroid[1] - 26] });
       if (gs) items.push({ name: '孤山', at: [gs.centroid[0] + 100, gs.centroid[1] + 40] });
       items.push({ name: '苏堤', at: [-1050, 250] });
+      // 断桥：名字贴桥中段、偏向湖面一侧，位置由桥两端算，不写死坐标
+      const dq = (s.buildings || []).find((b) => b.id === 'duanqiao');
+      if (dq?.bridgeEnds?.length === 2) {
+        const [p0, p1] = dq.bridgeEnds;
+        const dx = p1[0] - p0[0];
+        const dy = p1[1] - p0[1];
+        const len = Math.hypot(dx, dy) || 1;
+        // 两条法线取 y 为正（朝南、朝外西湖）的那条，避开岸上的北山街路面
+        let nx = -dy / len;
+        let ny = dx / len;
+        if (ny < 0) { nx = -nx; ny = -ny; }
+        const off = 19;
+        items.push({
+          name: '断桥',
+          at: [(p0[0] + p1[0]) / 2 + nx * off, (p0[1] + p1[1]) / 2 + ny * off],
+        });
+      }
       // 三条环湖道路的标签跟着道路中线走，并沿路向旋转
       (s.roads || []).forEach((rd) => items.push({
         name: rd.name, at: [rd.label.x, rd.label.y], angle: rd.label.angle,
