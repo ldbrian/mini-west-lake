@@ -29,6 +29,7 @@
 | `docs/lab-shots-roads/road-nanshan.png` | 南山路 | 1.10 px/m | 东岸—南岸转弯、南段接花港 |
 | `docs/lab-shots-roads/road-yangongdi.png` | 杨公堤 | 1.10 px/m | 西岸堤路、窄堤肩与路面 |
 | `docs/lab-shots-roads/ygd-default-west.png` | 杨公堤中北段 | 0.95 px/m | 曲院风荷西侧贴岸段（二次修后） |
+| `docs/lab-shots-roads/ygd-west-full.png` | 西岸全段 | 0.42 px/m | 杨公堤整条线形：北口接北山街、南口接南山路，全程无折返 |
 | `docs/lab-shots-roads/ygd-default-full.png` | 全湖 | 0.20 px/m | 环湖路网闭合（北山街→杨公堤→南山路） |
 | `docs/lab-shots-roads/ygd-south.png` | 杨公堤南口 | 0.85 px/m | 与南山路 T 形路口 |
 | `docs/lab-shots-roads/calib-final.png` | 校准页 | 0.20 px/m | 道路控制点、地标虚线框、右侧检查器 |
