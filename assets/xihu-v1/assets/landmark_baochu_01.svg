@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" width="256" height="512">
+<!-- 保俶塔 · 八面七层实心砖塔无塔檐 · 第七层圆形素身 · 铁塔刹 · 竖立立牌正对屏幕不旋转 · 锚点(128,504)塔基底面中心 · 建议 scale_ref 3.0（实高 45.3 m） · 光源左上 -->
+<path class="stone-mid" fill="#B9B3A6" d="M58 504 L62 490 L194 490 L198 504 Z"/>
+<path class="stone-dark" fill="#8A8478" d="M150 504 L152 490 L194 490 L198 504 Z"/>
+<rect class="stone-light" fill="#D8D2C4" x="56.0" y="486.0" width="144.0" height="6.0" rx="2"/>
+<path class="stone-mid" fill="#B9B3A6" d="M80 486 L82 476 L174 476 L176 486 Z"/>
+<rect class="stone-light" fill="#D8D2C4" x="78.0" y="472.0" width="100.0" height="6.0" rx="2"/>
+<path class="brick-l" fill="#C9B48E" d="M100.3 472.0 L116.5 472.0 L117.1 428.0 L101.7 428.0 Z"/>
+<path class="brick-m" fill="#B09A74" d="M116.5 472.0 L139.5 472.0 L138.9 428.0 L117.1 428.0 Z"/>
+<path class="brick-r" fill="#8E7955" d="M139.5 472.0 L155.7 472.0 L154.3 428.0 L138.9 428.0 Z"/>
+<rect class="ledge" fill="#D6C6A3" x="99.4" y="440.3" width="3.2" height="18.5" rx="1.5"/>
+<rect class="ledge" fill="#D6C6A3" x="115.2" y="440.3" width="3.2" height="18.5" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="137.6" y="440.3" width="3.2" height="18.5" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="153.4" y="440.3" width="3.2" height="18.5" rx="1.5"/>
+<rect class="win" fill="#5A4A36" x="120.5" y="442.1" width="15.0" height="14.1" rx="1"/>
+<rect class="ledge" fill="#D6C6A3" x="98.7" y="427.0" width="58.5" height="4.0" rx="1"/>
+<rect class="ledge-shade" fill="#9A8562" x="98.7" y="430.0" width="58.5" height="1.5" rx="0"/>
+<path class="brick-l" fill="#C9B48E" d="M101.7 428.0 L117.1 428.0 L117.7 386.0 L103.2 386.0 Z"/>
+<path class="brick-m" fill="#B09A74" d="M117.1 428.0 L138.9 428.0 L138.3 386.0 L117.7 386.0 Z"/>
+<path class="brick-r" fill="#8E7955" d="M138.9 428.0 L154.3 428.0 L152.8 386.0 L138.3 386.0 Z"/>
+<rect class="ledge" fill="#D6C6A3" x="100.9" y="397.8" width="3.2" height="17.6" rx="1.5"/>
+<rect class="ledge" fill="#D6C6A3" x="115.8" y="397.8" width="3.2" height="17.6" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="137.0" y="397.8" width="3.2" height="17.6" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="151.9" y="397.8" width="3.2" height="17.6" rx="1.5"/>
+<rect class="win" fill="#5A4A36" x="120.9" y="399.4" width="14.2" height="13.4" rx="1"/>
+<rect class="ledge" fill="#D6C6A3" x="100.2" y="385.0" width="55.6" height="4.0" rx="1"/>
+<rect class="ledge-shade" fill="#9A8562" x="100.2" y="388.0" width="55.6" height="1.5" rx="0"/>
+<path class="brick-l" fill="#C9B48E" d="M103.2 386.0 L117.7 386.0 L118.3 346.0 L104.6 346.0 Z"/>
+<path class="brick-m" fill="#B09A74" d="M117.7 386.0 L138.3 386.0 L137.7 346.0 L118.3 346.0 Z"/>
+<path class="brick-r" fill="#8E7955" d="M138.3 386.0 L152.8 386.0 L151.4 346.0 L137.7 346.0 Z"/>
+<rect class="ledge" fill="#D6C6A3" x="102.3" y="357.2" width="3.2" height="16.8" rx="1.5"/>
+<rect class="ledge" fill="#D6C6A3" x="116.4" y="357.2" width="3.2" height="16.8" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="136.4" y="357.2" width="3.2" height="16.8" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="150.5" y="357.2" width="3.2" height="16.8" rx="1.5"/>
+<rect class="win" fill="#5A4A36" x="121.3" y="358.8" width="13.4" height="12.8" rx="1"/>
+<rect class="ledge" fill="#D6C6A3" x="101.6" y="345.0" width="52.7" height="4.0" rx="1"/>
+<rect class="ledge-shade" fill="#9A8562" x="101.6" y="348.0" width="52.7" height="1.5" rx="0"/>
+<path class="brick-l" fill="#C9B48E" d="M104.6 346.0 L118.3 346.0 L118.9 308.0 L106.1 308.0 Z"/>
+<path class="brick-m" fill="#B09A74" d="M118.3 346.0 L137.7 346.0 L137.1 308.0 L118.9 308.0 Z"/>
+<path class="brick-r" fill="#8E7955" d="M137.7 346.0 L151.4 346.0 L149.9 308.0 L137.1 308.0 Z"/>
+<rect class="ledge" fill="#D6C6A3" x="103.8" y="318.6" width="3.2" height="16.0" rx="1.5"/>
+<rect class="ledge" fill="#D6C6A3" x="117.0" y="318.6" width="3.2" height="16.0" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="135.8" y="318.6" width="3.2" height="16.0" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="149.0" y="318.6" width="3.2" height="16.0" rx="1.5"/>
+<rect class="win" fill="#5A4A36" x="121.7" y="320.2" width="12.6" height="12.2" rx="1"/>
+<rect class="ledge" fill="#D6C6A3" x="103.1" y="307.0" width="49.8" height="4.0" rx="1"/>
+<rect class="ledge-shade" fill="#9A8562" x="103.1" y="310.0" width="49.8" height="1.5" rx="0"/>
+<path class="brick-l" fill="#C9B48E" d="M106.1 308.0 L118.9 308.0 L119.5 272.0 L107.5 272.0 Z"/>
+<path class="brick-m" fill="#B09A74" d="M118.9 308.0 L137.1 308.0 L136.5 272.0 L119.5 272.0 Z"/>
+<path class="brick-r" fill="#8E7955" d="M137.1 308.0 L149.9 308.0 L148.5 272.0 L136.5 272.0 Z"/>
+<rect class="ledge" fill="#D6C6A3" x="105.2" y="282.1" width="3.2" height="15.1" rx="1.5"/>
+<rect class="ledge" fill="#D6C6A3" x="117.6" y="282.1" width="3.2" height="15.1" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="135.2" y="282.1" width="3.2" height="15.1" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="147.6" y="282.1" width="3.2" height="15.1" rx="1.5"/>
+<rect class="win" fill="#5A4A36" x="122.1" y="283.5" width="11.9" height="11.5" rx="1"/>
+<rect class="ledge" fill="#D6C6A3" x="104.5" y="271.0" width="46.9" height="4.0" rx="1"/>
+<rect class="ledge-shade" fill="#9A8562" x="104.5" y="274.0" width="46.9" height="1.5" rx="0"/>
+<path class="brick-l" fill="#C9B48E" d="M107.5 272.0 L119.5 272.0 L120.1 238.0 L109.0 238.0 Z"/>
+<path class="brick-m" fill="#B09A74" d="M119.5 272.0 L136.5 272.0 L135.9 238.0 L120.1 238.0 Z"/>
+<path class="brick-r" fill="#8E7955" d="M136.5 272.0 L148.5 272.0 L147.0 238.0 L135.9 238.0 Z"/>
+<rect class="ledge" fill="#D6C6A3" x="106.7" y="247.5" width="3.2" height="14.3" rx="1.5"/>
+<rect class="ledge" fill="#D6C6A3" x="118.2" y="247.5" width="3.2" height="14.3" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="134.6" y="247.5" width="3.2" height="14.3" rx="1.5"/>
+<rect class="ledge-shade" fill="#9A8562" x="146.1" y="247.5" width="3.2" height="14.3" rx="1.5"/>
+<rect class="win" fill="#5A4A36" x="122.5" y="248.9" width="11.1" height="10.9" rx="1"/>
+<rect class="ledge" fill="#D6C6A3" x="106.0" y="237.0" width="44.0" height="4.0" rx="1"/>
+<rect class="ledge-shade" fill="#9A8562" x="106.0" y="240.0" width="44.0" height="1.5" rx="0"/>
+<path class="brick-m" fill="#B09A74" d="M109.1 238 L111.8 208 L144.2 208 L146.9 238 Z"/>
+<path class="brick-l" fill="#C9B48E" d="M109.1 238 L111.8 208 L124.2 208 L122.9 238 Z"/>
+<path class="brick-r" fill="#8E7955" d="M136.2 238 L134.7 208 L144.2 208 L146.9 238 Z"/>
+<ellipse class="iron" fill="#3E3B37" cx="128.0" cy="205.0" rx="16.0" ry="5.0"/>
+<path class="iron-hi" fill="#5F5A53" d="M113 204 Q128 188 143 204 Z"/>
+<rect class="iron" fill="#3E3B37" x="125.5" y="90.0" width="5.0" height="104.0" rx="2"/>
+<ellipse class="iron-hi" fill="#5F5A53" cx="128.0" cy="178.0" rx="10.0" ry="3.2"/>
+<ellipse class="iron" fill="#3E3B37" cx="128.0" cy="165.0" rx="9.1" ry="3.2"/>
+<ellipse class="iron-hi" fill="#5F5A53" cx="128.0" cy="152.0" rx="8.2" ry="3.2"/>
+<ellipse class="iron" fill="#3E3B37" cx="128.0" cy="139.0" rx="7.3" ry="3.2"/>
+<ellipse class="iron-hi" fill="#5F5A53" cx="128.0" cy="126.0" rx="6.4" ry="3.2"/>
+<path class="iron" fill="#3E3B37" d="M116 110 L140 110 L134 104 L122 104 Z"/>
+<ellipse class="iron-hi" fill="#5F5A53" cx="128.0" cy="98.0" rx="4.5" ry="4.5"/>
+<ellipse class="iron" fill="#3E3B37" cx="128.0" cy="88.0" rx="3.0" ry="3.0"/>
+</svg>

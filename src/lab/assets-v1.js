@@ -1,5 +1,5 @@
 /**
- * 微缩西湖 · 新资产包 V1（baidi-d，含 v4 桥台引坡）加载器
+ * 微缩西湖 · 新资产包 V1（wave2-f：第二波地标 + v4 桥台引坡）加载器
  * ------------------------------------------------------------------
  * 只做「素材注册 / 取源」这一层，不碰地形 / 水面 / 场景生成。
  *
@@ -21,7 +21,7 @@ import { rng } from './sprites.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
-/** 最新包（baidi-c 含之前全部资产 + 白堤桥/桃/碑亭） */
+/** 最新包（wave2-f：含之前全部资产 + 雷峰塔/保俶塔/御书楼/观景平台） */
 const BASE = 'assets/xihu-v1/assets/';
 
 /** V0.1 里普通乔木的世界基准高度（米）。见 README / 报告里的换算。 */
@@ -40,6 +40,10 @@ const TINT_CLASSES = [
   'base-dark', 'base-mid', 'base-light', 'stele', 'stele-shade', 'text',
   'pillar', 'pillar-shade', 'beam',
   'roof-dark', 'roof-mid', 'roof-light', 'roof-hi',
+  // wave2-f：雷峰塔 / 保俶塔 / 御书楼 / 观景平台
+  'col', 'col-shade', 'gold', 'gold-hi', 'wall', 'wall-l', 'wall-m', 'wall-r', 'win',
+  'brick-l', 'brick-m', 'brick-r', 'iron', 'iron-hi', 'ledge', 'ledge-shade',
+  'lattice', 'lattice-shade', 'plaque', 'post',
 ];
 
 /** 色相微调分组：叶子/花可以偏，石头和水只做很轻的明度变化 */
@@ -59,6 +63,12 @@ const TINT_GROUP = new Map([
   ['stele', 'stone'], ['stele-shade', 'stone'],
   ['roof-dark', 'stone'], ['roof-mid', 'stone'], ['roof-light', 'stone'], ['roof-hi', 'stone'],
   ['pillar', 'trunk'], ['pillar-shade', 'trunk'], ['beam', 'trunk'],
+  // wave2-f：塔身砖石只动明度；金饰、匾额、窗棂跟石头同组（幅度小，不会变彩）
+  ['col', 'stone'], ['col-shade', 'stone'], ['gold', 'stone'], ['gold-hi', 'stone'],
+  ['wall', 'stone'], ['wall-l', 'stone'], ['wall-m', 'stone'], ['wall-r', 'stone'],
+  ['win', 'stone'], ['brick-l', 'stone'], ['brick-m', 'stone'], ['brick-r', 'stone'],
+  ['iron', 'stone'], ['iron-hi', 'stone'], ['ledge', 'stone'], ['ledge-shade', 'stone'],
+  ['lattice', 'stone'], ['lattice-shade', 'stone'], ['plaque', 'stone'], ['post', 'stone'],
 ]);
 
 const FAMILY_FILES = {
@@ -82,6 +92,11 @@ const SINGLE_FILES = {
   wangshan: 'bridge_sudi_wangshan_01.svg',
   suolan: 'bridge_sudi_suolan_01.svg',
   yingbo: 'bridge_sudi_yingbo_01.svg',
+  // wave2-f：第二波地标（雷峰塔 / 保俶塔 / 平湖秋月御书楼 + 观景平台）
+  leifeng: 'landmark_leifeng_01.svg',
+  baochu: 'landmark_baochu_01.svg',
+  yushulou: 'landmark_pinghu_yushulou_01.svg',
+  platform: 'landmark_pinghu_platform_01.svg',
 };
 
 /** assets.json 里的条目名（注册表按它取 scale_ref / anchor / size / ends） */
@@ -104,6 +119,10 @@ const ENTRY_NAMES = {
   wangshan: 'bridge_sudi_wangshan_01',
   suolan: 'bridge_sudi_suolan_01',
   yingbo: 'bridge_sudi_yingbo_01',
+  leifeng: 'landmark_leifeng_01',
+  baochu: 'landmark_baochu_01',
+  yushulou: 'landmark_pinghu_yushulou_01',
+  platform: 'landmark_pinghu_platform_01',
 };
 
 /** 清单读不到时的兜底，数值与 baidi-d (v4 桥) assets.json 一致 */
@@ -137,6 +156,13 @@ const FALLBACK_META = {
     ends: [[31.6, 17.6], [99.4, 185.4]], endWidthPx: 51, deckHeightPx: 18, version: 'v4' },
   yingbo: { w: 118, h: 189, ax: 58.7, ay: 101.6, scaleRef: null,
     ends: [[31.8, 17.1], [85.6, 157.2]], endWidthPx: 51, deckHeightPx: 18, version: 'v4' },
+  // wave2-f：三座竖立立牌 + 一片贴水平台
+  leifeng: { w: 256, h: 512, ax: 128, ay: 504, scaleRef: 4.0 },
+  baochu: { w: 256, h: 512, ax: 128, ay: 504, scaleRef: 3.0 },
+  yushulou: { w: 320, h: 320, ax: 160, ay: 312, scaleRef: 1.6 },
+  // 平台不读 scale_ref：ends（北边两角）对到世界的平台北沿，两点距离定标
+  platform: { w: 91, h: 73, ax: 45.3, ay: 29.2, scaleRef: null,
+    ends: [[8, 14.8], [82.6, 14.8]], bearing: 90, deckHeightPx: 18 },
 };
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -197,6 +223,8 @@ function metaFromManifest(manifest, key) {
     base.ends = entry.ends.map((p) => [Number(p[0]), Number(p[1])]);
   }
   if (typeof entry.bearing === 'number') base.bearing = entry.bearing;
+  // 清单里写的地面尺寸（米），目前只有平湖秋月平台用；仅作记录，不参与定标
+  if (Array.isArray(entry.size_m)) base.sizeM = entry.size_m.map(Number);
   // v4 桥台：外端宽 / 桥面高（源图像素）与版本号，只有清单里写了才带上
   if (typeof entry.end_width_px === 'number') base.endWidthPx = entry.end_width_px;
   if (typeof entry.deck_height_px === 'number') base.deckHeightPx = entry.deck_height_px;

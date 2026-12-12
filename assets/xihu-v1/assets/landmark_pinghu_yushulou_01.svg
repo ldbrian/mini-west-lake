@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+<!-- landmark_pinghu_yushulou_01 · 平湖秋月御书楼 · 重檐歇山两层 · 坐北朝南正面朝屏幕 · 竖立立牌不旋转 · 锚点(160,312)台基底面中心 · 建议 scale_ref 1.6 · 光源左上 -->
+<path class="base-mid" fill="#B9B3A6" d="M30 312 L34 290 L286 290 L290 312 Z"/>
+<path class="base-dark" fill="#8A8478" d="M210 312 L212 290 L286 290 L290 312 Z"/>
+<rect class="base-light" fill="#D8D2C4" x="26.0" y="284.0" width="268.0" height="8.0" rx="2"/>
+<rect class="base-dark" fill="#8A8478" x="44.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="62.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="80.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="98.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="116.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="134.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="152.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="170.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="188.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="206.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="224.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="242.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="260.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="278.0" y="300.0" width="11.0" height="1.4" rx="0"/>
+<rect class="wall" fill="#EDE6D6" x="96.0" y="230.0" width="128.0" height="54.0" rx="0"/>
+<rect class="lattice" fill="#6B4A33" x="100.0" y="238.0" width="24.0" height="42.0" rx="1"/>
+<rect class="lattice-shade" fill="#4E3524" x="104.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="110.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="116.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice" fill="#6B4A33" x="136.0" y="238.0" width="48.0" height="42.0" rx="1"/>
+<rect class="lattice-shade" fill="#4E3524" x="140.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="146.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="152.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="158.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="164.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="170.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="176.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice" fill="#6B4A33" x="200.0" y="238.0" width="20.0" height="42.0" rx="1"/>
+<rect class="lattice-shade" fill="#4E3524" x="204.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="210.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="216.0" y="240.0" width="1.0" height="38.0" rx="0"/>
+<rect class="pillar" fill="#9C3B2E" x="48.0" y="222.0" width="8.0" height="62.0" rx="1"/>
+<rect class="pillar" fill="#9C3B2E" x="88.0" y="222.0" width="8.0" height="62.0" rx="1"/>
+<rect class="pillar" fill="#9C3B2E" x="124.0" y="222.0" width="8.0" height="62.0" rx="1"/>
+<rect class="pillar-shade" fill="#7A2C22" x="188.0" y="222.0" width="8.0" height="62.0" rx="1"/>
+<rect class="pillar-shade" fill="#7A2C22" x="224.0" y="222.0" width="8.0" height="62.0" rx="1"/>
+<rect class="pillar-shade" fill="#7A2C22" x="264.0" y="222.0" width="8.0" height="62.0" rx="1"/>
+<rect class="beam" fill="#5D6B5E" x="44.0" y="216.0" width="232.0" height="8.0" rx="1"/>
+<rect class="pillar" fill="#9C3B2E" x="44.0" y="224.0" width="232.0" height="3.0" rx="0"/>
+<path class="roof-dark" fill="#3E4447" d="M22 208 C38 210 46 206 56 198 L264 198 C274 206 282 210 298 208 C280 220 224.0 222 160 222 C96.0 222 40 220 22 208 Z"/>
+<path class="roof-mid" fill="#5A6266" d="M28 206 C42 206 50 200 62 190 L258 190 C270 200 278 206 292 206 C224.0 216 96.0 216 28 206 Z"/>
+<path class="roof-light" fill="#7D878B" d="M28 206 C42 206 50 200 62 190 L160 190 L160 216 C96.0 216 28 206 28 206 Z"/>
+<rect class="roof-dark" fill="#3E4447" x="38.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="47.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="56.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="65.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="74.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="83.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="92.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="101.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="110.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="119.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="128.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="137.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="146.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="155.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="164.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="173.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="182.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="191.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="200.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="209.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="218.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="227.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="236.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="245.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="254.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="263.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="272.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="281.0" y="202.0" width="1.3" height="10.0" rx="0"/>
+<path class="roof-hi" fill="#A8B1B4" d="M28 206 C42 206 50 200 62 190 L66 190 C52 202 42 208 34 208Z"/>
+<rect class="wall" fill="#EDE6D6" x="104.0" y="146.0" width="112.0" height="46.0" rx="0"/>
+<rect class="lattice" fill="#6B4A33" x="108.0" y="154.0" width="26.0" height="34.0" rx="1"/>
+<rect class="lattice-shade" fill="#4E3524" x="112.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="118.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="124.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="130.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice" fill="#6B4A33" x="140.0" y="154.0" width="40.0" height="34.0" rx="1"/>
+<rect class="lattice-shade" fill="#4E3524" x="144.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="150.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="156.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="162.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="168.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="174.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice" fill="#6B4A33" x="186.0" y="154.0" width="26.0" height="34.0" rx="1"/>
+<rect class="lattice-shade" fill="#4E3524" x="190.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="196.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="202.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="lattice-shade" fill="#4E3524" x="208.0" y="156.0" width="1.0" height="30.0" rx="0"/>
+<rect class="pillar" fill="#9C3B2E" x="96.5" y="146.0" width="7.0" height="46.0" rx="1"/>
+<rect class="pillar" fill="#9C3B2E" x="132.5" y="146.0" width="7.0" height="46.0" rx="1"/>
+<rect class="pillar-shade" fill="#7A2C22" x="180.5" y="146.0" width="7.0" height="46.0" rx="1"/>
+<rect class="pillar-shade" fill="#7A2C22" x="216.5" y="146.0" width="7.0" height="46.0" rx="1"/>
+<rect class="beam" fill="#5D6B5E" x="94.0" y="140.0" width="132.0" height="8.0" rx="1"/>
+<rect class="plaque" fill="#2F3A35" x="136.0" y="144.0" width="48.0" height="12.0" rx="1"/>
+<rect class="plaque-text" fill="#D9B862" x="142.0" y="147.0" width="6.0" height="6.0" rx="1"/>
+<rect class="plaque-text" fill="#D9B862" x="152.0" y="147.0" width="6.0" height="6.0" rx="1"/>
+<rect class="plaque-text" fill="#D9B862" x="162.0" y="147.0" width="6.0" height="6.0" rx="1"/>
+<rect class="plaque-text" fill="#D9B862" x="172.0" y="147.0" width="6.0" height="6.0" rx="1"/>
+<path class="roof-dark" fill="#3E4447" d="M54 130 C70 132 78 128 88 120 L232 120 C242 128 250 132 266 130 C248 144 208.0 146 160 146 C112.0 146 72 144 54 130 Z"/>
+<path class="roof-mid" fill="#5A6266" d="M60 128 C74 128 82 122 94 112 L226 112 C238 122 246 128 260 128 C208.0 140 112.0 140 60 128 Z"/>
+<path class="roof-light" fill="#7D878B" d="M60 128 C74 128 82 122 94 112 L160 112 L160 140 C112.0 140 60 128 60 128 Z"/>
+<rect class="roof-dark" fill="#3E4447" x="70.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="79.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="88.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="97.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="106.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="115.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="124.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="133.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="142.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="151.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="160.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="169.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="178.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="187.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="196.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="205.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="214.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="223.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="232.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="241.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="250.0" y="124.0" width="1.3" height="12.0" rx="0"/>
+<path class="roof-hi" fill="#A8B1B4" d="M60 128 C74 128 82 122 94 112 L98 112 C84 124 74 130 66 130Z"/>
+<path class="roof-dark" fill="#3E4447" d="M108 112 L124 82 L196 82 L212 112 Z"/>
+<path class="roof-mid" fill="#5A6266" d="M114 112 L128 86 L192 86 L206 112 Z"/>
+<path class="roof-light" fill="#7D878B" d="M114 112 L128 86 L160 86 L160 112 Z"/>
+<rect class="roof-dark" fill="#3E4447" x="120.0" y="77.0" width="80.0" height="7.0" rx="3"/>
+<rect class="roof-hi" fill="#A8B1B4" x="122.0" y="77.0" width="36.0" height="2.5" rx="1"/>
+<path class="roof-dark" fill="#3E4447" d="M122 80 C116 76 114 70 114 66 L122 74 Z"/>
+<path class="roof-dark" fill="#3E4447" d="M198 80 C204 76 206 70 206 66 L198 74 Z"/>
+</svg>

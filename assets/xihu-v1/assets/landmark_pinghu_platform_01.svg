@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91 73" width="91" height="73">
+<!-- landmark_pinghu_platform_01 · 贴水平台 · 按方位角 90° 投影 · 锚点 [45.3, 29.2] 北边中点水面 · ends 北边两角（桥面高） -->
+<path class="stone-mid" fill="#B5AFA2" d="M8.0 52.1 L82.6 52.1 L82.6 66.5 L8.0 66.5 Z"/>
+<path class="stone-dark" fill="#857F74" d="M8.0 14.8 L8.0 52.1 L8.0 66.5 L8.0 29.2 Z"/>
+<path class="deck" fill="#CFC8B8" d="M8.0 14.8 L82.6 14.8 L82.6 52.1 L8.0 52.1 Z"/>
+<path class="deck-shade" fill="#C2BBAA" d="M19.8 14.8 L21.0 14.8 L21.0 52.1 L19.8 52.1 Z"/>
+<path class="deck-shade" fill="#C2BBAA" d="M32.3 14.8 L33.5 14.8 L33.5 52.1 L32.3 52.1 Z"/>
+<path class="deck-shade" fill="#C2BBAA" d="M44.7 14.8 L45.9 14.8 L45.9 52.1 L44.7 52.1 Z"/>
+<path class="deck-shade" fill="#C2BBAA" d="M57.2 14.8 L58.4 14.8 L58.4 52.1 L57.2 52.1 Z"/>
+<path class="deck-shade" fill="#C2BBAA" d="M69.6 14.8 L70.8 14.8 L70.8 52.1 L69.6 52.1 Z"/>
+<path class="stone-light" fill="#D4CEC0" d="M8.0 52.1 L82.6 52.1 L82.6 55.3 L8.0 55.3 Z"/>
+<path class="rail" fill="#E4DFD3" d="M8.0 7.6 L8.0 44.9 L8.0 52.1 L8.0 14.8 Z"/>
+<path class="rail-shade" fill="#A9A396" d="M8.0 12.8 L8.0 50.1 L8.0 52.1 L8.0 14.8 Z"/>
+<rect class="post" fill="#F2EEE5" x="6.0" y="6.0" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="6.0" y="24.7" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="6.0" y="43.3" width="4.0" height="11.0" rx="1"/>
+<path class="rail" fill="#E4DFD3" d="M82.6 7.6 L82.6 44.9 L82.6 52.1 L82.6 14.8 Z"/>
+<path class="rail-shade" fill="#A9A396" d="M82.6 12.8 L82.6 50.1 L82.6 52.1 L82.6 14.8 Z"/>
+<rect class="post" fill="#F2EEE5" x="80.6" y="6.0" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="80.6" y="24.7" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="80.6" y="43.3" width="4.0" height="11.0" rx="1"/>
+<path class="rail" fill="#E4DFD3" d="M8.0 44.9 L82.6 44.9 L82.6 52.1 L8.0 52.1 Z"/>
+<path class="rail-shade" fill="#A9A396" d="M8.0 50.1 L82.6 50.1 L82.6 52.1 L8.0 52.1 Z"/>
+<rect class="post" fill="#F2EEE5" x="6.0" y="43.3" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="20.9" y="43.3" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="35.9" y="43.3" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="50.8" y="43.3" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="65.7" y="43.3" width="4.0" height="11.0" rx="1"/>
+<rect class="post" fill="#F2EEE5" x="80.6" y="43.3" width="4.0" height="11.0" rx="1"/>
+</svg>

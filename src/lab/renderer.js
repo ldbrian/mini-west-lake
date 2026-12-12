@@ -364,14 +364,23 @@ export class MiniRenderer {
     const g = el('g', { class: 'ml-placeholders' });
     this.placeholderNodes = [];
     (this.scene.placeholders || []).forEach((p) => {
+      // 已经有实物素材的地标：只保留名字，不再画灰框（灰框只表示「先占位等素材」）
       const grp = el('g', { class: 'ml-placeholder', 'data-id': p.id });
-      const rect = el('rect', {
-        x: r1(p.x - p.w / 2), y: r1(p.y - p.h / 2),
-        width: p.w, height: p.h, rx: 3,
+      let rect = null;
+      if (!p.filled) {
+        rect = el('rect', {
+          x: r1(p.x - p.w / 2), y: r1(p.y - p.h / 2),
+          width: p.w, height: p.h, rx: 3,
+        });
+      }
+      const t = el('text', {
+        x: r1(p.x),
+        y: r1(p.labelY != null ? p.labelY : p.y - p.h / 2 - 8),
+        'text-anchor': 'middle',
       });
-      const t = el('text', { x: r1(p.x), y: r1(p.y - p.h / 2 - 8), 'text-anchor': 'middle' });
       t.textContent = p.name;
-      grp.appendChild(rect); grp.appendChild(t);
+      if (rect) grp.appendChild(rect);
+      grp.appendChild(t);
       g.appendChild(grp);
       this.placeholderNodes.push({ grp, rect, t });
     });
@@ -676,7 +685,7 @@ export class MiniRenderer {
       }
       visible.push(item);
     });
-    const anchorY = (it) => it.y - (it.baseLift || 0);
+    const anchorY = (it) => it.y - (it.baseLift || 0) + (it.zBias || 0);
     visible.sort((a, b) => anchorY(a) - anchorY(b));
     const order = visible.map((it) => it.uid).join(',');
     if (order !== this.actorOrder) {
@@ -695,7 +704,7 @@ export class MiniRenderer {
     if (!this.placeholderNodes?.length) return;
     const px = 1 / this.camera.scale;
     this.placeholderNodes.forEach(({ rect, t }) => {
-      rect.setAttribute('stroke-width', (2.4 * px).toFixed(2));
+      if (rect) rect.setAttribute('stroke-width', (2.4 * px).toFixed(2));
       t.setAttribute('style', `font-size:${(12 * px).toFixed(2)}px;stroke-width:${(3 * px).toFixed(2)}px`);
     });
   }

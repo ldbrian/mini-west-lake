@@ -14,7 +14,7 @@ import { WATER_OSM } from '../data/geo-water-osm.js';
 import { CAUSEWAY_SHAPES } from '../data/causeway-shapes.js';
 import { SKELETON } from '../data/skeleton.js';
 import { lonlat, smoothPoints } from '../geo.js';
-import { ANCHORS, RELIEF, BAIDI, SUDI, ROADS, LANDMARK_SLOTS } from './config.js';
+import { ANCHORS, RELIEF, BAIDI, SUDI, ROADS, LANDMARK_SLOTS, LANDMARKS, PINGHU } from './config.js';
 import { rng, TREE_SPRITES, BUILDING_SPRITES } from './sprites.js';
 
 /**
@@ -1349,6 +1349,73 @@ function buildLandCover() {
 }
 
 let cached = null;
+
+/**
+ * 第二波地标（wave2-f）：三座竖立立牌 + 一片贴水平台。
+ *
+ *   - 立牌（雷峰塔 / 保俶塔 / 御书楼）：正对屏幕、不旋转，高度 = 38 × scale_ref，
+ *     x/y 就是台基底面中心（素材 anchor 在底边），和树用同一套落位规则。
+ *   - 平台：贴水物，按「ends 两点距离」定标（和桥同一套），北沿两角对到世界两角；
+ *     平台先画、楼后画（zBias 让它排在楼之前），否则平台北沿会横切楼的台基。
+ */
+function buildLandmarks(placeholders) {
+  const slot = (id) => placeholders.find((p) => p.id === id);
+  const resolve = (at) => {
+    if (Array.isArray(at)) return at;
+    if (at === 'pinghu-building') return [PINGHU.x, PINGHU.y];
+    if (at === 'pinghu-beiting') return PINGHU.beiting;
+    const p = slot(at);
+    return p ? [p.x, p.y] : null;
+  };
+  // 素材尺寸兜底（与 assets.json 一致）：渲染器建 actor 时要有 spriteDef，
+  // D 模式实际尺寸仍按 scale_ref 重算，这里只提供画布与锚点。
+  const DIMS = {
+    leifeng: { w: 256, h: 512, ax: 128, ay: 504 },
+    baochu: { w: 256, h: 512, ax: 128, ay: 504 },
+    yushulou: { w: 320, h: 320, ax: 160, ay: 312 },
+    beiting: { w: 256, h: 256, ax: 128, ay: 248 },
+    platform: { w: 91, h: 73, ax: 45.3, ay: 29.2 },
+  };
+
+  const list = [];
+  LANDMARKS.forEach((spec) => {
+    const at = resolve(spec.at);
+    if (!at) return;
+    list.push({
+      id: spec.id, name: spec.name,
+      sprite: spec.assetKind === 'beiting' ? 'pavilion' : 'landmark',
+      spriteDef: DIMS[spec.assetKind],
+      assetKind: spec.assetKind, assetScale: spec.scale ?? 1,
+      x: r1(at[0]), y: r1(at[1]), baseLift: 0, seed: spec.seed || 1,
+    });
+    // 已经有实物地标的占位框不再画灰框（灰框只留给还没出素材的地标）
+    const ph = Array.isArray(spec.at) ? null : slot(spec.at);
+    if (ph) ph.filled = true;
+    if (spec.at === 'pinghu-building') {
+      const pinghu = slot('pinghu');
+      // 平湖秋月的文保碑点在孤山内侧，离观景台 60 m；标签跟着楼走，别飘在树林上
+      if (pinghu) { pinghu.filled = true; pinghu.labelY = r1(PINGHU.y - 34); }
+    }
+  });
+
+  // 观景平台：北沿两角（东西向 24 m），南北进深 12 m 由素材自带
+  const half = PINGHU.width / 2;
+  list.push({
+    id: 'pinghu-platform', name: '平湖秋月观景平台',
+    sprite: 'platform', spriteDef: DIMS.platform,
+    bridge: true, platform: true, assetKind: 'platform',
+    x: r1(PINGHU.x), y: r1(PINGHU.y + PINGHU.depth / 2),
+    baseLift: 0, noShadow: true, seed: 89,
+    // 平台压在楼前，必须排在楼之前画
+    zBias: -PINGHU.depth - 8,
+    bridgeEnds: [
+      [r1(PINGHU.x - half), r1(PINGHU.y)],
+      [r1(PINGHU.x + half), r1(PINGHU.y)],
+    ],
+  });
+  return list;
+}
+
 export function buildScene(manifest = null) {
   if (cached) return cached;
   const placeholders = buildPlaceholders();
@@ -1370,7 +1437,8 @@ export function buildScene(manifest = null) {
   });
   const buildings = buildBuildings(islands)
     .concat(buildBaidiBuildings(causeways.baidi))
-    .concat(buildSudiBuildings(causeways.sudi));
+    .concat(buildSudiBuildings(causeways.sudi))
+    .concat(buildLandmarks(placeholders));
   cached = {
     islands, causeway, causeways: causeways.list, northBank, shore, placeholders, buildings, roads,
     // 水面 = 主湖 + 所有小水面（茅家埠/乌龟潭/浴鹄湾/金沙港…）。

@@ -210,3 +210,49 @@ export const LANDMARK_SLOTS = Object.freeze([
   { id: 'huagang', name: '花港观鱼', lonlat: [120.1373917, 30.2343861], w: 60, h: 48, source: '国务院文保碑' },
   { id: 'liulang', name: '柳浪闻莺', lonlat: [120.1530806, 30.2458083], w: 66, h: 52, source: '国务院文保碑' },
 ]);
+
+/**
+ * 第二波地标（wave2-f）。竖立立牌：正对屏幕、不旋转、按 scale_ref 定高。
+ * 位置全部用世界米（x 东、y 南），雷峰塔/保俶塔直接取同 id 的占位框中心。
+ *
+ * scale 是 scale_ref 上的额外倍率（默认 1 = 完全按 assets.json 的建议值），
+ * 觉得和树的比例不对就改这里，不用动素材包。
+ */
+export const LANDMARKS = Object.freeze([
+  { id: 'leifeng-tower', name: '雷峰塔', assetKind: 'leifeng', at: 'leifeng', scale: 1, seed: 71 },
+  { id: 'baochu-tower', name: '保俶塔', assetKind: 'baochu', at: 'baochu', scale: 1, seed: 73 },
+  /*
+   * 御书楼：assets.json 建议 scale_ref 1.6（= 38 × 1.6 = 60.8 m 宽高）。
+   * 但观景平台是「贴水物」，它的侧壁高度由素材自带比例决定：
+   * ends 定标后平台侧壁 = 4.63 m，正好等于陆地挤出 4.8 m——这是硬约束，
+   * 平台长边因此被锁死在 24 m。60.8 m 的楼坐在 24 m 的台上，两边各悬出
+   * 18 m，物理上不成立（比例对照见 docs/WAVE2_LANDMARKS.md）。
+   * 下面的 scale 是「在 scale_ref 之上再乘的倍率」：1.6 × 0.45 = 0.72，
+   * 即楼 ≈ 27.4 m 宽高；素材台基只占画布 81%，实际台基 ≈ 22.2 m，
+   * 正好落在 24 m 的平台内（檐口可挑出，台基不能悬空）。
+   */
+  { id: 'pinghu-yushulou', name: '平湖秋月御书楼', assetKind: 'yushulou', at: 'pinghu-building', scale: 0.45, seed: 79 },
+  { id: 'pinghu-beiting', name: '平湖秋月御碑亭', assetKind: 'beiting', at: 'pinghu-beiting', scale: 0.28, seed: 83 },
+]);
+
+/**
+ * 平湖秋月观景平台（贴水物，按方位角投影，不旋转）。
+ *
+ * 定标规则与桥一致：ends（素材 px 里的北边两角）对到世界的平台北沿两角，
+ * 两点距离算缩放，所以 width 就是平台真实长边。depth 只用于摆放/自检，
+ * 素材顶面本身是 24:12 的长宽比（74.6 × 37.3 px），改 width 会整体等比缩放。
+ *
+ * 位置依据（OSM 实测，见 docs/WAVE2_LANDMARKS.md）：
+ *   孤山东南岸在 x≈-333 处的水线 y≈-950；岸外有一段东西向、南伸入湖的
+ *   实地平台（x -345..-326，北沿 -936..-926，南端到 -907），就是平湖秋月的
+ *   观景台（OSM 把它当陆地画，没有单独的 pier/平台多边形）。
+ *   平台的北沿取 y=-922：压在这段实地靠南的一半，南沿 -910 正好到实地尖端、
+ *   再往南就是湖面，前壁（素材自带 4.63 m）落在水里。
+ */
+export const PINGHU = Object.freeze({
+  x: -333,          // 平台北沿中点（= 御书楼台基底面中心）
+  y: -922,
+  width: 24,        // 东西向长边；ends 两点距离就是它
+  depth: 12,        // 南北向进深（素材自带，仅记录/自检）
+  beiting: [-320, -963],  // 御碑亭：楼东侧岸边（岸线往东北斜，沿东 13 m、贴岸 2 m）
+});

@@ -184,6 +184,7 @@ http://127.0.0.1:4173/?level=3&season=autumn&weather=rainy&time=night
 20. **地标素材替换（v0.5 分层包）** — `assets/pack/landmarks-v05/` 18 张透明 PNG（3 地标 × S/M/L × @1x/@2x）；`assets/manifest.json` 的 `tiers` 描述尺寸/锚点/像素，`src/core/assets.js` 的 `contentOf(assetId, state, tier)` 按档取源，`renderer._syncLandmarks()` 按语义层选 S/M、聚焦选 L；焦点卡头图自动走 L 档。旧 WebP 留档但已无引用。
 21. **离散缩放与素材交叉淡化** — 见 [docs/ZOOM_TRANSITION.md](docs/ZOOM_TRANSITION.md)。`src/config.js` 集中四档倍率 / 边界 / safeArea / 淡化窗口；`camera.js` 分离 `level` 与连续 `scale`，松手对数吸附、一次最多跨一档、动画中断从当前画面重定向；`renderer._syncLandmarks()` 用 A/B 双槽按 40%–70% 窗口交叉淡化；交互合并滚轮、双击逐级、双指跟手，选中跨档保持。录屏 `docs/zoom-walkthrough.mp4`、帧率 `docs/zoom-perf.json`。
 22. **整图几何重建（实验页水面 / 岛屿 / 道路改用 OSM 矢量真值）** — 见 [docs/FULL_LAKE_FILL_REPORT.md 第 8 节](docs/FULL_LAKE_FILL_REPORT.md)。像素提取全图 IoU 仅 0.8942、含 0.27 km² 伪岛、主环东界凸出真实岸线 450 m，已退役；改由 `relation/2308774 西湖` 构建主湖 832 点 / 6.512 km²、24 岛、环湖四路 12.38 km；杨公堤用「闭环对折取中点」得到两条车道之间的真中线。合规边界见同文 §8.7。
+23. **第二波地标（wave2-f）** — 见 [docs/WAVE2_LANDMARKS.md](docs/WAVE2_LANDMARKS.md)。雷峰塔 152 m、保俶塔 114 m、平湖秋月御书楼 27.4 m 三座立牌 + 24×12 m 观景平台（ends 定标，侧壁 4.63 m = 陆地挤出）+ 复用断桥碑亭的御碑亭。御书楼从建议 1.6 收到 0.72 的原因、平台在 OSM 里的实测尺寸、四个灰框的世界坐标都在文中。
 
 > 西湖核心区骨架已由真实锚点（国务院文保碑坐标 + 腾讯位置服务 POI）约束，杭州疆域层与街区网格仍为示意。POI 的 `confidence` 已分级，入口/码头/上车点仍为 `low`，使用前请查看每条记录的 `meta`。详见 [坐标来源与精度说明](docs/GEO_DATA_SOURCE.md)。
 >

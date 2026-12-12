@@ -371,6 +371,84 @@
    "end_width_px": 51.0,
    "deck_height_px": 18.0,
    "note": "按 OSM 桥面步道长 27 m、方位 165° 生成（长度取步道线，未核实）；ends 对苏堤断口路面中线，两点距离算缩放，不旋转"
+  },
+  {
+   "name": "landmark_leifeng_01",
+   "area": "夕照山",
+   "category": "精品地标/雷峰塔",
+   "format": "svg",
+   "size": "viewBox 256x512",
+   "anchor": [
+    128,
+    504
+   ],
+   "scale_ref": 4.0,
+   "orientation": "竖立立牌，正对屏幕，不旋转（八角塔各向同形）",
+   "tint": "stone-*, wall-l/m/r, col*, win, gold*, roof-*",
+   "generator": "gen/pagoda.py leifeng",
+   "note": "八角五层楼阁塔，两层台基；scale_ref 4.0 为建议值（实高约 72 m，相对树压缩），放夕照山顶占位框中心"
+  },
+  {
+   "name": "landmark_baochu_01",
+   "area": "宝石山",
+   "category": "精品地标/保俶塔",
+   "format": "svg",
+   "size": "viewBox 256x512",
+   "anchor": [
+    128,
+    504
+   ],
+   "scale_ref": 3.0,
+   "orientation": "竖立立牌，正对屏幕，不旋转（八角塔各向同形）",
+   "tint": "stone-*, brick-l/m/r, ledge*, win, iron*",
+   "generator": "gen/pagoda.py baochu",
+   "note": "八面七层实心砖塔，无塔檐平座，第七层圆形素身，铁塔刹五重相轮（据杭州园文局资料）；scale_ref 3.0 建议值（实高 45.3 m）；放宝石山东端山脊"
+  },
+  {
+   "name": "landmark_pinghu_yushulou_01",
+   "area": "孤山东南角",
+   "category": "精品地标/平湖秋月御书楼",
+   "format": "svg",
+   "size": "viewBox 320x320",
+   "anchor": [
+    160,
+    312
+   ],
+   "scale_ref": 1.6,
+   "orientation": "竖立立牌，正对屏幕；实物坐北朝南，正面即朝屏幕一面，无需换立面",
+   "tint": "base-*, pillar*, beam, wall, lattice*, plaque*, roof-*",
+   "generator": "gen/yushulou.py",
+   "note": "重檐歇山两层，面阔三间外环檐廊；锚点放在平台北边中点（平台 anchor 处）"
+  },
+  {
+   "name": "landmark_pinghu_platform_01",
+   "area": "孤山东南角",
+   "category": "精品地标/平湖秋月观景平台",
+   "format": "svg",
+   "size": "viewBox 91x73",
+   "anchor": [
+    45.3,
+    29.2
+   ],
+   "ends": [
+    [
+     8.0,
+     14.8
+    ],
+    [
+     82.6,
+     14.8
+    ]
+   ],
+   "bearing": 90,
+   "size_m": [
+    24,
+    12
+   ],
+   "deck_height_px": 18,
+   "orientation": "贴水物，按方位角投影（长边东西向 90°，向南伸入湖面），不旋转",
+   "generator": "gen/platform.py",
+   "note": "尺寸 24×12 m 为假设未核实；ends 为北边两角（平台面高），用两点距离算缩放，对到御书楼南沿；平台面高与陆地挤出一致"
   }
  ],
  "scale_note": "scale_ref 指整幅 viewBox 高度对应的单位数（256px 高 = scale_ref × TREE_UNIT）"
