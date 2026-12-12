@@ -1,0 +1,10 @@
+{
+  "spec": "Asset Direction V1.0 · 资产接口草案 v0.1（Hark 提议，未经开发端确认）",
+  "view": "正对屏幕下方（南），不旋转 45°；竖立立牌，略带俯视；与 V0.1 地面正俯视北朝上 + 岛体向下挤出一致",
+  "light": "左上，亮面在左/上，暗面在右/下；资产不含接地投影，由程序画（参考：右下偏移的柔和椭圆）",
+  "assets": [
+    {"name":"tree_oak_01..03","category":"基础资产/乔木","format":"svg","size":"viewBox 256x256","anchor":[128,252],"scale_ref":1.0,"tint":"class: trunk, trunk-shade, leaf-dark, leaf-mid, leaf-light, leaf-hi（CSS 覆盖 fill）","reuse":true,"generator":"gen/oak.py <seed>"},
+    {"name":"tree_willow_01..03","category":"基础资产/柳树","format":"svg","size":"viewBox 256x256","anchor":[128,252],"scale_ref":1.0,"tint":"同上","reuse":true,"generator":"gen/willow.py <seed>"},
+    {"name":"landmark_huxinting_01","category":"精品地标","format":"png+webp","size":"2048x1829","anchor":"底边中心，距底 20px（台基底面）","scale_ref":1.6,"tint":false,"reuse":false,"note":"金黄琉璃瓦重檐四角亭；只含亭与台基，不含岛和水"}
+  ]
+}

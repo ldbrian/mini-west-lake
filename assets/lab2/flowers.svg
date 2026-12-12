@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="36" viewBox="0 0 48 36">
+<ellipse cx="26" cy="31" rx="15" ry="3.4" fill="#23454C" opacity="0.156"/>
+      <ellipse cx="24" cy="29" rx="16" ry="5" fill="#7FAE52" opacity=".9"/>
+      <path d="M32.3 24.6 Q30.8 19.6 32.3 15.6"
+      stroke="#6E9C48" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="32.3" cy="15.6" r="3.5" fill="#F0D36B"/><path d="M12.6 33.1 Q11.1 28.1 12.6 24.1"
+      stroke="#6E9C48" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="12.6" cy="24.1" r="2.7" fill="#F0D36B"/><path d="M11.4 24.1 Q9.9 19.1 11.4 15.1"
+      stroke="#6E9C48" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="11.4" cy="15.1" r="3.0" fill="#F0D36B"/><path d="M25.2 33.0 Q23.7 28.0 25.2 24.0"
+      stroke="#6E9C48" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="25.2" cy="24.0" r="3.0" fill="#F0D36B"/><path d="M32.7 25.0 Q31.2 20.0 32.7 16.0"
+      stroke="#6E9C48" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="32.7" cy="16.0" r="2.8" fill="#F0D36B"/><path d="M27.9 33.6 Q26.4 28.6 27.9 24.6"
+      stroke="#6E9C48" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="27.9" cy="24.6" r="3.1" fill="#F0D36B"/>
+</svg>

@@ -1,0 +1,1407 @@
+/* ==================================================================
+   西湖地图 · 底层框架原型
+   主题变量按 [季节 / 天气 / 昼夜] 组合切换，SVG 图形全部引用变量，
+   因此状态切换不复制任何地图数据。
+   ================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f4f2eb;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-solid: #ffffff;
+  --ink: #26353b;
+  --muted: #73848a;
+  --border: rgba(38, 53, 59, 0.13);
+  --accent: #c46648;
+  --line: #b9c4c0;
+
+  --land: #e8e6d8;
+  --water: #cfe2e4;
+  --shore: #7fa9ad;
+  --river: #9fc4cd;
+  --hill: #dbe4d1;
+  --hill-line: #b9c9ac;
+  --block: #e6e6de;
+  --block-line: #d2d4cb;
+  /* 道路两层：路肩勾轮廓、路面铺近白，单层细灰线在浅地/草坪上根本看不见 */
+  --road-fill: #ffffff;
+  --road-case: #bdb198;
+  --causeway-walk: #efe7d4;
+  --lawn: #dbe4d1;
+  --walk: #d2a98f;
+  --boat-line: #7ba8b5;
+
+  --foliage: #7fa37a;
+  --foliage-2: #96b98c;
+  /* 树冠高光：比主冠亮一档，只在树冠左上做一次，给平面符号一点体积 */
+  --foliage-3: #b5d3a8;
+  --trunk: #6b5845;
+  --wood: #bb9168;
+  --wood-dark: #8c6a49;
+  --stone: #b7b5a7;
+  --wall: #f0e7d8;
+  --roof: #a95d49;
+  --sail: #f7f3e9;
+  --water-line: #8fb8bd;
+  --shadow: #334846;
+  --lamp: #f0d79a;
+  --glow: #ffe9a8;
+
+  --poi-place: #5b7f86;
+  --poi-entrance: #c46648;
+  --poi-meeting: #b5894a;
+  --poi-pickup: #4c7fa8;
+  --poi-dock: #6f9a70;
+
+  --rain: #6f9fbd;
+  --snow: #ffffff;
+  --fog: #dfe8eb;
+
+  --panel-shadow: 0 10px 34px rgba(30, 50, 55, 0.11);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* ---------- 季节：只改植被与地表色调 ---------- */
+:root[data-season="summer"] {
+  --foliage: #5f8f5b;
+  --foliage-2: #7cab70;
+  --foliage-3: #9dc890;
+  --hill: #d3e2c7;
+}
+:root[data-season="autumn"] {
+  --foliage: #bd8246;
+  --foliage-2: #d4a45d;
+  --foliage-3: #e8c17c;
+  --hill: #e3d9bd;
+  --land: #eae3d2;
+  --road-fill: #fffdf6;
+  --road-case: #bbaa88;
+}
+:root[data-season="winter"] {
+  --foliage: #c2cdc6;
+  --foliage-2: #d6ded6;
+  --foliage-3: #e9efea;
+  --hill: #e2e6e2;
+  --water: #d8e5e7;
+  --land: #eaebe4;
+  --road-fill: #ffffff;
+  --road-case: #b9c2bd;
+}
+
+/* ---------- 昼夜：整套底色与墨色 ---------- */
+:root[data-time="dusk"] {
+  --paper: #e9ddd2;
+  --surface: rgba(255, 248, 240, 0.93);
+  --surface-solid: #fdf7f0;
+  --ink: #3d3230;
+  --muted: #7d6c66;
+  --border: rgba(61, 50, 48, 0.16);
+  --accent: #b25f42;
+  --land: #e0d7c9;
+  --water: #c6d2d2;
+  --hill: #cfcdb6;
+  --block: #dcd7cc;
+  --road-fill: #fff9ee;
+  --road-case: #b3a58f;
+  --foliage: #7b8a6a;
+  --foliage-2: #949c77;
+  --foliage-3: #afb791;
+  --panel-shadow: 0 10px 34px rgba(80, 50, 35, 0.16);
+}
+:root[data-time="night"] {
+  color-scheme: dark;
+  --paper: #111c22;
+  --surface: rgba(25, 39, 47, 0.92);
+  --surface-solid: #192730;
+  --ink: #dce9ec;
+  --muted: #90a6ac;
+  --border: rgba(220, 233, 236, 0.15);
+  --accent: #e08a68;
+  --line: #38535c;
+  --land: #182a30;
+  --water: #1c3b46;
+  --shore: #4a7c86;
+  --river: #2b5563;
+  --hill: #1d3029;
+  --hill-line: #2e4838;
+  --block: #21343b;
+  --block-line: #2a4148;
+  /* 夜间路要比地面略亮、路肩压深，才读得出「这是路」。
+     原先 fill #3d5259 与夜间地 #182a30 只差一档，中景下几乎糊在一起，
+     提亮到 #4c6670 后仍不发亮，但路边能认出来了 */
+  --road-fill: #4c6670;
+  --road-case: #132127;
+  --causeway-walk: #57493a;
+  --lawn: #1d3029;
+  --walk: #9c725b;
+  --boat-line: #5c94a3;
+  --foliage: #3e6b57;
+  --foliage-2: #4c7a60;
+  --foliage-3: #6d9c80;
+  --trunk: #5a4a3c;
+  --wood: #7a6249;
+  --wood-dark: #5e4c39;
+  --stone: #64767a;
+  --wall: #33484c;
+  --roof: #7e4b3d;
+  --sail: #c8d3d0;
+  --water-line: #477b86;
+  --shadow: #0b1519;
+  --lamp: #ffd98a;
+  --glow: #ffe9a8;
+  --poi-place: #7fb0b6;
+  --poi-entrance: #e08a68;
+  --poi-meeting: #d0a769;
+  --poi-pickup: #79b2d6;
+  --poi-dock: #8bbd8c;
+  --rain: #8fb8d0;
+  --snow: #f0f6f6;
+  --fog: #5c7a83;
+  --panel-shadow: 0 10px 34px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  transition: background-color 0.45s ease, color 0.45s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+#map.dragging { cursor: grabbing; }
+
+/* ================= SVG 图层 ================= */
+.layer { will-change: opacity; }
+.map-background { fill: var(--paper); }
+
+.landmark { cursor: pointer; transition: filter 0.3s ease; }
+.landmark:hover { filter: drop-shadow(0 0 6px var(--accent)); }
+.landmark.focused { filter: drop-shadow(0 0 10px var(--accent)); }
+.landmark-label.focused { fill: var(--accent); font-weight: 700; }
+.focus-ring {
+  stroke: var(--accent);
+  opacity: 0.85;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+  animation: focus-pulse 2.4s ease-in-out infinite;
+}
+@keyframes focus-pulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 0.35; } }
+
+.region-outline {
+  fill: var(--land);
+  stroke: var(--line);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.region-river {
+  fill: none;
+  stroke: var(--river);
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.85;
+  vector-effect: non-scaling-stroke;
+}
+.region-dot {
+  fill: var(--accent);
+  stroke: var(--surface-solid);
+  stroke-width: calc(var(--px) * 2px);
+}
+.region-dot.primary { fill: var(--ink); }
+
+.city-block {
+  fill: var(--block);
+  /* 不再描边：真实路网已经从底图提取出来了，示意街块的格线只会和它打架 */
+  stroke: none;
+}
+.city-road-case {
+  fill: none;
+  stroke: var(--road-case);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.city-road-fill {
+  fill: none;
+  stroke: var(--road-fill);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.hill {
+  fill: var(--hill);
+  stroke: var(--hill-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* 草坪 / 绿地：比林相浅半档，叠在林相之下；洞用 evenodd 留出铺装广场 */
+.lawn-patch {
+  fill: var(--lawn);
+  fill-rule: evenodd;
+  stroke: none;
+}
+
+/* 树只有一种：`assets/svg/tree.svg` 画的小树（实例层，registry.js 采样布点）。
+   v0.3.7 及以前还有一套「树冠圆点」的三条 path，两套同屏时圆点像噪点，已删除。 */
+
+/* 给林相底色加一档饱和度，接近素材包底图的鲜绿 */
+:root[data-art="trees"] {
+  --hill: #cfe0b4;
+  --lawn: #cfe0b4;
+  --water: #bfdce8;
+  /* 只给 SVG 树冠用的鲜绿三档；非 trees 模式回退到根变量 */
+  --tree-crown: #8cbf6a;
+  --tree-crown-2: #74a855;
+  --tree-crown-3: #aed98d;
+  --trunk: #7a6247;
+}
+:root[data-art="trees"][data-season="autumn"] { --hill: #e2d7b4; --tree-crown: #bfa267; --tree-crown-2: #a8894f; --tree-crown-3: #d6bd8c; --water: #c6dbe0; --lawn: #e6dcbe; }
+:root[data-art="trees"][data-season="winter"] { --hill: #e0e6e1; --tree-crown: #9fb7a6; --tree-crown-2: #89a08e; --tree-crown-3: #c3d3c7; --water: #ccdde4; --lawn: #e3e8e3; }
+:root[data-art="trees"][data-time="night"] { --hill: #1b2c26; --tree-crown: #2c473a; --tree-crown-2: #24382d; --tree-crown-3: #3d5c48; --water: #16292f; --lawn: #21352c; }
+.lake-water { fill: var(--water); stroke: none; }
+/* 景区内的零散水塘：比主湖浅一档，避免抢主体 */
+.lake-water.pond { fill: var(--water); opacity: .82; }
+.lake-shore {
+  fill: none;
+  stroke: var(--shore);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+.lake-island {
+  fill: var(--land);
+  stroke: var(--shore);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+/* 道路：外层路肩 + 内层路面，两层都按屏幕像素恒定 */
+.road-case {
+  fill: none;
+  stroke: var(--road-case);
+  stroke-width: calc(var(--road-w, 4.4px) + 4.2px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.road-fill {
+  fill: none;
+  stroke: var(--road-fill);
+  stroke-width: var(--road-w, 4.4px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.route-walk {
+  fill: none;
+  stroke: var(--walk);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+}
+.route-boat {
+  fill: none;
+  stroke: var(--boat-line);
+  stroke-width: 2.2;
+  stroke-dasharray: 9 7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* 堤身：两侧绿带 + 中间步道（形来自 tools/build-causeways.mjs，宽度是量出来的） */
+.causeway-verge {
+  fill: var(--lawn);
+  /* 描边同色、按世界米计：把堤身向外撑 2–3 m，补掉与水岸之间零点几像素的缝 */
+  stroke: var(--lawn);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.causeway-walk {
+  fill: none;
+  stroke: var(--causeway-walk);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#map text {
+  font-family: var(--font);
+  fill: var(--ink);
+  pointer-events: none;
+  user-select: none;
+  paint-order: stroke fill;
+  stroke: var(--surface-solid);
+  stroke-width: calc(var(--px) * 2.6px);
+  stroke-linejoin: round;
+}
+.region-label { font-weight: 600; letter-spacing: 0.02em; }
+.hill-label { fill: var(--muted); }
+.route-label { fill: var(--accent); font-weight: 600; }
+/* 立牌与标签冲突时优先保标签：浅色描边让文字在素材上仍可读 */
+.landmark-label {
+  font-weight: 600; font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--surface-solid);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.landmark-label.focused { stroke-width: 4px; }
+.poi-label {
+  font-size: 11px;
+  fill: var(--muted);
+  /* 底图/水面/林地底色都在变，加一圈底色描边才读得清（不额外加元素） */
+  paint-order: stroke;
+  stroke: var(--surface-solid);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* 屏幕空间避让：被让位的点/标签淡出，缩放时不会突然闪没 */
+.poi, .poi-label, .landmark, .landmark-label { transition: opacity .18s ease; }
+.poi.dc-hidden,
+.poi-label.dc-hidden,
+.landmark.dc-hidden,
+.landmark-label.dc-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.landmark-svg path,
+.landmark-svg rect,
+.landmark-svg circle { stroke-linecap: round; stroke-linejoin: round; }
+
+/* 天气：图层开关，不改地图本身 */
+.weather-rain, .weather-snow, .weather-fog { display: none; pointer-events: none; }
+:root[data-weather="rainy"] .weather-rain { display: block; }
+:root[data-weather="snowy"] .weather-snow { display: block; }
+:root[data-weather="foggy"] .weather-fog { display: block; }
+#wx-fog stop:first-child { stop-color: var(--fog); stop-opacity: 0.6; }
+#wx-fog stop:last-child { stop-color: var(--fog); stop-opacity: 0.12; }
+
+/* ================= UI 面板 ================= */
+.topbar {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 21px;
+  box-shadow: 0 6px 18px rgba(30, 50, 55, 0.15);
+}
+.brand-copy h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.brand-copy h1 span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.brand-copy p {
+  margin: 3px 0 0;
+  font-size: 8px;
+  letter-spacing: 0.19em;
+  color: var(--muted);
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  font-size: 10px;
+  color: var(--muted);
+}
+.topbar-meta .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--poi-dock);
+}
+
+/* 定标入口：常驻顶栏，不藏在折叠面板里 */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+.annotate-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px 7px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background .16s, color .16s, border-color .16s;
+}
+.annotate-launch .al-cross {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--accent);
+}
+.annotate-launch:hover { background: var(--ink); color: var(--paper); }
+.annotate-launch:hover .al-cross { color: var(--paper); }
+.annotate-launch.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.annotate-launch.active .al-cross { color: #fff; }
+
+/* 回到西湖全景：只切档位，不清除选中对象 */
+.home-btn {
+  padding: 7px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background .16s, border-color .16s;
+}
+.home-btn:hover { border-color: var(--accent); background: var(--paper); }
+
+/* 调试叠层：仅 ?debug=1 显示 */
+.debug-overlay {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(20, 28, 30, .86);
+  color: #e7f0ec;
+  font: 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre;
+  pointer-events: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+}
+.debug-overlay[hidden] { display: none; }
+
+.panel {
+  position: absolute;
+  z-index: 5;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(14px);
+}
+
+.level-nav {
+  position: absolute;
+  top: 94px;
+  left: 20px;
+  z-index: 5;
+  width: 214px;
+}
+.nav-caption {
+  margin: 0 0 8px 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.nav-caption span {
+  display: block;
+  margin-top: 2px;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+.level-list { display: flex; flex-direction: column; gap: 3px; }
+.level-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.level-btn:hover { background: var(--surface); }
+.level-btn.active {
+  background: var(--surface-solid);
+  border-color: var(--border);
+  box-shadow: 0 4px 14px rgba(30, 50, 55, 0.08);
+}
+.level-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.level-index {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.level-copy strong { display: block; font-size: 13px; font-weight: 600; }
+.level-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 8px;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+}
+
+.state-panel {
+  top: 94px;
+  right: 20px;
+  width: 252px;
+  padding: 15px 16px;
+}
+.state-panel h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.state-panel h2 small {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.state-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.state-name { font-size: 11px; color: var(--muted); flex: 0 0 30px; }
+.state-options { display: flex; gap: 4px; }
+.state-options button {
+  width: 31px;
+  height: 27px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-size: 11px;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.state-options button:hover { transform: translateY(-1px); }
+.state-options button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.state-note {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* 右侧可折叠面板堆叠：图层 / 素材 / 压测 */
+.right-stack {
+  position: absolute;
+  top: 318px;
+  right: 20px;
+  width: 252px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 440px);
+  overflow-y: auto;
+  pointer-events: none;
+}
+.right-stack > .panel { position: static; width: 100%; pointer-events: auto; }
+
+.right-stack details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.right-stack details > summary::-webkit-details-marker { display: none; }
+.right-stack details > summary span {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.layer-body, .asset-body { padding: 6px 16px 14px; border-top: 1px solid var(--border); }
+.layer-hint { margin: 9px 0; font-size: 10px; color: var(--muted); }
+.layer-list { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+.layer-row {
+  display: grid;
+  grid-template-columns: 16px 1fr 58px;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: var(--ink);
+}
+.layer-row input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
+.layer-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+/* 底图层：只作参照，不接收指针事件；栅格保持平滑缩放 */
+.layer-basemap { pointer-events: none; }
+.layer-basemap image { pointer-events: none; }
+/* 标注时底图是唯一主角，把这张淡色栅格提一点对比，路网才看得清 */
+html[data-annotate="on"] .layer-basemap { filter: contrast(1.22) saturate(1.3) brightness(0.97); }
+
+.calib-button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 10px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.calib-button:hover { color: var(--ink); border-color: var(--accent); }
+.calib-button.active {
+  color: var(--accent);
+  border-style: solid;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* ---------- 标注模式（Calibration） ---------- */
+/* 标记画在世界坐标里，用 1/scale 抵消缩放，屏幕上始终同样大小 */
+.annotate-panel {
+  position: fixed;
+  top: 118px;
+  right: 20px;
+  width: 268px;
+  max-height: calc(100vh - 210px);
+  display: flex;
+  flex-direction: column;
+  z-index: 7;
+}
+/* hidden 属性会被上面的 display:flex 覆盖，必须显式压回去 */
+.annotate-panel[hidden] { display: none; }
+.annotate-panel .an-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 11px 14px 8px;
+}
+.annotate-panel .an-head strong { font-size: 12px; }
+.annotate-panel .an-head span {
+  font-size: 8px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+.annotate-panel .an-close {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.annotate-panel .an-close:hover { color: var(--ink); background: var(--border); }
+.annotate-panel .an-hint {
+  margin: 0 14px 6px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+/* 选中点后的微调：步进 + 方向键 + 直接输经纬度 */
+.annotate-panel .an-tune {
+  margin: 0 14px 8px;
+  padding: 8px 9px 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+.annotate-panel .an-tune[hidden] { display: none; }
+.annotate-panel .an-tune-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.annotate-panel .an-tune-target {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.annotate-panel .an-tune-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.annotate-panel .an-tune-step button {
+  padding: 1px 5px;
+  font: inherit;
+  font-size: 9px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.annotate-panel .an-tune-step button.active {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.annotate-panel .an-tune-step em {
+  font-style: normal;
+  font-size: 8.5px;
+  color: var(--muted);
+  margin-left: 1px;
+}
+.annotate-panel .an-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas: ". up ." "left . right" ". down .";
+  gap: 3px;
+  margin-bottom: 7px;
+}
+.annotate-panel .an-pad button {
+  height: 22px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.annotate-panel .an-pad button:hover { background: var(--ink); color: var(--paper); }
+.annotate-panel .an-pad button[data-dir="up"] { grid-area: up; }
+.annotate-panel .an-pad button[data-dir="left"] { grid-area: left; }
+.annotate-panel .an-pad button[data-dir="right"] { grid-area: right; }
+.annotate-panel .an-pad button[data-dir="down"] { grid-area: down; }
+.annotate-panel .an-coord {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.annotate-panel .an-coord label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  font-size: 9px;
+  color: var(--muted);
+}
+.annotate-panel .an-coord input {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 4px;
+  font: inherit;
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.annotate-panel .an-coord input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.annotate-panel .an-coord button {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 9.5px;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.annotate-panel .an-coord button:hover { background: var(--accent); }
+
+.annotate-panel .an-stats {
+  margin: 0 14px 6px;
+  font-size: 10px;
+  color: var(--muted);
+}.annotate-panel .an-stats b { color: var(--accent); font-weight: 600; }
+.annotate-panel .an-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.annotate-panel .an-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 6px;
+  font: inherit;
+  font-size: 10.5px;
+  text-align: left;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.annotate-panel .an-row:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.annotate-panel .an-row.selected { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); }
+.annotate-panel .an-row.changed { color: var(--ink); }
+.annotate-panel .an-tag {
+  flex: 0 0 30px;
+  font-size: 8.5px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  opacity: .8;
+}
+.annotate-panel .an-row-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.annotate-panel .an-row-delta {
+  flex: 0 0 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.annotate-panel .an-row.changed .an-row-delta { color: var(--accent); }
+.annotate-panel .an-row-reset {
+  flex: 0 0 auto;
+  padding: 1px 4px;
+  font-size: 8.5px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.annotate-panel .an-row-reset:hover { color: var(--accent); border-color: var(--accent); }
+.annotate-panel .an-actions {
+  display: flex;
+  gap: 6px;
+  padding: 9px 14px 4px;
+}
+.annotate-panel .an-actions button {
+  flex: 1;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 10px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.annotate-panel .an-actions button:hover { color: var(--ink); border-color: var(--accent); }
+.annotate-panel .an-actions button.primary {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.annotate-panel .an-actions button:disabled { opacity: .5; cursor: default; }
+.annotate-panel .an-status {
+  margin: 0;
+  padding: 4px 14px 10px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  min-height: 16px;
+}
+.annotate-panel .an-status.error { color: #c0392b; }
+.annotate-panel .an-status.ok { color: var(--accent); }
+
+/* 标注模式下：收起常规面板，隐藏会与标注标签重影的地图文字 */
+html[data-annotate="on"] .right-stack,
+html[data-annotate="on"] .state-panel { display: none; }
+html[data-annotate="on"] .landmark-label,
+html[data-annotate="on"] .poi-label,
+html[data-annotate="on"] .route-label { display: none; }
+
+.layer-annotate { pointer-events: none; }
+.layer-annotate .an-hit { pointer-events: auto; cursor: grab; }
+.layer-annotate .an-point.dragging .an-hit { cursor: grabbing; }
+.layer-annotate .an-ring-halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.6;
+  stroke-opacity: .95;
+}
+.layer-annotate .an-cross-halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.4;
+  stroke-opacity: .95;
+}
+/* 红 = 还没校准过，青绿 = 已改 */
+.layer-annotate .an-ring {
+  fill: none;
+  stroke: #c0392b;
+  stroke-width: 1.9;
+}
+.layer-annotate .an-cross {
+  fill: none;
+  stroke: #c0392b;
+  stroke-width: 1.3;
+}
+.layer-annotate .an-name {
+  fill: var(--ink);
+  font-size: 10px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.layer-annotate .an-point.changed .an-ring { stroke: #2f7d6d; stroke-width: 2.2; }
+.layer-annotate .an-point.changed .an-cross { stroke: #2f7d6d; }
+.layer-annotate .an-point.selected .an-ring { stroke-width: 3.2; }
+.layer-annotate .an-point.selected .an-cross { stroke-width: 2.2; }
+.layer-annotate .an-leader {
+  stroke: #e0894a;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  stroke-opacity: .8;
+  display: none;
+  vector-effect: non-scaling-stroke;
+}
+.layer-annotate .an-leader.show { display: inline; }
+/* 重合点散开时：真位置到标记的短茎 + 真位置小点 */
+.layer-annotate .an-stem {
+  stroke: #c0392b;
+  stroke-width: 1;
+  stroke-opacity: .5;
+  display: none;
+  vector-effect: non-scaling-stroke;
+}
+.layer-annotate .an-stem.show { display: inline; }
+.layer-annotate .an-dot {
+  fill: #c0392b;
+  display: none;
+}
+.layer-annotate .an-dot.show { display: inline; }
+.layer-annotate .an-dot.changed { fill: #2f7d6d; }
+svg.annotating { cursor: crosshair; }
+
+.basemap-credit {
+  display: none;
+  position: fixed;
+  left: 20px;
+  bottom: 142px;
+  margin: 0;
+  padding: 4px 9px;
+  font-size: 9.5px;
+  letter-spacing: .02em;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 6;
+}
+html[data-basemap="on"] .basemap-credit { display: block; }
+.asset-ok, .asset-bad { margin: 8px 0; font-size: 10px; line-height: 1.5; }
+.asset-ok { color: var(--muted); }
+.asset-bad { color: var(--accent); word-break: break-all; }
+
+/* 焦点提示框 */
+.focus-box {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+  width: 210px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 5;
+}
+.focus-box[hidden] { display: none; }
+.focus-image {
+  display: block;
+  width: 100%;
+  height: 132px;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.focus-image[hidden] { display: none; }
+.focus-copy { display: flex; flex-direction: column; gap: 5px; }
+.focus-box strong { font-size: 17px; color: var(--accent); }
+.focus-box span { font-size: 10px; color: var(--muted); line-height: 1.5; }
+.focus-box button {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-size: 11px;
+  font-family: var(--font);
+  cursor: pointer;
+}
+.focus-box button:hover { border-color: var(--accent); color: var(--accent); }
+
+.perf-panel summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.perf-panel summary::-webkit-details-marker { display: none; }
+.perf-panel summary span {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+.perf-body {
+  padding: 0 16px 15px;
+  border-top: 1px solid var(--border);
+}
+.perf-controls { display: flex; gap: 8px; margin: 12px 0 10px; }
+.perf-controls label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.perf-controls select,
+.perf-actions button {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-size: 11px;
+  font-family: var(--font);
+  cursor: pointer;
+}
+.perf-actions { display: flex; gap: 6px; }
+.perf-actions .primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.perf-actions button:disabled { opacity: 0.55; cursor: wait; }
+.perf-result { margin-top: 12px; font-size: 10px; }
+.perf-idle, .perf-running, .perf-error {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.perf-error { color: var(--accent); }
+.perf-result-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.perf-badge {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-weight: 600;
+  color: #fff;
+}
+.perf-badge.good { background: #6f9a70; }
+.perf-badge.mid { background: #b5894a; }
+.perf-badge.bad { background: #c46648; }
+.perf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.perf-grid div {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--paper);
+}
+.perf-grid small { display: block; font-size: 9px; color: var(--muted); }
+.perf-grid b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.perf-grid i { font-size: 9px; font-style: normal; color: var(--muted); }
+
+.hud {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 5;
+  min-width: 448px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(14px);
+}
+.hud-primary { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.hud-primary strong { font-weight: 600; }
+.hud-hint { font-size: 10px; color: var(--muted); }
+.hud-metrics { display: flex; gap: 17px; margin-top: 9px; }
+.hud-metrics span { display: flex; flex-direction: column; gap: 2px; }
+.hud-metrics small { font-size: 9px; color: var(--muted); }
+.hud-metrics b {
+  font-size: 11px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.hud-metrics b.warn { color: #d05a42; }
+.scalebar { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.scalebar-fill {
+  height: 5px;
+  border-left: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.scalebar span { font-size: 9px; color: var(--muted); }
+
+.legend {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  display: flex;
+  gap: 11px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(14px);
+  font-size: 10px;
+  color: var(--muted);
+}
+.legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.mode-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* ================= 窄屏 / 移动端：底部抽屉 ================= */
+.mobile-dock, .dock-scrim { display: none; }
+
+@media (max-width: 900px) {
+  .basemap-credit { left: 8px; bottom: 74px; font-size: 9px; }
+  /* 标注是桌面端的精细工具，窄屏不留入口，避免误触与面板溢出 */
+  #annotateToggle, #annotateLauncher, .annotate-panel { display: none !important; }
+  .topbar { top: 12px; left: 12px; right: 12px; }
+  .topbar-meta { display: none; }
+  .brand-mark { width: 36px; height: 36px; font-size: 18px; }
+  .brand-copy h1 { font-size: 14px; }
+
+  .dock-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(20, 34, 38, 0.26);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  body[data-dock] .dock-scrim { opacity: 1; pointer-events: auto; }
+
+  .mobile-dock {
+    display: flex;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: calc(58px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 30;
+    background: var(--surface-solid);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 20px rgba(20, 34, 38, 0.1);
+  }
+  .mobile-dock button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+  }
+  .mobile-dock button.active { color: var(--accent); font-weight: 600; }
+
+  /* 面板在窄屏下统一收进底部抽屉，不再常驻占屏 */
+  .level-nav, .state-panel, .right-stack {
+    position: fixed;
+    left: 8px; right: 8px;
+    top: auto;
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 62vh;
+    overflow-y: auto;
+    z-index: 25;
+    transform: translateY(calc(100% + 70px));
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+    border-radius: 16px 16px 10px 10px;
+    box-shadow: 0 14px 40px rgba(20, 34, 38, 0.18);
+  }
+  .right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+  }
+  body[data-dock="level"] .level-nav,
+  body[data-dock="state"] .state-panel,
+  body[data-dock="perf"] .right-stack {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .level-nav { padding: 14px; }
+  .nav-caption { display: block; margin-bottom: 10px; }
+  .level-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .level-btn { flex: none; width: auto; padding: 10px 8px; justify-content: flex-start; }
+  .level-btn.active::before { display: none; }
+  .level-copy small { display: none; }
+  .level-copy strong { font-size: 11px; white-space: nowrap; }
+
+  .state-panel { padding: 14px; }
+  .state-panel h2 { margin-bottom: 12px; }
+  .state-options button { width: 32px; height: 30px; }
+  .state-note { display: block; margin-top: 10px; }
+
+  .right-stack > .panel { border-radius: 12px; }
+  .layer-panel summary, .asset-panel summary, .perf-panel summary { padding: 13px 14px; }
+  .layer-body, .asset-body, .perf-body { padding: 6px 14px 14px; }
+  .layer-list { max-height: 220px; }
+
+  /* HUD 移到顶部，完全避开地图主体和抽屉 */
+  .hud {
+    position: fixed;
+    left: 8px; right: 8px;
+    top: 62px; bottom: auto;
+    min-width: 0;
+    padding: 9px 12px;
+  }
+  .hud-hint { display: none; }
+  .hud-metrics { gap: 11px; flex-wrap: wrap; }
+  .scalebar { display: none; }
+  .legend, .mode-hint { display: none; }
+}
+
+@media (max-width: 560px) {
+  .hud-metrics span:nth-child(2), .hud-metrics span:nth-child(5) { display: none; }
+  .state-name { flex-basis: 28px; }
+  .state-options button { width: 29px; height: 28px; font-size: 10px; }
+}

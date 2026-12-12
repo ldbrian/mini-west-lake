@@ -1,0 +1,872 @@
+{
+  "capturedAt": "2026-12-12T06:41:24.988Z",
+  "viewport": "1440x900",
+  "browser": "Chrome headless=new / --disable-gpu",
+  "pack": "assets/xihu-v1 (xihu-assets-v1-baidi-c)",
+  "sourceScale": {
+    "treePx": 256,
+    "treeM": 38,
+    "pxPerM": 6.7368421052631575
+  },
+  "notes": {
+    "axis": "CAUSEWAY_SHAPES.baidi.walk（OSM 实际堤线，186 点）",
+    "width": "堤顶 64 m（OSM 实测约 37 m，按 Brief 夸张）；步道 12 m",
+    "extrusion": "堤身挤出 26 m，与小瀛洲岸边同高；顶面在真实轮廓上，南向裙边向下 26 m",
+    "grounding": "东端伸进北山街岸 25 m，西端伸进孤山 8 m；无补建小岛",
+    "bridge": "k = 世界两端距离 / 素材 ends 距离；桥不旋转；断桥 s=0，锦带桥取真实坐标最近弧长",
+    "kMap": "kMap = 地形层 CTM.d / CTM.a（垂直/水平像素密度）；白堤挤出屏高 = 26 m × scale"
+  },
+  "wide": {
+    "tag": "baidi-wide",
+    "mode": "D",
+    "view": 3,
+    "scale": 0.85,
+    "center": {
+      "x": -25,
+      "y": -1320
+    },
+    "app": {
+      "w": 1440,
+      "h": 900,
+      "svg": [
+        1440,
+        900
+      ]
+    },
+    "ctm": {
+      "a": 0.85,
+      "d": 0.85,
+      "e": 741.3,
+      "f": 1572
+    },
+    "topCtm": {
+      "a": 0.85,
+      "d": 0.85
+    },
+    "causeway": {
+      "totalM": 1007,
+      "halfWidthM": 32,
+      "topWidthM": 64,
+      "roadWidthM": 12,
+      "liftM": 26,
+      "roadPx": 10.2,
+      "topPx": 54.4,
+      "extrusionPx": 22.1,
+      "srcPxPerM": 6.737,
+      "roadSrcPx": 80.8,
+      "topSrcPx": 431.2,
+      "extrusionSrcPx": 175.2,
+      "kMap": 1,
+      "grounding": {
+        "east": {
+          "p": [
+            243.09904115393857,
+            -1724.6450245468382
+          ],
+          "onLand": true
+        },
+        "west": {
+          "p": [
+            -356.59473646947913,
+            -941.7743707417845
+          ],
+          "inGushan": true
+        }
+      },
+      "trees": 108,
+      "willow": 54,
+      "peach": 54,
+      "baseLift0": true,
+      "cutTopShapes": 3
+    },
+    "heads": {
+      "duanqiao": {
+        "s0": 0,
+        "s1": 56.39,
+        "center": [
+          {
+            "x": 920.6,
+            "y": 145.4
+          },
+          {
+            "x": 947.9,
+            "y": 106
+          }
+        ],
+        "a": [
+          {
+            "x": 898.4,
+            "y": 129.7
+          },
+          {
+            "x": 925.5,
+            "y": 90.7
+          }
+        ],
+        "b": [
+          {
+            "x": 942.8,
+            "y": 161.2
+          },
+          {
+            "x": 970.4,
+            "y": 121.4
+          }
+        ],
+        "worldCenter": [
+          [
+            211,
+            -1678.3
+          ],
+          [
+            243.1,
+            -1724.6
+          ]
+        ]
+      },
+      "jindai": {
+        "s0": 609.73,
+        "s1": 654.27,
+        "center": [
+          {
+            "x": 629.7,
+            "y": 559.4
+          },
+          {
+            "x": 651.4,
+            "y": 528.4
+          }
+        ],
+        "a": [
+          {
+            "x": 607.5,
+            "y": 543.7
+          },
+          {
+            "x": 629.2,
+            "y": 512.7
+          }
+        ],
+        "b": [
+          {
+            "x": 651.9,
+            "y": 575.1
+          },
+          {
+            "x": 673.7,
+            "y": 544.1
+          }
+        ],
+        "worldCenter": [
+          [
+            -131.3,
+            -1191.3
+          ],
+          [
+            -105.7,
+            -1227.7
+          ]
+        ]
+      }
+    },
+    "bridges": [
+      {
+        "id": "duanqiao",
+        "k": 0.14831,
+        "assetSpanPx": 379.9,
+        "worldSpanM": 56.34,
+        "assetBearing": 37,
+        "roadBearing": 34.7,
+        "ends": [
+          [
+            211,
+            -1678.3
+          ],
+          [
+            243.1,
+            -1724.6
+          ]
+        ],
+        "devM": [
+          [
+            -0.9,
+            -0.65
+          ],
+          [
+            0.9,
+            0.65
+          ]
+        ],
+        "devPx": [
+          0.9,
+          0.9
+        ],
+        "lateralM": [
+          -1.11,
+          1.11
+        ]
+      },
+      {
+        "id": "jindai",
+        "k": 0.14832,
+        "assetSpanPx": 300,
+        "worldSpanM": 44.5,
+        "assetBearing": 36,
+        "roadBearing": 35.1,
+        "ends": [
+          [
+            -131.3,
+            -1191.3
+          ],
+          [
+            -105.7,
+            -1227.7
+          ]
+        ],
+        "devM": [
+          [
+            -0.28,
+            -0.2
+          ],
+          [
+            0.28,
+            0.2
+          ]
+        ],
+        "devPx": [
+          0.3,
+          0.3
+        ],
+        "lateralM": [
+          -0.35,
+          0.35
+        ]
+      }
+    ],
+    "actors": 199,
+    "domNodes": 2790,
+    "visible": 199,
+    "renderMs": 0.85,
+    "beiting": {
+      "x": 260,
+      "y": -1749.4,
+      "px": [
+        29,
+        28
+      ],
+      "screenBase": {
+        "x": 962.3,
+        "y": 85
+      }
+    },
+    "display": {
+      "full": "none",
+      "cut": "inline",
+      "shadows": "inline"
+    },
+    "islands": [
+      {
+        "id": "xiaoyingzhou",
+        "trees": 95,
+        "lift": 26
+      },
+      {
+        "id": "huxinting",
+        "trees": 7,
+        "lift": 20
+      },
+      {
+        "id": "ruangongdun",
+        "trees": 6,
+        "lift": 18
+      },
+      {
+        "id": "gushan",
+        "trees": 88,
+        "lift": 26
+      }
+    ],
+    "treeTotal": 369,
+    "errors": [],
+    "raf": {
+      "frames": 65,
+      "avgMs": 20,
+      "p95Ms": 33.4,
+      "fps": 50
+    }
+  },
+  "near": {
+    "tag": "duanqiao-near",
+    "mode": "D",
+    "view": 4,
+    "scale": 5,
+    "center": {
+      "x": 230,
+      "y": -1710
+    },
+    "app": {
+      "w": 1440,
+      "h": 900,
+      "svg": [
+        1440,
+        900
+      ]
+    },
+    "ctm": {
+      "a": 5,
+      "d": 5,
+      "e": -430,
+      "f": 9000
+    },
+    "topCtm": {
+      "a": 5,
+      "d": 5
+    },
+    "causeway": {
+      "totalM": 1007,
+      "halfWidthM": 32,
+      "topWidthM": 64,
+      "roadWidthM": 12,
+      "liftM": 26,
+      "roadPx": 60,
+      "topPx": 320,
+      "extrusionPx": 130,
+      "srcPxPerM": 6.737,
+      "roadSrcPx": 80.8,
+      "topSrcPx": 431.2,
+      "extrusionSrcPx": 175.2,
+      "kMap": 1,
+      "grounding": {
+        "east": {
+          "p": [
+            243.09904115393857,
+            -1724.6450245468382
+          ],
+          "onLand": true
+        },
+        "west": {
+          "p": [
+            -356.59473646947913,
+            -941.7743707417845
+          ],
+          "inGushan": true
+        }
+      },
+      "trees": 108,
+      "willow": 54,
+      "peach": 54,
+      "baseLift0": true,
+      "cutTopShapes": 3
+    },
+    "heads": {
+      "duanqiao": {
+        "s0": 0,
+        "s1": 56.39,
+        "center": [
+          {
+            "x": 624.9,
+            "y": 608.5
+          },
+          {
+            "x": 785.5,
+            "y": 376.8
+          }
+        ],
+        "a": [
+          {
+            "x": 494.3,
+            "y": 516.1
+          },
+          {
+            "x": 653.4,
+            "y": 286.5
+          }
+        ],
+        "b": [
+          {
+            "x": 755.6,
+            "y": 700.9
+          },
+          {
+            "x": 917.6,
+            "y": 467
+          }
+        ],
+        "worldCenter": [
+          [
+            211,
+            -1678.3
+          ],
+          [
+            243.1,
+            -1724.6
+          ]
+        ]
+      },
+      "jindai": {
+        "s0": 609.73,
+        "s1": 654.27,
+        "center": [
+          {
+            "x": -1086.4,
+            "y": 3043.6
+          },
+          {
+            "x": -958.5,
+            "y": 2861.3
+          }
+        ],
+        "a": [
+          {
+            "x": -1217.1,
+            "y": 2951.2
+          },
+          {
+            "x": -1089.1,
+            "y": 2768.9
+          }
+        ],
+        "b": [
+          {
+            "x": -955.8,
+            "y": 3136
+          },
+          {
+            "x": -827.9,
+            "y": 2953.7
+          }
+        ],
+        "worldCenter": [
+          [
+            -131.3,
+            -1191.3
+          ],
+          [
+            -105.7,
+            -1227.7
+          ]
+        ]
+      }
+    },
+    "bridges": [
+      {
+        "id": "duanqiao",
+        "k": 0.14831,
+        "assetSpanPx": 379.9,
+        "worldSpanM": 56.34,
+        "assetBearing": 37,
+        "roadBearing": 34.7,
+        "ends": [
+          [
+            211,
+            -1678.3
+          ],
+          [
+            243.1,
+            -1724.6
+          ]
+        ],
+        "devM": [
+          [
+            -0.9,
+            -0.65
+          ],
+          [
+            0.9,
+            0.65
+          ]
+        ],
+        "devPx": [
+          5.6,
+          5.6
+        ],
+        "lateralM": [
+          -1.11,
+          1.11
+        ]
+      },
+      {
+        "id": "jindai",
+        "k": 0.14832,
+        "assetSpanPx": 300,
+        "worldSpanM": 44.5,
+        "assetBearing": 36,
+        "roadBearing": 35.1,
+        "ends": [
+          [
+            -131.3,
+            -1191.3
+          ],
+          [
+            -105.7,
+            -1227.7
+          ]
+        ],
+        "devM": [
+          [
+            -0.28,
+            -0.2
+          ],
+          [
+            0.28,
+            0.2
+          ]
+        ],
+        "devPx": [
+          1.7,
+          1.7
+        ],
+        "lateralM": [
+          -0.35,
+          0.35
+        ]
+      }
+    ],
+    "actors": 18,
+    "domNodes": 2790,
+    "visible": 18,
+    "renderMs": 0.253,
+    "beiting": {
+      "x": 260,
+      "y": -1749.4,
+      "px": [
+        173,
+        167
+      ],
+      "screenBase": {
+        "x": 870,
+        "y": 253
+      }
+    },
+    "display": {
+      "full": "none",
+      "cut": "inline",
+      "shadows": "inline"
+    },
+    "islands": [
+      {
+        "id": "xiaoyingzhou",
+        "trees": 95,
+        "lift": 26
+      },
+      {
+        "id": "huxinting",
+        "trees": 7,
+        "lift": 20
+      },
+      {
+        "id": "ruangongdun",
+        "trees": 6,
+        "lift": 18
+      },
+      {
+        "id": "gushan",
+        "trees": 88,
+        "lift": 26
+      }
+    ],
+    "treeTotal": 369,
+    "errors": [],
+    "raf": {
+      "frames": 65,
+      "avgMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60
+    }
+  },
+  "control": {
+    "tag": "baidi-wide-C",
+    "mode": "C",
+    "view": 3,
+    "scale": 0.85,
+    "center": {
+      "x": -25,
+      "y": -1320
+    },
+    "app": {
+      "w": 1440,
+      "h": 900,
+      "svg": [
+        1440,
+        900
+      ]
+    },
+    "ctm": {
+      "a": 0.85,
+      "d": 0.85,
+      "e": 741.3,
+      "f": 1572
+    },
+    "topCtm": {
+      "a": 0.85,
+      "d": 0.85
+    },
+    "causeway": {
+      "totalM": 1007,
+      "halfWidthM": 32,
+      "topWidthM": 64,
+      "roadWidthM": 12,
+      "liftM": 26,
+      "roadPx": 10.2,
+      "topPx": 54.4,
+      "extrusionPx": 22.1,
+      "srcPxPerM": 6.737,
+      "roadSrcPx": 80.8,
+      "topSrcPx": 431.2,
+      "extrusionSrcPx": 175.2,
+      "kMap": 1,
+      "grounding": {
+        "east": {
+          "p": [
+            243.09904115393857,
+            -1724.6450245468382
+          ],
+          "onLand": true
+        },
+        "west": {
+          "p": [
+            -356.59473646947913,
+            -941.7743707417845
+          ],
+          "inGushan": true
+        }
+      },
+      "trees": 108,
+      "willow": 54,
+      "peach": 54,
+      "baseLift0": true,
+      "cutTopShapes": 3
+    },
+    "heads": {
+      "duanqiao": {
+        "s0": 0,
+        "s1": 56.39,
+        "center": [
+          {
+            "x": 920.6,
+            "y": 145.4
+          },
+          {
+            "x": 947.9,
+            "y": 106
+          }
+        ],
+        "a": [
+          {
+            "x": 898.4,
+            "y": 129.7
+          },
+          {
+            "x": 925.5,
+            "y": 90.7
+          }
+        ],
+        "b": [
+          {
+            "x": 942.8,
+            "y": 161.2
+          },
+          {
+            "x": 970.4,
+            "y": 121.4
+          }
+        ],
+        "worldCenter": [
+          [
+            211,
+            -1678.3
+          ],
+          [
+            243.1,
+            -1724.6
+          ]
+        ]
+      },
+      "jindai": {
+        "s0": 609.73,
+        "s1": 654.27,
+        "center": [
+          {
+            "x": 629.7,
+            "y": 559.4
+          },
+          {
+            "x": 651.4,
+            "y": 528.4
+          }
+        ],
+        "a": [
+          {
+            "x": 607.5,
+            "y": 543.7
+          },
+          {
+            "x": 629.2,
+            "y": 512.7
+          }
+        ],
+        "b": [
+          {
+            "x": 651.9,
+            "y": 575.1
+          },
+          {
+            "x": 673.7,
+            "y": 544.1
+          }
+        ],
+        "worldCenter": [
+          [
+            -131.3,
+            -1191.3
+          ],
+          [
+            -105.7,
+            -1227.7
+          ]
+        ]
+      }
+    },
+    "bridges": [
+      {
+        "id": "duanqiao",
+        "k": 0.14831,
+        "assetSpanPx": 379.9,
+        "worldSpanM": 56.34,
+        "assetBearing": 37,
+        "roadBearing": 34.7,
+        "ends": [
+          [
+            211,
+            -1678.3
+          ],
+          [
+            243.1,
+            -1724.6
+          ]
+        ],
+        "devM": [
+          [
+            -0.9,
+            -0.65
+          ],
+          [
+            0.9,
+            0.65
+          ]
+        ],
+        "devPx": [
+          0.9,
+          0.9
+        ],
+        "lateralM": [
+          -1.11,
+          1.11
+        ]
+      },
+      {
+        "id": "jindai",
+        "k": 0.14832,
+        "assetSpanPx": 300,
+        "worldSpanM": 44.5,
+        "assetBearing": 36,
+        "roadBearing": 35.1,
+        "ends": [
+          [
+            -131.3,
+            -1191.3
+          ],
+          [
+            -105.7,
+            -1227.7
+          ]
+        ],
+        "devM": [
+          [
+            -0.28,
+            -0.2
+          ],
+          [
+            0.28,
+            0.2
+          ]
+        ],
+        "devPx": [
+          0.3,
+          0.3
+        ],
+        "lateralM": [
+          -0.35,
+          0.35
+        ]
+      }
+    ],
+    "actors": 196,
+    "domNodes": 5943,
+    "visible": 196,
+    "renderMs": 0.633,
+    "beiting": null,
+    "display": {
+      "full": "inline",
+      "cut": "none",
+      "shadows": "none"
+    },
+    "islands": [
+      {
+        "id": "xiaoyingzhou",
+        "trees": 95,
+        "lift": 26
+      },
+      {
+        "id": "huxinting",
+        "trees": 7,
+        "lift": 20
+      },
+      {
+        "id": "ruangongdun",
+        "trees": 6,
+        "lift": 18
+      },
+      {
+        "id": "gushan",
+        "trees": 88,
+        "lift": 26
+      }
+    ],
+    "treeTotal": 369,
+    "errors": [],
+    "raf": {
+      "frames": 65,
+      "avgMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60
+    }
+  },
+  "back": {
+    "mode": "D",
+    "dActive": 381,
+    "cut": "inline",
+    "full": "none",
+    "shadows": "inline",
+    "bridges": 2,
+    "beiting": true
+  },
+  "santan": {
+    "count": 3,
+    "towers": [
+      {
+        "bottom": 724,
+        "h": 152
+      },
+      {
+        "bottom": 813,
+        "h": 152
+      },
+      {
+        "bottom": 807,
+        "h": 152
+      }
+    ]
+  },
+  "errors": []
+}

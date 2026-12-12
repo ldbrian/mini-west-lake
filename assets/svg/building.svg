@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100">
+  <ellipse cx="60" cy="92" rx="46" ry="6" fill="var(--shadow)" opacity=".3"/>
+  <rect x="24" y="30" width="72" height="62" fill="var(--wall)" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M16 32 L60 10 L104 32 Z" fill="var(--roof)"/>
+  <path d="M22 34 L98 34" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="34" y="46" width="14" height="20" fill="var(--wood)"/>
+  <rect x="72" y="46" width="14" height="20" fill="var(--wood)"/>
+  <rect x="52" y="64" width="16" height="28" fill="var(--wood-dark)"/>
+</svg>

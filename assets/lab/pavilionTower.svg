@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="210" viewBox="0 0 150 210">
+<ellipse cx="84" cy="200" rx="42" ry="9" fill="#24474E" opacity=".22"/>
+      <rect x="28" y="182" width="94" height="14" rx="3" fill="#DCCFB0"/>
+      <rect x="38" y="120" width="74" height="62" fill="#EBD9B4"/>
+      <rect x="38" y="120" width="10" height="62" fill="#D8C29A"/>
+      <rect x="40" y="132" width="12" height="44" fill="#C0563F"/>
+      <rect x="98" y="132" width="12" height="44" fill="#A8452F"/>
+      <rect x="66" y="140" width="14" height="34" rx="6" fill="#9A6C4A"/>
+      <path d="M20 122 Q70 96 120 122 Q116 116 108 112 Q70 100 32 112 Q24 116 20 122Z" fill="#39635C"/>
+      <path d="M30 108 Q70 88 110 108 Q70 98 30 108Z" fill="#4A7C74"/>
+      <rect x="46" y="66" width="54" height="46" fill="#E8D6AF"/>
+      <rect x="46" y="66" width="8" height="46" fill="#D2BE93"/>
+      <rect x="68" y="76" width="11" height="32" rx="5" fill="#B14A36"/>
+      <path d="M26 68 Q75 46 124 68 Q118 62 110 58 Q75 46 40 58 Q32 62 26 68Z" fill="#39635C"/>
+      <path d="M36 56 Q75 38 114 56 Q75 46 36 56Z" fill="#4A7C74"/>
+      <path d="M75 12 L82 30 L75 44 L68 30Z" fill="#D8B25A"/>
+      <rect x="73.5" y="30" width="3" height="20" fill="#C79A3E"/>
+</svg>

@@ -1,0 +1,278 @@
+{
+  "version": 3,
+  "note": "素材清单。前 6 项为 V0.2 技术验证占位素材；三个 v01-* 地标已换成 xihu-landmarks-v0.5-tiers 透明 PNG（S/M/L 三档，@2x 绘制源按逻辑尺寸显示）。tiers 字段由 assets.js 按语义层选择，focus.source 指向 L 档头图。",
+  "defaults": {
+    "assetType": "environment",
+    "width": 100,
+    "height": 100,
+    "anchorX": 50,
+    "anchorY": 85,
+    "renderOrder": 0,
+    "visibleZoomLevels": [2, 3],
+    "scaleMode": "fixed",
+    "defaultPx": 28,
+    "stateVariants": {}
+  },
+  "assets": [
+    {
+      "assetId": "tree-deciduous",
+      "name": "普通乔木（占位）",
+      "assetType": "environment",
+      "source": "assets/svg/tree.svg",
+      "width": 100,
+      "height": 100,
+      "anchorX": 50,
+      "anchorY": 88,
+      "renderOrder": 10,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "bounded",
+      "worldMeters": 8,
+      "minPx": 10,
+      "maxPx": 46,
+      "stateVariants": {
+        "season:autumn": "assets/svg/tree-autumn.svg",
+        "season:winter": "assets/svg/tree-winter.svg"
+      }
+    },
+    {
+      "assetId": "tree-willow",
+      "name": "垂柳（占位）",
+      "assetType": "environment",
+      "source": "assets/svg/willow.svg",
+      "renderOrder": 11,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "bounded",
+      "worldMeters": 9,
+      "minPx": 10,
+      "maxPx": 50,
+      "anchorY": 90
+    },
+    {
+      "assetId": "building-common",
+      "name": "普通建筑（占位）",
+      "assetType": "building",
+      "source": "assets/svg/building.svg",
+      "width": 120,
+      "height": 100,
+      "anchorX": 60,
+      "anchorY": 92,
+      "renderOrder": 30,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "geographic",
+      "worldMeters": 40,
+      "defaultPx": 38
+    },
+    {
+      "assetId": "landmark-pagoda",
+      "name": "特色地标·塔（占位）",
+      "assetType": "landmark",
+      "source": "assets/svg/landmark-pagoda.svg",
+      "width": 100,
+      "height": 140,
+      "anchorX": 50,
+      "anchorY": 130,
+      "renderOrder": 60,
+      "visibleZoomLevels": [1, 2, 3],
+      "scaleMode": "fixed",
+      "defaultPx": 64,
+      "focus": {
+        "source": "assets/svg/landmark-pagoda-detail.svg",
+        "px": 150
+      }
+    },
+    {
+      "assetId": "bridge-stone",
+      "name": "石拱桥（占位）",
+      "assetType": "infrastructure",
+      "source": "assets/svg/bridge.svg",
+      "width": 140,
+      "height": 80,
+      "anchorX": 70,
+      "anchorY": 62,
+      "renderOrder": 40,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "geographic",
+      "worldMeters": 60
+    },
+    {
+      "assetId": "marker-poi",
+      "name": "交互标记（占位）",
+      "assetType": "marker",
+      "source": "assets/svg/marker.svg",
+      "width": 80,
+      "height": 80,
+      "anchorX": 40,
+      "anchorY": 40,
+      "renderOrder": 90,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "fixed",
+      "defaultPx": 30
+    },
+
+    {
+      "assetId": "v01-duanqiao",
+      "name": "断桥（素材包 v0.5 分层）",
+      "assetType": "landmark",
+      "source": "assets/pack/landmarks-v05/duanqiao_M@2x.png",
+      "width": 80,
+      "height": 80,
+      "anchorX": 40,
+      "anchorY": 72,
+      "renderOrder": 60,
+      "visibleZoomLevels": [1, 2],
+      "scaleMode": "fixed",
+      "defaultPx": 56,
+      "focus": { "source": "assets/pack/landmarks-v05/duanqiao_L@2x.png", "px": 150 },
+      "tiers": {
+        "S": { "source": "assets/pack/landmarks-v05/duanqiao_S@2x.png", "width": 40, "height": 40, "anchorX": 20, "anchorY": 36, "defaultPx": 52, "bounds": [0, 0, 40, 40] },
+        "M": { "source": "assets/pack/landmarks-v05/duanqiao_M@2x.png", "width": 80, "height": 80, "anchorX": 40, "anchorY": 72, "defaultPx": 56, "bounds": [0, 0, 80, 80] },
+        "L": { "source": "assets/pack/landmarks-v05/duanqiao_L@2x.png", "width": 128, "height": 128, "anchorX": 64, "anchorY": 116, "defaultPx": 96, "bounds": [0, 0, 128, 128] }
+      },
+      "meta": {
+        "pack": "xihu-landmarks-v0.5-tiers",
+        "packAnchor": [0.5, 0.9],
+        "packLngLat": [120.1520, 30.2590],
+        "lod": "02=S(桥拱) / 03=M(桥+亭) / 04=L(桥+亭+柳)→焦点卡",
+        "note": "透明 PNG 分层素材；@2x 作为绘制源按逻辑尺寸显示，定位用项目 anchors"
+      }
+    },
+    {
+      "assetId": "v01-leifeng",
+      "name": "雷峰塔（素材包 v0.5 分层）",
+      "assetType": "landmark",
+      "source": "assets/pack/landmarks-v05/leifeng_M@2x.png",
+      "width": 80,
+      "height": 80,
+      "anchorX": 40,
+      "anchorY": 72,
+      "renderOrder": 60,
+      "visibleZoomLevels": [1, 2],
+      "scaleMode": "fixed",
+      "defaultPx": 64,
+      "focus": { "source": "assets/pack/landmarks-v05/leifeng_L@2x.png", "px": 170 },
+      "tiers": {
+        "S": { "source": "assets/pack/landmarks-v05/leifeng_S@2x.png", "width": 40, "height": 40, "anchorX": 20, "anchorY": 36, "defaultPx": 56, "bounds": [0, 0, 40, 40] },
+        "M": { "source": "assets/pack/landmarks-v05/leifeng_M@2x.png", "width": 80, "height": 80, "anchorX": 40, "anchorY": 72, "defaultPx": 64, "bounds": [0, 0, 80, 80] },
+        "L": { "source": "assets/pack/landmarks-v05/leifeng_L@2x.png", "width": 128, "height": 128, "anchorX": 64, "anchorY": 116, "defaultPx": 104, "bounds": [0, 0, 128, 128] }
+      },
+      "meta": {
+        "pack": "xihu-landmarks-v0.5-tiers",
+        "packAnchor": [0.5, 0.9],
+        "packLngLat": [120.1488, 30.2311],
+        "lod": "02=S(简塔) / 03=M(塔+树) / 04=L(塔+院墙+树)→焦点卡",
+        "note": "透明 PNG 分层素材；@2x 作为绘制源按逻辑尺寸显示，定位用项目 anchors"
+      }
+    },
+    {
+      "assetId": "v01-quyuan",
+      "name": "曲院风荷（素材包 v0.5 分层）",
+      "assetType": "landmark",
+      "source": "assets/pack/landmarks-v05/quyuan_M@2x.png",
+      "width": 80,
+      "height": 80,
+      "anchorX": 40,
+      "anchorY": 72,
+      "renderOrder": 60,
+      "visibleZoomLevels": [1, 2],
+      "scaleMode": "fixed",
+      "defaultPx": 56,
+      "focus": { "source": "assets/pack/landmarks-v05/quyuan_L@2x.png", "px": 150 },
+      "tiers": {
+        "S": { "source": "assets/pack/landmarks-v05/quyuan_S@2x.png", "width": 40, "height": 40, "anchorX": 20, "anchorY": 36, "defaultPx": 52, "bounds": [0, 0, 40, 40] },
+        "M": { "source": "assets/pack/landmarks-v05/quyuan_M@2x.png", "width": 80, "height": 80, "anchorX": 40, "anchorY": 72, "defaultPx": 56, "bounds": [0, 0, 80, 80] },
+        "L": { "source": "assets/pack/landmarks-v05/quyuan_L@2x.png", "width": 128, "height": 128, "anchorX": 64, "anchorY": 116, "defaultPx": 96, "bounds": [0, 0, 128, 128] }
+      },
+      "meta": {
+        "pack": "xihu-landmarks-v0.5-tiers",
+        "packAnchor": [0.5, 0.9],
+        "packLngLat": [120.1405, 30.2526],
+        "lod": "02=S(小亭) / 03=M(亭+路径) / 04=L(亭+荷池+树)→焦点卡",
+        "note": "透明 PNG 分层素材；@2x 作为绘制源按逻辑尺寸显示，定位用项目 anchors"
+      }
+    },
+    {
+      "assetId": "v01-willow",
+      "name": "柳树（素材包 v0.1）",
+      "assetType": "environment",
+      "source": "assets/pack/env/willow@2x.webp",
+      "width": 585,
+      "height": 678,
+      "anchorX": 263.25,
+      "anchorY": 610.2,
+      "renderOrder": 12,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "fixed",
+      "designDimension": "height",
+      "defaultPx": 20,
+      "zoomPx": [20, 20, 20, 28],
+      "meta": {
+        "pack": "xihu-assets-v0.1",
+        "packAnchor": [0.45, 0.9],
+        "lod": "03=20px / 04=28px",
+        "usage": "仅断桥/白堤一段，不铺满湖岸",
+        "knownIssue": "右下角有米白底抠图残留（约画面 8%）"
+      }
+    },
+    {
+      "assetId": "v01-icon-dropoff",
+      "name": "下车点图标（素材包 v0.1）",
+      "assetType": "marker",
+      "source": "assets/pack/icons/dropoff@2x.webp",
+      "width": 306,
+      "height": 306,
+      "anchorX": 153,
+      "anchorY": 260.1,
+      "renderOrder": 90,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "fixed",
+      "defaultPx": 28,
+      "meta": { "pack": "xihu-assets-v0.1", "packAnchor": [0.5, 0.85], "legend": "上车点/下车点" }
+    },
+    {
+      "assetId": "v01-icon-bus",
+      "name": "公交站图标（素材包 v0.1）",
+      "assetType": "marker",
+      "source": "assets/pack/icons/bus@2x.webp",
+      "width": 297,
+      "height": 297,
+      "anchorX": 148.5,
+      "anchorY": 252.45,
+      "renderOrder": 90,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "fixed",
+      "defaultPx": 24,
+      "meta": { "pack": "xihu-assets-v0.1", "packAnchor": [0.5, 0.85], "legend": "公交站" }
+    },
+    {
+      "assetId": "v01-icon-metro",
+      "name": "地铁站图标（素材包 v0.1）",
+      "assetType": "marker",
+      "source": "assets/pack/icons/metro@2x.webp",
+      "width": 296,
+      "height": 296,
+      "anchorX": 148,
+      "anchorY": 251.6,
+      "renderOrder": 90,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "fixed",
+      "defaultPx": 24,
+      "meta": { "pack": "xihu-assets-v0.1", "packAnchor": [0.5, 0.85], "legend": "地铁站" }
+    },
+    {
+      "assetId": "v01-icon-walk",
+      "name": "步行方向图标（素材包 v0.1）",
+      "assetType": "marker",
+      "source": "assets/pack/icons/walk@2x.webp",
+      "width": 299,
+      "height": 299,
+      "anchorX": 149.5,
+      "anchorY": 149.5,
+      "renderOrder": 90,
+      "visibleZoomLevels": [2, 3],
+      "scaleMode": "fixed",
+      "defaultPx": 24,
+      "rotatable": true,
+      "meta": { "pack": "xihu-assets-v0.1", "packAnchor": [0.5, 0.5], "legend": "步行方向" }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>西湖地图 · 坐标校准</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/lab/lab.css" />
+  <link rel="stylesheet" href="./src/calib/calib.css" />
+</head>
+<body>
+  <main id="app" class="calib-app">
+    <svg id="calibMap" xmlns="http://www.w3.org/2000/svg" role="img"
+      aria-label="西湖地标与道路坐标校准"></svg>
+
+    <header class="lab-topbar">
+      <div class="lab-brand">
+        <div class="lab-mark">准</div>
+        <div>
+          <h1>坐标校准 <span>VISUAL CALIBRATION</span></h1>
+          <p>拖点 · 拖线 · 拖框 · 加点 · 写回 src/data/lab-overrides.json</p>
+        </div>
+      </div>
+      <div class="lab-topright">
+        <a class="lab-toggle" href="./lab.html?mode=D&view=6">回到实验页 ↗</a>
+        <span class="calib-state" id="saveState">未改动</span>
+      </div>
+    </header>
+
+    <aside class="calib-panel">
+      <div class="calib-tabs" id="tabs">
+        <button type="button" data-tab="road" class="active">道路 <b>3</b></button>
+        <button type="button" data-tab="mark">地标 / 点位 <b>7</b></button>
+      </div>
+
+      <div class="calib-toggles">
+        <label><input type="checkbox" id="underlayToggle" /><span>叠底图</span></label>
+        <label><input type="checkbox" id="gridToggle" /><span>米网格</span></label>
+        <label><input type="checkbox" id="frameToggle" checked /><span>地标框</span></label>
+      </div>
+
+      <div class="calib-list" id="list"></div>
+      <div class="calib-detail" id="detail">
+        <p class="calib-empty">选一条道路或一个点位开始校准。</p>
+      </div>
+
+      <div class="calib-actions">
+        <button type="button" id="btnSave" class="primary">保存到文件</button>
+        <div class="calib-mini">
+          <button type="button" id="btnUndo">撤销</button>
+          <button type="button" id="btnReset">重置该项</button>
+          <button type="button" id="btnExport">导出</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="calib-hint" id="hint">
+      <strong>拖动控制点</strong>改局部 · <strong>拖线身</strong>整条平移 ·
+      <strong>双击线上</strong>加点 · <strong>Delete</strong> 删点 ·
+      <strong>方向键</strong>微调 1 m（Shift 10 m）· 滚轮缩放 · 拖空白平移
+    </div>
+  </main>
+  <script type="module" src="./src/calib/main.js"></script>
+</body>
+</html>

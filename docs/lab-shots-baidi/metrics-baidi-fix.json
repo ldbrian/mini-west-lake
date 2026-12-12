@@ -1,0 +1,149 @@
+{
+  "capturedAt": "2026-12-12T06:52:25.363Z",
+  "viewport": "1440x900 (headless Chrome)",
+  "scaleBasis": "树素材源图 256px 高 = 38 世界米（TREE_UNIT_M）；1 世界米 = 256/38 = 6.7368 源图像素",
+  "viewForScreens": "白堤全景 view=3, scale=0.85 px/世界米",
+  "metrics": {
+    "1_roadWidth": {
+      "worldMeters": 12,
+      "sourceImagePx": 80.8,
+      "note": "中间步道 stroke-width；堤面总宽 64 m = 431.2 源图像素（含两侧绿带，可并排两树+路）"
+    },
+    "2_extrudeScreenPx": {
+      "viewScale": 0.85,
+      "screenPx": 22.1,
+      "note": "白堤全景倍率下，堤面相对水面的挤出高度（屏幕像素）"
+    },
+    "3_extrudeMetersAndK": {
+      "worldMeters": 26,
+      "sourceImagePx": 175.2,
+      "kMap": 1,
+      "note": "挤出 26 m 与小瀛洲岸边 islandLift=26 m 一致；K=竖直像素密度/水平像素密度=1.000，地面无纵向压缩"
+    },
+    "4_gapHeads": {
+      "duanqiao": [
+        {
+          "arc": 56.4,
+          "world": [
+            211,
+            -1678.3
+          ],
+          "screen": [
+            920.6,
+            145.4
+          ],
+          "edgeA": [
+            898.4,
+            129.7
+          ],
+          "edgeB": [
+            942.8,
+            161.2
+          ]
+        },
+        {
+          "arc": 0,
+          "world": [
+            243.1,
+            -1724.6
+          ],
+          "screen": [
+            947.9,
+            106
+          ],
+          "edgeA": [
+            925.5,
+            90.7
+          ],
+          "edgeB": [
+            970.4,
+            121.4
+          ]
+        }
+      ],
+      "jindai": [
+        {
+          "arc": 654.3,
+          "world": [
+            -131.3,
+            -1191.3
+          ],
+          "screen": [
+            629.7,
+            559.4
+          ],
+          "edgeA": [
+            607.5,
+            543.7
+          ],
+          "edgeB": [
+            651.9,
+            575.1
+          ]
+        },
+        {
+          "arc": 609.7,
+          "world": [
+            -105.7,
+            -1227.7
+          ],
+          "screen": [
+            651.4,
+            528.4
+          ],
+          "edgeA": [
+            629.2,
+            512.7
+          ],
+          "edgeB": [
+            673.7,
+            544.1
+          ]
+        }
+      ],
+      "_note": "屏幕坐标基于白堤全景 view=3 (scale 0.85, center [-25,-1320])，为堤头顶面中心；edgeA/edgeB 为堤头顶面两侧边角"
+    }
+  },
+  "geometry": {
+    "totalLengthM": 654,
+    "bridges": {
+      "duanqiao": {
+        "span": 56.4,
+        "s0": 0,
+        "s1": 56.4
+      },
+      "jindai": {
+        "span": 44.5,
+        "s0": 609.7,
+        "s1": 654.3
+      }
+    },
+    "treeCount": 108,
+    "grounding": {
+      "east": {
+        "p": [
+          243.09904115393857,
+          -1724.6450245468382
+        ],
+        "onLand": true
+      },
+      "west": {
+        "p": [
+          -356.59473646947913,
+          -941.7743707417845
+        ],
+        "inGushan": true
+      }
+    },
+    "ctm": {
+      "a": 0.85,
+      "b": 0,
+      "c": 0,
+      "d": 0.85
+    }
+  },
+  "materialChanges": [
+    "桃树 scale_ref 0.8 -> 1.0（与柳/全局树统一，不再为堤单独缩小）",
+    "assets.json 与 assets-v1.js 兜底值同步"
+  ]
+}

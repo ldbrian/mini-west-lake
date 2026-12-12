@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "date": "2026-12-10",
+  "note": "坐标为近似值，待在高德核对；anchor 为素材图内比例坐标(0-1)，可微调",
+  "landmarks": [
+    {"id": "duanqiao", "name": "断桥", "file": "landmarks/duanqiao@2x.webp", "lat": 30.2590, "lng": 120.1520, "anchor": [0.5, 0.75], "zoom": {"02": "symbol", "03": 56, "04": "card"}},
+    {"id": "leifeng", "name": "雷峰塔", "file": "landmarks/leifeng@2x.webp", "lat": 30.2311, "lng": 120.1488, "anchor": [0.5, 0.85], "zoom": {"02": "symbol", "03": 64, "04": "card"}},
+    {"id": "quyuan", "name": "曲院风荷", "file": "landmarks/quyuan@2x.webp", "lat": 30.2526, "lng": 120.1405, "anchor": [0.5, 0.75], "zoom": {"02": "symbol", "03": 56, "04": "card"}}
+  ],
+  "env": [
+    {"id": "willow", "name": "柳树", "file": "env/willow@2x.webp", "anchor": [0.45, 0.9], "zoom": {"03": 20, "04": 28}, "usage": "仅断桥/白堤一段"}
+  ],
+  "icons": [
+    {"id": "dropoff", "legend": "上车点/下车点", "file": "icons/dropoff@2x.webp", "anchor": [0.5, 0.85], "size": 28},
+    {"id": "bus", "legend": "公交站", "file": "icons/bus@2x.webp", "anchor": [0.5, 0.85], "size": 24},
+    {"id": "metro", "legend": "地铁站", "file": "icons/metro@2x.webp", "anchor": [0.5, 0.85], "size": 24},
+    {"id": "walk", "legend": "步行方向", "file": "icons/walk@2x.webp", "anchor": [0.5, 0.5], "size": 24, "rotatable": true}
+  ]
+}

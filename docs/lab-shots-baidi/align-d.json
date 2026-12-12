@@ -1,0 +1,221 @@
+{
+  "camera": {
+    "view": 4,
+    "scale": 5,
+    "center": {
+      "x": 230,
+      "y": -1710
+    },
+    "mode": "D",
+    "stats": {
+      "actors": 13,
+      "domNodes": 2757,
+      "mode": "D"
+    }
+  },
+  "scale": 5,
+  "liftM": 4.8,
+  "pxPerM": 5,
+  "bridges": {
+    "duanqiao": {
+      "k": 0.148304,
+      "assetSpanPx": 479.98,
+      "worldSpanM": 71.18,
+      "meta": {
+        "ends": [
+          [
+            48.7,
+            422
+          ],
+          [
+            337.6,
+            38.7
+          ]
+        ],
+        "endWidthPx": 102,
+        "deckHeightPx": 18,
+        "version": "v4"
+      },
+      "endWidthM": 15.140625,
+      "deckHeightM": 2.671875,
+      "heads": [
+        {
+          "s": 71.2,
+          "center": [
+            202.4,
+            -1666.2
+          ],
+          "halfWidth": 7.57,
+          "screen": [
+            582,
+            669.2
+          ]
+        },
+        {
+          "s": 0,
+          "center": [
+            243.1,
+            -1724.6
+          ],
+          "halfWidth": 7.57,
+          "screen": [
+            785.5,
+            376.8
+          ]
+        }
+      ],
+      "dev": [
+        {
+          "end": 0,
+          "target": [
+            202.4,
+            -1666.2
+          ],
+          "actual": [
+            201.33,
+            -1666.98
+          ],
+          "delta": [
+            -1.07,
+            -0.78
+          ],
+          "worldM": 1.325,
+          "screenPx": 6.62,
+          "targetScreen": [
+            582,
+            669
+          ],
+          "actualScreen": [
+            576.6,
+            665.1
+          ]
+        },
+        {
+          "end": 1,
+          "target": [
+            243.1,
+            -1724.6
+          ],
+          "actual": [
+            244.17,
+            -1723.82
+          ],
+          "delta": [
+            1.07,
+            0.78
+          ],
+          "worldM": 1.325,
+          "screenPx": 6.62,
+          "targetScreen": [
+            785.5,
+            377
+          ],
+          "actualScreen": [
+            790.9,
+            380.9
+          ]
+        }
+      ]
+    },
+    "jindai": {
+      "k": 0.148518,
+      "assetSpanPx": 379.94,
+      "worldSpanM": 56.43,
+      "meta": {
+        "ends": [
+          [
+            42.4,
+            340.4
+          ],
+          [
+            265.7,
+            33
+          ]
+        ],
+        "endWidthPx": 85,
+        "deckHeightPx": 16,
+        "version": "v4"
+      },
+      "endWidthM": 12.6171875,
+      "deckHeightM": 2.375,
+      "heads": [
+        {
+          "s": 660.2,
+          "center": [
+            -134.7,
+            -1186.4
+          ],
+          "halfWidth": 6.31,
+          "screen": [
+            -1103.6,
+            3067.8
+          ]
+        },
+        {
+          "s": 603.8,
+          "center": [
+            -102.3,
+            -1232.6
+          ],
+          "halfWidth": 6.31,
+          "screen": [
+            -941.4,
+            2837.1
+          ]
+        }
+      ],
+      "dev": [
+        {
+          "end": 0,
+          "target": [
+            -134.7,
+            -1186.4
+          ],
+          "actual": [
+            -135.08,
+            -1186.67
+          ],
+          "delta": [
+            -0.38,
+            -0.27
+          ],
+          "worldM": 0.469,
+          "screenPx": 2.35,
+          "targetScreen": [
+            -1103.5,
+            3068
+          ],
+          "actualScreen": [
+            -1105.4,
+            3066.6
+          ]
+        },
+        {
+          "end": 1,
+          "target": [
+            -102.3,
+            -1232.6
+          ],
+          "actual": [
+            -101.92,
+            -1232.33
+          ],
+          "delta": [
+            0.38,
+            0.27
+          ],
+          "worldM": 0.469,
+          "screenPx": 2.35,
+          "targetScreen": [
+            -941.5,
+            2837
+          ],
+          "actualScreen": [
+            -939.6,
+            2838.4
+          ]
+        }
+      ]
+    }
+  }
+}

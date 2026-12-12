@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="140" viewBox="0 0 100 140">
+  <ellipse cx="50" cy="130" rx="32" ry="7" fill="var(--shadow)" opacity=".35"/>
+  <g stroke="var(--ink)" stroke-width="1.4" fill="var(--wall)">
+    <rect x="38" y="44" width="24" height="86"/>
+    <path d="M26 46 L74 46 L62 34 L38 34 Z" fill="var(--roof)"/>
+    <path d="M30 30 L70 30 L58 20 L42 20 Z" fill="var(--roof)"/>
+    <path d="M36 16 L64 16 L54 8 L46 8 Z" fill="var(--roof)"/>
+  </g>
+  <g stroke="var(--ink)" stroke-width=".8" opacity=".55" fill="none">
+    <path d="M38 60 L62 60 M38 76 L62 76 M38 92 L62 92 M38 108 L62 108"/>
+    <path d="M44 44 L44 130 M56 44 L56 130"/>
+  </g>
+  <path d="M50 8 L50 0" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="50" cy="4" r="3" fill="var(--accent)"/>
+  <g fill="var(--accent)" opacity=".8">
+    <rect x="43" y="48" width="14" height="10" rx="1"/>
+    <rect x="43" y="80" width="14" height="10" rx="1"/>
+    <rect x="43" y="112" width="14" height="10" rx="1"/>
+  </g>
+  <path d="M30 48 L30 62 M70 48 L70 62" stroke="var(--roof)" stroke-width="2"/>
+</svg>

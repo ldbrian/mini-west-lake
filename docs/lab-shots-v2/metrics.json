@@ -1,0 +1,1407 @@
+{
+  "capturedAt": "2026-12-12T01:17:38.943Z",
+  "viewport": "1440x900",
+  "browser": "Chrome headless=new / --disable-gpu",
+  "pack": "assets/xihu-assets-v1-sample02 (cumulative sample01)",
+  "treeUnitM": 38,
+  "scaleRef": {
+    "oak": 1,
+    "willow": 1,
+    "pine": 1.15,
+    "shrub": 0.35,
+    "rock": 0.25,
+    "santan": 0.9,
+    "bridge": 1,
+    "huxinting": 1.6
+  },
+  "note": "families 的 *Px 为 getBoundingClientRect 实际可见内容高；rock/shrub 源图留白大，视觉高比例低",
+  "symbols": [
+    {
+      "id": "xl-tree-oak-02",
+      "x": 41,
+      "y": 36.1,
+      "w": 183.4,
+      "h": 215.9
+    },
+    {
+      "id": "xl-tree-oak-03",
+      "x": 41,
+      "y": 36.1,
+      "w": 178,
+      "h": 215.9
+    },
+    {
+      "id": "xl-tree-willow-01",
+      "x": 36,
+      "y": 51.4,
+      "w": 190,
+      "h": 200.6
+    },
+    {
+      "id": "xl-tree-willow-02",
+      "x": 36,
+      "y": 51.4,
+      "w": 190,
+      "h": 200.6
+    },
+    {
+      "id": "xl-tree-willow-03",
+      "x": 36,
+      "y": 51.4,
+      "w": 190,
+      "h": 200.6
+    },
+    {
+      "id": "xl-tree-oak-01",
+      "x": 40.4,
+      "y": 36.1,
+      "w": 178.6,
+      "h": 215.9
+    },
+    {
+      "id": "xl-tree-pine-01",
+      "x": 48.7,
+      "y": 46,
+      "w": 164.6,
+      "h": 206
+    },
+    {
+      "id": "xl-tree-pine-02",
+      "x": 46,
+      "y": 56.6,
+      "w": 170,
+      "h": 195.4
+    },
+    {
+      "id": "xl-shrub-01",
+      "x": 31.2,
+      "y": 129.6,
+      "w": 189.8,
+      "h": 125.4
+    },
+    {
+      "id": "xl-tree-pine-03",
+      "x": 29,
+      "y": 57.5,
+      "w": 204,
+      "h": 194.5
+    },
+    {
+      "id": "xl-shrub-02",
+      "x": 37.6,
+      "y": 129.6,
+      "w": 195.1,
+      "h": 124.5
+    },
+    {
+      "id": "xl-shrub-flower-01",
+      "x": 29.4,
+      "y": 129.6,
+      "w": 191.6,
+      "h": 123.3
+    },
+    {
+      "id": "xl-rock-01",
+      "x": 10.5,
+      "y": 130,
+      "w": 211.6,
+      "h": 126.5
+    },
+    {
+      "id": "xl-rock-03",
+      "x": 9.7,
+      "y": 138.5,
+      "w": 223.4,
+      "h": 118
+    },
+    {
+      "id": "xl-rock-02",
+      "x": 31.9,
+      "y": 129.2,
+      "w": 193.3,
+      "h": 125.3
+    },
+    {
+      "id": "xl-bridge-arch-small-01",
+      "x": 30,
+      "y": 94,
+      "w": 452,
+      "h": 142
+    },
+    {
+      "id": "xl-landmark-santan-tower-01",
+      "x": 82,
+      "y": 58,
+      "w": 97,
+      "h": 197
+    }
+  ],
+  "samples": [
+    {
+      "view": 0,
+      "mode": "C",
+      "scale": 0.34,
+      "families": {
+        "oak": {
+          "n": 60,
+          "min": 15.5,
+          "p25": 15.8,
+          "med": 16.1,
+          "p75": 16.4,
+          "max": 16.8
+        },
+        "willow": {
+          "n": 79,
+          "min": 16,
+          "p25": 16.2,
+          "med": 16.4,
+          "p75": 16.6,
+          "max": 16.8
+        },
+        "pine": {
+          "n": 11,
+          "min": 16.7,
+          "p25": 17,
+          "med": 17.3,
+          "p75": 17.5,
+          "max": 17.8
+        },
+        "shrub": {
+          "n": 23,
+          "min": 14.4,
+          "p25": 14.6,
+          "med": 15.1,
+          "p75": 15.9,
+          "max": 16.3
+        },
+        "rock": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "cKinds": {
+        "broadleaf": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "willow": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "pine": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "shrub": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "towers": {
+        "n": 3,
+        "min": 20,
+        "p25": 20,
+        "med": 20,
+        "p75": 20,
+        "max": 20
+      },
+      "towerBoxes": [
+        [
+          13.5,
+          20
+        ],
+        [
+          13.5,
+          20
+        ],
+        [
+          13.5,
+          20
+        ]
+      ],
+      "landmarkPx": null,
+      "renderMs": 0.427,
+      "domNodes": 2963,
+      "actors": 179,
+      "dStyleCount": 179,
+      "report": {
+        "treeUnitM": 38,
+        "mode": "C",
+        "views": [
+          {
+            "id": "overview",
+            "scale": 0.34,
+            "treePxBase": 12.92,
+            "treePxMin": 11.37,
+            "treePxMax": 14.47,
+            "pinePx": 14.86,
+            "shrubPx": 4.52,
+            "rockPx": 3.23,
+            "santanPx": 11.63,
+            "bridgePx": 12.92,
+            "landmarkPx": 20.67
+          },
+          {
+            "id": "island",
+            "scale": 1.7,
+            "treePxBase": 64.6,
+            "treePxMin": 56.85,
+            "treePxMax": 72.35,
+            "pinePx": 74.29,
+            "shrubPx": 22.61,
+            "rockPx": 16.15,
+            "santanPx": 58.14,
+            "bridgePx": 64.6,
+            "landmarkPx": 103.36
+          },
+          {
+            "id": "detail",
+            "scale": 3.2,
+            "treePxBase": 121.6,
+            "treePxMin": 107.01,
+            "treePxMax": 136.19,
+            "pinePx": 139.84,
+            "shrubPx": 42.56,
+            "rockPx": 30.4,
+            "santanPx": 109.44,
+            "bridgePx": 121.6,
+            "landmarkPx": 194.56
+          }
+        ],
+        "scaleRef": {
+          "oak": 1,
+          "willow": 1,
+          "pine": 1.15,
+          "shrub": 0.35,
+          "rock": 0.25,
+          "bridge": 1,
+          "santan": 0.9,
+          "huxinting": 1.6
+        },
+        "variants": {
+          "oak": 3,
+          "willow": 3,
+          "pine": 3,
+          "shrub": 3,
+          "rock": 3
+        },
+        "singles": [],
+        "dNaturalCount": 0,
+        "dByFamily": {},
+        "dActive": 0,
+        "stats": {
+          "actors": 179,
+          "domNodes": 2963,
+          "mode": "C"
+        },
+        "testLandmark": {
+          "x": -425.59230769230777,
+          "y": 627.710202849003,
+          "worldH": 60.800000000000004
+        }
+      },
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.66,
+        "p95Ms": 16.7,
+        "maxMs": 16.8,
+        "fps": 60
+      }
+    },
+    {
+      "view": 0,
+      "mode": "D",
+      "scale": 0.34,
+      "families": {
+        "oak": {
+          "n": 60,
+          "min": 9.7,
+          "p25": 10.3,
+          "med": 11,
+          "p75": 11.5,
+          "max": 12.1
+        },
+        "willow": {
+          "n": 79,
+          "min": 8.9,
+          "p25": 9.6,
+          "med": 10.2,
+          "p75": 10.8,
+          "max": 11.3
+        },
+        "pine": {
+          "n": 11,
+          "min": 9.9,
+          "p25": 10.9,
+          "med": 11.6,
+          "p75": 12.2,
+          "max": 13.3
+        },
+        "shrub": {
+          "n": 23,
+          "min": 1.9,
+          "p25": 2.1,
+          "med": 2.3,
+          "p75": 2.4,
+          "max": 2.4
+        },
+        "rock": {
+          "n": 6,
+          "min": 1.5,
+          "p25": 1.5,
+          "med": 1.5,
+          "p75": 1.6,
+          "max": 1.7
+        }
+      },
+      "cKinds": {
+        "broadleaf": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "willow": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "pine": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "shrub": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "towers": {
+        "n": 3,
+        "min": 8.9,
+        "p25": 8.9,
+        "med": 8.9,
+        "p75": 8.9,
+        "max": 8.9
+      },
+      "towerBoxes": [
+        [
+          4.4,
+          8.9
+        ],
+        [
+          4.4,
+          8.9
+        ],
+        [
+          4.4,
+          8.9
+        ]
+      ],
+      "landmarkPx": [
+        23.1,
+        20.7
+      ],
+      "renderMs": 0.443,
+      "domNodes": 1564,
+      "actors": 186,
+      "dStyleCount": 179,
+      "report": {
+        "treeUnitM": 38,
+        "mode": "D",
+        "views": [
+          {
+            "id": "overview",
+            "scale": 0.34,
+            "treePxBase": 12.92,
+            "treePxMin": 11.37,
+            "treePxMax": 14.47,
+            "pinePx": 14.86,
+            "shrubPx": 4.52,
+            "rockPx": 3.23,
+            "santanPx": 11.63,
+            "bridgePx": 12.92,
+            "landmarkPx": 20.67
+          },
+          {
+            "id": "island",
+            "scale": 1.7,
+            "treePxBase": 64.6,
+            "treePxMin": 56.85,
+            "treePxMax": 72.35,
+            "pinePx": 74.29,
+            "shrubPx": 22.61,
+            "rockPx": 16.15,
+            "santanPx": 58.14,
+            "bridgePx": 64.6,
+            "landmarkPx": 103.36
+          },
+          {
+            "id": "detail",
+            "scale": 3.2,
+            "treePxBase": 121.6,
+            "treePxMin": 107.01,
+            "treePxMax": 136.19,
+            "pinePx": 139.84,
+            "shrubPx": 42.56,
+            "rockPx": 30.4,
+            "santanPx": 109.44,
+            "bridgePx": 121.6,
+            "landmarkPx": 194.56
+          }
+        ],
+        "scaleRef": {
+          "oak": 1,
+          "willow": 1,
+          "pine": 1.15,
+          "shrub": 0.35,
+          "rock": 0.25,
+          "bridge": 1,
+          "santan": 0.9,
+          "huxinting": 1.6
+        },
+        "variants": {
+          "oak": 3,
+          "willow": 3,
+          "pine": 3,
+          "shrub": 3,
+          "rock": 3
+        },
+        "singles": [
+          "santan"
+        ],
+        "dNaturalCount": 179,
+        "dByFamily": {
+          "oak": 60,
+          "willow": 79,
+          "pine": 11,
+          "shrub": 23,
+          "rock": 6
+        },
+        "dActive": 182,
+        "stats": {
+          "actors": 186,
+          "domNodes": 1564,
+          "mode": "D"
+        },
+        "testLandmark": {
+          "x": -425.59230769230777,
+          "y": 627.710202849003,
+          "worldH": 60.800000000000004
+        }
+      },
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.67,
+        "p95Ms": 16.8,
+        "maxMs": 16.8,
+        "fps": 60
+      }
+    },
+    {
+      "view": 1,
+      "mode": "C",
+      "scale": 1.7,
+      "families": {
+        "oak": {
+          "n": 46,
+          "min": 32,
+          "p25": 40.8,
+          "med": 44.9,
+          "p75": 47.9,
+          "max": 61.4
+        },
+        "willow": {
+          "n": 44,
+          "min": 34.3,
+          "p25": 44.9,
+          "med": 48.3,
+          "p75": 53.4,
+          "max": 62
+        },
+        "pine": {
+          "n": 10,
+          "min": 37.7,
+          "p25": 38.7,
+          "med": 44.9,
+          "p75": 46.3,
+          "max": 49.3
+        },
+        "shrub": {
+          "n": 20,
+          "min": 32.9,
+          "p25": 38.1,
+          "med": 41.5,
+          "p75": 45.3,
+          "max": 50.3
+        },
+        "rock": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "cKinds": {
+        "broadleaf": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "willow": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "pine": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "shrub": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "towers": {
+        "n": 3,
+        "min": 28.9,
+        "p25": 28.9,
+        "med": 28.9,
+        "p75": 30.3,
+        "max": 30.3
+      },
+      "towerBoxes": [
+        [
+          19.5,
+          28.9
+        ],
+        [
+          20.4,
+          30.3
+        ],
+        [
+          19.5,
+          28.9
+        ]
+      ],
+      "landmarkPx": null,
+      "renderMs": 0.34,
+      "domNodes": 2963,
+      "actors": 125,
+      "dStyleCount": 179,
+      "report": {
+        "treeUnitM": 38,
+        "mode": "C",
+        "views": [
+          {
+            "id": "overview",
+            "scale": 0.34,
+            "treePxBase": 12.92,
+            "treePxMin": 11.37,
+            "treePxMax": 14.47,
+            "pinePx": 14.86,
+            "shrubPx": 4.52,
+            "rockPx": 3.23,
+            "santanPx": 11.63,
+            "bridgePx": 12.92,
+            "landmarkPx": 20.67
+          },
+          {
+            "id": "island",
+            "scale": 1.7,
+            "treePxBase": 64.6,
+            "treePxMin": 56.85,
+            "treePxMax": 72.35,
+            "pinePx": 74.29,
+            "shrubPx": 22.61,
+            "rockPx": 16.15,
+            "santanPx": 58.14,
+            "bridgePx": 64.6,
+            "landmarkPx": 103.36
+          },
+          {
+            "id": "detail",
+            "scale": 3.2,
+            "treePxBase": 121.6,
+            "treePxMin": 107.01,
+            "treePxMax": 136.19,
+            "pinePx": 139.84,
+            "shrubPx": 42.56,
+            "rockPx": 30.4,
+            "santanPx": 109.44,
+            "bridgePx": 121.6,
+            "landmarkPx": 194.56
+          }
+        ],
+        "scaleRef": {
+          "oak": 1,
+          "willow": 1,
+          "pine": 1.15,
+          "shrub": 0.35,
+          "rock": 0.25,
+          "bridge": 1,
+          "santan": 0.9,
+          "huxinting": 1.6
+        },
+        "variants": {
+          "oak": 3,
+          "willow": 3,
+          "pine": 3,
+          "shrub": 3,
+          "rock": 3
+        },
+        "singles": [],
+        "dNaturalCount": 0,
+        "dByFamily": {},
+        "dActive": 0,
+        "stats": {
+          "actors": 125,
+          "domNodes": 2963,
+          "mode": "C"
+        },
+        "testLandmark": {
+          "x": -425.59230769230777,
+          "y": 627.710202849003,
+          "worldH": 60.800000000000004
+        }
+      },
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.67,
+        "p95Ms": 16.8,
+        "maxMs": 16.8,
+        "fps": 60
+      }
+    },
+    {
+      "view": 1,
+      "mode": "D",
+      "scale": 1.7,
+      "families": {
+        "oak": {
+          "n": 46,
+          "min": 48.3,
+          "p25": 51.2,
+          "med": 53.2,
+          "p75": 57.4,
+          "max": 60.7
+        },
+        "willow": {
+          "n": 44,
+          "min": 44.6,
+          "p25": 47.6,
+          "med": 50.7,
+          "p75": 54.3,
+          "max": 56.4
+        },
+        "pine": {
+          "n": 10,
+          "min": 49.7,
+          "p25": 54.2,
+          "med": 58.1,
+          "p75": 61,
+          "max": 66.6
+        },
+        "shrub": {
+          "n": 20,
+          "min": 9.7,
+          "p25": 10.7,
+          "med": 11.4,
+          "p75": 11.8,
+          "max": 12.2
+        },
+        "rock": {
+          "n": 6,
+          "min": 7.3,
+          "p25": 7.3,
+          "med": 7.7,
+          "p75": 7.9,
+          "max": 8.3
+        }
+      },
+      "cKinds": {
+        "broadleaf": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "willow": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "pine": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "shrub": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "towers": {
+        "n": 3,
+        "min": 44.7,
+        "p25": 44.7,
+        "med": 44.7,
+        "p75": 44.7,
+        "max": 44.7
+      },
+      "towerBoxes": [
+        [
+          22,
+          44.7
+        ],
+        [
+          22,
+          44.7
+        ],
+        [
+          22,
+          44.7
+        ]
+      ],
+      "landmarkPx": [
+        115.7,
+        103.4
+      ],
+      "renderMs": 0.357,
+      "domNodes": 1564,
+      "actors": 132,
+      "dStyleCount": 179,
+      "report": {
+        "treeUnitM": 38,
+        "mode": "D",
+        "views": [
+          {
+            "id": "overview",
+            "scale": 0.34,
+            "treePxBase": 12.92,
+            "treePxMin": 11.37,
+            "treePxMax": 14.47,
+            "pinePx": 14.86,
+            "shrubPx": 4.52,
+            "rockPx": 3.23,
+            "santanPx": 11.63,
+            "bridgePx": 12.92,
+            "landmarkPx": 20.67
+          },
+          {
+            "id": "island",
+            "scale": 1.7,
+            "treePxBase": 64.6,
+            "treePxMin": 56.85,
+            "treePxMax": 72.35,
+            "pinePx": 74.29,
+            "shrubPx": 22.61,
+            "rockPx": 16.15,
+            "santanPx": 58.14,
+            "bridgePx": 64.6,
+            "landmarkPx": 103.36
+          },
+          {
+            "id": "detail",
+            "scale": 3.2,
+            "treePxBase": 121.6,
+            "treePxMin": 107.01,
+            "treePxMax": 136.19,
+            "pinePx": 139.84,
+            "shrubPx": 42.56,
+            "rockPx": 30.4,
+            "santanPx": 109.44,
+            "bridgePx": 121.6,
+            "landmarkPx": 194.56
+          }
+        ],
+        "scaleRef": {
+          "oak": 1,
+          "willow": 1,
+          "pine": 1.15,
+          "shrub": 0.35,
+          "rock": 0.25,
+          "bridge": 1,
+          "santan": 0.9,
+          "huxinting": 1.6
+        },
+        "variants": {
+          "oak": 3,
+          "willow": 3,
+          "pine": 3,
+          "shrub": 3,
+          "rock": 3
+        },
+        "singles": [
+          "santan"
+        ],
+        "dNaturalCount": 179,
+        "dByFamily": {
+          "oak": 60,
+          "willow": 79,
+          "pine": 11,
+          "shrub": 23,
+          "rock": 6
+        },
+        "dActive": 182,
+        "stats": {
+          "actors": 132,
+          "domNodes": 1564,
+          "mode": "D"
+        },
+        "testLandmark": {
+          "x": -425.59230769230777,
+          "y": 627.710202849003,
+          "worldH": 60.800000000000004
+        }
+      },
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.67,
+        "p95Ms": 16.7,
+        "maxMs": 16.8,
+        "fps": 60
+      }
+    },
+    {
+      "view": 2,
+      "mode": "C",
+      "scale": 3.2,
+      "families": {
+        "oak": {
+          "n": 42,
+          "min": 60.3,
+          "p25": 70.3,
+          "med": 84.3,
+          "p75": 90.2,
+          "max": 103.5
+        },
+        "willow": {
+          "n": 23,
+          "min": 64.5,
+          "p25": 76.2,
+          "med": 87.7,
+          "p75": 96.1,
+          "max": 103.6
+        },
+        "pine": {
+          "n": 10,
+          "min": 71,
+          "p25": 72.8,
+          "med": 84.5,
+          "p75": 87.2,
+          "max": 92.8
+        },
+        "shrub": {
+          "n": 20,
+          "min": 61.9,
+          "p25": 71.6,
+          "med": 78,
+          "p75": 85.3,
+          "max": 94.7
+        },
+        "rock": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "cKinds": {
+        "broadleaf": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "willow": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "pine": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "shrub": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "towers": {
+        "n": 3,
+        "min": 54.4,
+        "p25": 54.4,
+        "med": 54.4,
+        "p75": 57.1,
+        "max": 57.1
+      },
+      "towerBoxes": [
+        [
+          36.6,
+          54.4
+        ],
+        [
+          38.4,
+          57.1
+        ],
+        [
+          36.6,
+          54.4
+        ]
+      ],
+      "landmarkPx": null,
+      "renderMs": 0.46,
+      "domNodes": 2963,
+      "actors": 100,
+      "dStyleCount": 179,
+      "report": {
+        "treeUnitM": 38,
+        "mode": "C",
+        "views": [
+          {
+            "id": "overview",
+            "scale": 0.34,
+            "treePxBase": 12.92,
+            "treePxMin": 11.37,
+            "treePxMax": 14.47,
+            "pinePx": 14.86,
+            "shrubPx": 4.52,
+            "rockPx": 3.23,
+            "santanPx": 11.63,
+            "bridgePx": 12.92,
+            "landmarkPx": 20.67
+          },
+          {
+            "id": "island",
+            "scale": 1.7,
+            "treePxBase": 64.6,
+            "treePxMin": 56.85,
+            "treePxMax": 72.35,
+            "pinePx": 74.29,
+            "shrubPx": 22.61,
+            "rockPx": 16.15,
+            "santanPx": 58.14,
+            "bridgePx": 64.6,
+            "landmarkPx": 103.36
+          },
+          {
+            "id": "detail",
+            "scale": 3.2,
+            "treePxBase": 121.6,
+            "treePxMin": 107.01,
+            "treePxMax": 136.19,
+            "pinePx": 139.84,
+            "shrubPx": 42.56,
+            "rockPx": 30.4,
+            "santanPx": 109.44,
+            "bridgePx": 121.6,
+            "landmarkPx": 194.56
+          }
+        ],
+        "scaleRef": {
+          "oak": 1,
+          "willow": 1,
+          "pine": 1.15,
+          "shrub": 0.35,
+          "rock": 0.25,
+          "bridge": 1,
+          "santan": 0.9,
+          "huxinting": 1.6
+        },
+        "variants": {
+          "oak": 3,
+          "willow": 3,
+          "pine": 3,
+          "shrub": 3,
+          "rock": 3
+        },
+        "singles": [],
+        "dNaturalCount": 0,
+        "dByFamily": {},
+        "dActive": 0,
+        "stats": {
+          "actors": 100,
+          "domNodes": 2963,
+          "mode": "C"
+        },
+        "testLandmark": {
+          "x": -425.59230769230777,
+          "y": 627.710202849003,
+          "worldH": 60.800000000000004
+        }
+      },
+      "raf": {
+        "frames": 56,
+        "avgMs": 23.51,
+        "p95Ms": 33.4,
+        "maxMs": 33.4,
+        "fps": 42.5
+      }
+    },
+    {
+      "view": 2,
+      "mode": "D",
+      "scale": 3.2,
+      "families": {
+        "oak": {
+          "n": 42,
+          "min": 91,
+          "p25": 96.2,
+          "med": 99.5,
+          "p75": 107.3,
+          "max": 114.3
+        },
+        "willow": {
+          "n": 23,
+          "min": 83.9,
+          "p25": 89.7,
+          "med": 96.7,
+          "p75": 102.6,
+          "max": 106.2
+        },
+        "pine": {
+          "n": 10,
+          "min": 93.5,
+          "p25": 102.1,
+          "med": 109.4,
+          "p75": 114.8,
+          "max": 125.4
+        },
+        "shrub": {
+          "n": 20,
+          "min": 18.2,
+          "p25": 20.2,
+          "med": 21.5,
+          "p75": 22.3,
+          "max": 23
+        },
+        "rock": {
+          "n": 6,
+          "min": 13.7,
+          "p25": 13.8,
+          "med": 14.5,
+          "p75": 14.9,
+          "max": 15.6
+        }
+      },
+      "cKinds": {
+        "broadleaf": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "willow": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "pine": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "shrub": {
+          "n": 0,
+          "min": 0,
+          "p25": 0,
+          "med": 0,
+          "p75": 0,
+          "max": 0
+        }
+      },
+      "towers": {
+        "n": 3,
+        "min": 84.2,
+        "p25": 84.2,
+        "med": 84.2,
+        "p75": 84.2,
+        "max": 84.2
+      },
+      "towerBoxes": [
+        [
+          41.5,
+          84.2
+        ],
+        [
+          41.5,
+          84.2
+        ],
+        [
+          41.5,
+          84.2
+        ]
+      ],
+      "landmarkPx": [
+        217.8,
+        194.5
+      ],
+      "renderMs": 0.263,
+      "domNodes": 1564,
+      "actors": 107,
+      "dStyleCount": 179,
+      "report": {
+        "treeUnitM": 38,
+        "mode": "D",
+        "views": [
+          {
+            "id": "overview",
+            "scale": 0.34,
+            "treePxBase": 12.92,
+            "treePxMin": 11.37,
+            "treePxMax": 14.47,
+            "pinePx": 14.86,
+            "shrubPx": 4.52,
+            "rockPx": 3.23,
+            "santanPx": 11.63,
+            "bridgePx": 12.92,
+            "landmarkPx": 20.67
+          },
+          {
+            "id": "island",
+            "scale": 1.7,
+            "treePxBase": 64.6,
+            "treePxMin": 56.85,
+            "treePxMax": 72.35,
+            "pinePx": 74.29,
+            "shrubPx": 22.61,
+            "rockPx": 16.15,
+            "santanPx": 58.14,
+            "bridgePx": 64.6,
+            "landmarkPx": 103.36
+          },
+          {
+            "id": "detail",
+            "scale": 3.2,
+            "treePxBase": 121.6,
+            "treePxMin": 107.01,
+            "treePxMax": 136.19,
+            "pinePx": 139.84,
+            "shrubPx": 42.56,
+            "rockPx": 30.4,
+            "santanPx": 109.44,
+            "bridgePx": 121.6,
+            "landmarkPx": 194.56
+          }
+        ],
+        "scaleRef": {
+          "oak": 1,
+          "willow": 1,
+          "pine": 1.15,
+          "shrub": 0.35,
+          "rock": 0.25,
+          "bridge": 1,
+          "santan": 0.9,
+          "huxinting": 1.6
+        },
+        "variants": {
+          "oak": 3,
+          "willow": 3,
+          "pine": 3,
+          "shrub": 3,
+          "rock": 3
+        },
+        "singles": [
+          "santan"
+        ],
+        "dNaturalCount": 179,
+        "dByFamily": {
+          "oak": 60,
+          "willow": 79,
+          "pine": 11,
+          "shrub": 23,
+          "rock": 6
+        },
+        "dActive": 182,
+        "stats": {
+          "actors": 107,
+          "domNodes": 1564,
+          "mode": "D"
+        },
+        "testLandmark": {
+          "x": -425.59230769230777,
+          "y": 627.710202849003,
+          "worldH": 60.800000000000004
+        }
+      },
+      "raf": {
+        "frames": 56,
+        "avgMs": 23.81,
+        "p95Ms": 33.4,
+        "maxMs": 33.4,
+        "fps": 42
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "label": "oak",
+      "uid": "xiaoyingzhou-tree-0",
+      "root": [
+        719.68,
+        -321.22
+      ],
+      "anchor": [
+        719.68,
+        -321.22
+      ],
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "label": "oak",
+      "uid": "xiaoyingzhou-tree-1",
+      "root": [
+        578.27,
+        -247.32
+      ],
+      "anchor": [
+        578.27,
+        -247.32
+      ],
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "label": "pine",
+      "uid": "xiaoyingzhou-tree-4",
+      "root": [
+        829.74,
+        -291.47
+      ],
+      "anchor": [
+        829.74,
+        -291.47
+      ],
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "label": "pine",
+      "uid": "xiaoyingzhou-tree-12",
+      "root": [
+        497.96,
+        -76.15
+      ],
+      "anchor": [
+        497.96,
+        -76.15
+      ],
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "label": "rock",
+      "uid": "xiaoyingzhou-rock-1",
+      "root": [
+        1191.92,
+        241.24
+      ],
+      "anchor": [
+        1191.89,
+        241.3
+      ],
+      "dx": 0.029,
+      "dy": -0.065
+    },
+    {
+      "label": "santan",
+      "uid": "lantern-0",
+      "root": [
+        433.33,
+        810.42
+      ],
+      "anchor": [
+        433.36,
+        810.49
+      ],
+      "dx": -0.025,
+      "dy": -0.074
+    }
+  ],
+  "errors": []
+}

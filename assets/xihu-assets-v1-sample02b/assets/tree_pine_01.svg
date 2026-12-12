@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- tree_pine · seed 1 · 1.15 单位 · 锚点 (128,252) · 光源左上 -->
+<path class="trunk" fill="#7A5034" d="M121 252 C122 238 123 224 123 207 L134 207 C134 224 135 238 136 252 Z"/>
+<path class="trunk-shade" fill="#5C3B27" d="M129 252 C129 238 130 224 130 207 L134 207 C134 224 135 238 136 252 Z"/>
+<path class="leaf-dark" fill="#2F6B4F" d="M133.5 50.0 C120.9 72.3 100.0 80.6 91.6 100.1 L175.4 100.1 C167.0 80.6 146.1 72.3 133.5 50.0 Z"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="105.6" cy="95.6" rx="15.3" ry="11.2"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="133.5" cy="95.6" rx="15.3" ry="11.2"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="161.4" cy="95.6" rx="15.3" ry="11.2"/>
+<path class="leaf-mid" fill="#3F8660" d="M129.5 46.0 C117.7 68.3 98.0 76.6 90.2 96.1 L168.9 96.1 C161.0 76.6 141.3 68.3 129.5 46.0 Z"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="103.3" cy="91.6" rx="14.4" ry="10.5"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="129.5" cy="91.6" rx="14.4" ry="10.5"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="155.7" cy="91.6" rx="14.4" ry="10.5"/>
+<path class="leaf-light" fill="#5FA578" d="M128.5 49.0 C120.0 71.0 105.4 76.6 96.2 90.5 C109.6 89.4 120.0 79.4 127.2 73.8 Z"/>
+<ellipse class="leaf-hi" fill="#8CC79A" cx="112.9" cy="86.1" rx="3.8" ry="4.5"/>
+<path class="leaf-dark" fill="#2F6B4F" d="M132.3 80.6 C113.9 102.9 83.4 136.3 71.2 155.7 L193.3 155.7 C181.1 136.3 150.6 102.9 132.3 80.6 Z"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="91.6" cy="151.3" rx="22.4" ry="16.3"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="132.3" cy="151.3" rx="22.4" ry="16.3"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="173.0" cy="151.3" rx="22.4" ry="16.3"/>
+<path class="leaf-mid" fill="#3F8660" d="M128.3 76.6 C111.0 98.9 82.3 132.3 70.9 151.7 L185.6 151.7 C174.2 132.3 145.5 98.9 128.3 76.6 Z"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="90.0" cy="147.3" rx="21.0" ry="15.3"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="128.3" cy="147.3" rx="21.0" ry="15.3"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="166.5" cy="147.3" rx="21.0" ry="15.3"/>
+<path class="leaf-light" fill="#5FA578" d="M127.3 79.6 C114.0 101.7 92.6 132.3 79.2 146.2 C98.7 145.1 114.0 135.0 124.4 104.4 Z"/>
+<ellipse class="leaf-hi" fill="#8CC79A" cx="103.6" cy="141.7" rx="5.5" ry="4.5"/>
+<path class="leaf-dark" fill="#2F6B4F" d="M131.0 136.3 C106.9 158.5 66.8 191.9 50.8 211.4 L211.2 211.4 C195.2 191.9 155.1 158.5 131.0 136.3 Z"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="70.8" cy="206.9" rx="22.1" ry="16.0"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="110.9" cy="206.9" rx="22.1" ry="16.0"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="151.1" cy="206.9" rx="22.1" ry="16.0"/>
+<ellipse class="leaf-dark" fill="#2F6B4F" cx="191.2" cy="206.9" rx="22.1" ry="16.0"/>
+<path class="leaf-mid" fill="#3F8660" d="M127.0 132.3 C104.4 154.5 66.7 187.9 51.6 207.4 L202.4 207.4 C187.3 187.9 149.6 154.5 127.0 132.3 Z"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="70.4" cy="202.9" rx="20.7" ry="15.1"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="108.1" cy="202.9" rx="20.7" ry="15.1"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="145.9" cy="202.9" rx="20.7" ry="15.1"/>
+<ellipse class="leaf-mid" fill="#3F8660" cx="183.6" cy="202.9" rx="20.7" ry="15.1"/>
+<path class="leaf-light" fill="#5FA578" d="M126.0 135.3 C107.9 157.3 79.9 187.9 62.2 201.8 C87.9 200.7 107.9 190.7 121.6 160.1 Z"/>
+<ellipse class="leaf-hi" fill="#8CC79A" cx="94.3" cy="197.4" rx="7.2" ry="4.5"/>
+</svg>

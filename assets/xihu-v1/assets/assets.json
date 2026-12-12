@@ -1,0 +1,377 @@
+{
+ "spec": "Asset Direction V1.0 · 资产接口草案 v0.1（Hark 提议，未经开发端确认）",
+ "view": "正对屏幕下方（南），不旋转 45°；竖立立牌，略带俯视；与 V0.1 地面正俯视北朝上 + 岛体向下挤出一致",
+ "light": "左上，亮面在左/上，暗面在右/下；资产不含接地投影，由程序画（参考：右下偏移的柔和椭圆）",
+ "assets": [
+  {
+   "name": "tree_oak_01..03",
+   "category": "基础资产/乔木",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 1.0,
+   "tint": "class: trunk, trunk-shade, leaf-dark, leaf-mid, leaf-light, leaf-hi（CSS 覆盖 fill）",
+   "reuse": true,
+   "generator": "gen/oak.py <seed>"
+  },
+  {
+   "name": "tree_willow_01..03",
+   "category": "基础资产/柳树",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 1.0,
+   "tint": "同上",
+   "reuse": true,
+   "generator": "gen/willow.py <seed>"
+  },
+  {
+   "name": "landmark_huxinting_01",
+   "category": "精品地标",
+   "format": "png+webp",
+   "size": "2048x1829",
+   "anchor": "底边中心，距底 20px（台基底面）",
+   "scale_ref": 1.6,
+   "tint": false,
+   "reuse": false,
+   "note": "金黄琉璃瓦重檐四角亭；只含亭与台基，不含岛和水"
+  },
+  {
+   "name": "tree_pine_01..03",
+   "category": "基础资产/松树",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 1.15,
+   "tint": "同乔木 class",
+   "reuse": true,
+   "generator": "gen/pine.py <seed>"
+  },
+  {
+   "name": "shrub_01..02, shrub_flower_01",
+   "category": "基础资产/灌木",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 0.35,
+   "tint": "leaf-*；花灌木另有 flower, flower-hi",
+   "reuse": true,
+   "generator": "gen/shrub.py <seed> [flower]"
+  },
+  {
+   "name": "rock_01..03",
+   "category": "基础资产/岩石",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 0.25,
+   "tint": "rock-dark, rock-mid, rock-light, rock-hi, moss",
+   "reuse": true,
+   "generator": "gen/rock.py <seed>",
+   "note": "岸边湖石/山石；可成组散放"
+  },
+  {
+   "name": "bridge_arch_small_01",
+   "category": "环境模块/小桥",
+   "format": "svg",
+   "size": "viewBox 512x256",
+   "anchor": [
+    256,
+    236
+   ],
+   "ends": [
+    [
+     40,
+     214
+    ],
+    [
+     472,
+     214
+    ]
+   ],
+   "scale_ref": "整幅 256 高 = 1.0 单位（桥长约 1.7 单位）",
+   "tint": "stone-*, rail, rail-shade, water-shade",
+   "reuse": true,
+   "generator": "gen/bridge.py",
+   "note": "旧版纯侧立面，视角不对，弃用；改用 gen/archbridge.py"
+  },
+  {
+   "name": "landmark_santan_tower_01",
+   "category": "精品地标/三潭印月石塔",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    248
+   ],
+   "scale_ref": 1.4,
+   "tint": "stone-*, hole, water-ring",
+   "reuse": "三座同模，程序摆三处",
+   "generator": "gen/santan.py",
+   "note": "v2 按实景轮廓重画：水中宽座、扁球塔身赤道圆孔、托盘、短鼓、宽伞盖、葫芦顶；实物约 2 米，独立水中地标夸张放大到 1.4；三座同模"
+  },
+  {
+   "name": "tree_peach_01..03",
+   "area": "白堤",
+   "category": "基础资产/桃树",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 0.8,
+   "tint": "trunk, trunk-shade, leaf-dark/mid/light/hi（粉花）, leaf-green",
+   "reuse": true,
+   "generator": "gen/peach.py <seed>",
+   "note": "白堤一柳一桃间种；非花季可把 leaf-* 覆盖成绿色"
+  },
+  {
+   "name": "landmark_duanqiao_01",
+   "area": "白堤东端",
+   "category": "精品地标/断桥",
+   "format": "svg",
+   "size": "viewBox 387x476",
+   "anchor": [
+    193.2,
+    244.8
+   ],
+   "ends": [
+    [
+     48.7,
+     422.0
+    ],
+    [
+     337.6,
+     38.7
+    ]
+   ],
+   "scale_ref": "不用 scale_ref：源图 px 与树同比例（树 256 高=1 单位），整体缩放同树",
+   "tint": "stone-*, rail, rail-shade, water-shade",
+   "reuse": false,
+   "generator": "gen/bridge3d.py out name 37 380 60 44 18 100",
+   "note": "v4 两端加桥台引坡；ends 为桥台外端中线（桥面高 deck_height_px）；外端宽 end_width_px 对齐堤面路宽；不旋转",
+   "bearing": 37,
+   "version": "v4",
+   "end_width_px": 102.0,
+   "deck_height_px": 18.0
+  },
+  {
+   "name": "landmark_duanqiao_beiting_01",
+   "area": "断桥东堍",
+   "category": "精品地标/断桥残雪碑亭",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    248
+   ],
+   "scale_ref": 1.1,
+   "tint": "base-*, pillar*, beam, roof-*, stele*, text",
+   "reuse": false,
+   "generator": "gen/beiting.py",
+   "note": "灰瓦歇山方亭内立碑，正面朝南；位置在断桥东端岸上"
+  },
+  {
+   "name": "bridge_jindai_01",
+   "area": "白堤西段",
+   "category": "环境模块/锦带桥",
+   "format": "svg",
+   "size": "viewBox 309x387",
+   "anchor": [
+    154.1,
+    199.5
+   ],
+   "ends": [
+    [
+     42.4,
+     340.4
+    ],
+    [
+     265.7,
+     33.0
+    ]
+   ],
+   "scale_ref": "同断桥",
+   "reuse": true,
+   "generator": "gen/bridge3d.py out name 36 300 50 36 16 76",
+   "note": "v4 两端加桥台引坡；ends 为桥台外端中线（桥面高 deck_height_px）；外端宽 end_width_px 对齐堤面路宽；不旋转",
+   "bearing": 36,
+   "version": "v4",
+   "end_width_px": 85.0,
+   "deck_height_px": 16.0
+  },
+  {
+   "name": "bridge_sudi_yingbo_01",
+   "area": "苏堤",
+   "category": "环境模块/苏堤六桥/映波桥",
+   "format": "svg",
+   "version": "v4",
+   "size": "viewBox 118x189",
+   "anchor": [
+    58.7,
+    101.6
+   ],
+   "ends": [
+    [
+     31.8,
+     17.1
+    ],
+    [
+     85.6,
+     157.2
+    ]
+   ],
+   "bearing": 159.0,
+   "end_width_px": 51.0,
+   "deck_height_px": 18.0,
+   "note": "按 OSM 桥面步道长 29 m、方位 159° 生成（长度取步道线，未核实）；ends 对苏堤断口路面中线，两点距离算缩放，不旋转"
+  },
+  {
+   "name": "bridge_sudi_suolan_01",
+   "area": "苏堤",
+   "category": "环境模块/苏堤六桥/锁澜桥",
+   "format": "svg",
+   "version": "v4",
+   "size": "viewBox 132x218",
+   "anchor": [
+    65.5,
+    115.9
+   ],
+   "ends": [
+    [
+     31.6,
+     17.6
+    ],
+    [
+     99.4,
+     185.4
+    ]
+   ],
+   "bearing": 158.0,
+   "end_width_px": 51.0,
+   "deck_height_px": 18.0,
+   "note": "按 OSM 桥面步道长 39 m、方位 158° 生成（长度取步道线，未核实）；ends 对苏堤断口路面中线，两点距离算缩放，不旋转"
+  },
+  {
+   "name": "bridge_sudi_wangshan_01",
+   "area": "苏堤",
+   "category": "环境模块/苏堤六桥/望山桥",
+   "format": "svg",
+   "version": "v4",
+   "size": "viewBox 112x216",
+   "anchor": [
+    55.7,
+    115.0
+   ],
+   "ends": [
+    [
+     32.6,
+     14.6
+    ],
+    [
+     78.7,
+     186.5
+    ]
+   ],
+   "bearing": 165.0,
+   "end_width_px": 51.0,
+   "deck_height_px": 18.0,
+   "note": "按 OSM 桥面步道长 38 m、方位 165° 生成（长度取步道线，未核实）；ends 对苏堤断口路面中线，两点距离算缩放，不旋转"
+  },
+  {
+   "name": "bridge_sudi_yadi_01",
+   "area": "苏堤",
+   "category": "环境模块/苏堤六桥/压堤桥",
+   "format": "svg",
+   "version": "v4",
+   "size": "viewBox 101x174",
+   "anchor": [
+    50.1,
+    94.2
+   ],
+   "ends": [
+    [
+     32.6,
+     14.6
+    ],
+    [
+     67.6,
+     145.0
+    ]
+   ],
+   "bearing": 165.0,
+   "end_width_px": 51.0,
+   "deck_height_px": 18.0,
+   "note": "按 OSM 桥面步道长 24 m、方位 165° 生成（长度取步道线，未核实）；ends 对苏堤断口路面中线，两点距离算缩放，不旋转"
+  },
+  {
+   "name": "bridge_sudi_dongpu_01",
+   "area": "苏堤",
+   "category": "环境模块/苏堤六桥/东浦桥",
+   "format": "svg",
+   "version": "v4",
+   "size": "viewBox 109x204",
+   "anchor": [
+    54.1,
+    109.2
+   ],
+   "ends": [
+    [
+     32.6,
+     14.6
+    ],
+    [
+     75.6,
+     174.9
+    ]
+   ],
+   "bearing": 165.0,
+   "end_width_px": 51.0,
+   "deck_height_px": 18.0,
+   "note": "按 OSM 桥面步道长 34 m、方位 165° 生成（长度取步道线，未核实）；ends 对苏堤断口路面中线，两点距离算缩放，不旋转"
+  },
+  {
+   "name": "bridge_sudi_kuahong_01",
+   "area": "苏堤",
+   "category": "环境模块/苏堤六桥/跨虹桥",
+   "format": "svg",
+   "version": "v4",
+   "size": "viewBox 103x183",
+   "anchor": [
+    51.3,
+    98.5
+   ],
+   "ends": [
+    [
+     32.6,
+     14.6
+    ],
+    [
+     69.9,
+     153.7
+    ]
+   ],
+   "bearing": 165.0,
+   "end_width_px": 51.0,
+   "deck_height_px": 18.0,
+   "note": "按 OSM 桥面步道长 27 m、方位 165° 生成（长度取步道线，未核实）；ends 对苏堤断口路面中线，两点距离算缩放，不旋转"
+  }
+ ],
+ "scale_note": "scale_ref 指整幅 viewBox 高度对应的单位数（256px 高 = scale_ref × TREE_UNIT）"
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="276" viewBox="0 0 236 276">
+<!-- 投影 -->
+      <ellipse cx="134" cy="250" rx="92" ry="17" fill="#23454C" opacity="0.26"/>
+      <!-- 台基：两级石台，上亮下暗 -->
+      <path d="M24 242 L212 242 L204 224 L32 224Z" fill="#B5A988"/>
+      <path d="M24 242 L212 242 L212 250 L24 250Z" fill="#9E9274"/>
+      <path d="M32 224 L204 224 L198 210 L38 210Z" fill="#D8CDAE"/>
+      <path d="M32 224 L204 224 L204 229 L32 229Z" fill="#B5A988"/>
+      <!-- 台阶 -->
+      <path d="M96 250 L140 250 L136 224 L100 224Z" fill="#E2D6B8"/>
+      <path d="M96 250 L140 250 L140 254 L96 254Z" fill="#C9BC9A"/>
+      <path d="M98 242 L138 242 M99 234 L137 234"
+        stroke="#C9BC9A" stroke-width="1.6" fill="none"/>
+      <!-- 栏杆 -->
+      <rect x="40" y="198" width="156" height="12" rx="3" fill="#8E3729"/>
+      <rect x="40" y="196" width="156" height="4" rx="2" fill="#B8493A"/>
+      <rect x="43" y="190" width="6" height="20" rx="2.5" fill="#B8493A"/><rect x="65" y="190" width="6" height="20" rx="2.5" fill="#B8493A"/><rect x="87" y="190" width="6" height="20" rx="2.5" fill="#B8493A"/><rect x="143" y="190" width="6" height="20" rx="2.5" fill="#B8493A"/><rect x="165" y="190" width="6" height="20" rx="2.5" fill="#B8493A"/><rect x="187" y="190" width="6" height="20" rx="2.5" fill="#B8493A"/>
+      <!-- 后柱（暗） -->
+      <rect x="66" y="128" width="9" height="72" rx="4" fill="#8E3729"/>
+      <rect x="161" y="128" width="9" height="72" rx="4" fill="#8E3729"/>
+      <!-- 亭心墙与门窗 -->
+      <rect x="78" y="134" width="80" height="66" rx="4" fill="#D9C59C"/>
+      <rect x="84" y="142" width="68" height="58" rx="4" fill="#EFE0BC"/>
+      <rect x="107" y="154" width="22" height="46" rx="9" fill="#6B4B34"/>
+      <rect x="110" y="158" width="16" height="40" rx="7" fill="#4E382A" opacity=".55"/>
+      <!-- 前柱（亮） -->
+      <rect x="50" y="124" width="11" height="76" rx="5" fill="#B8493A"/>
+      <rect x="52" y="126" width="3.4" height="72" rx="1.7" fill="#D9735F" opacity=".65"/>
+      <rect x="175" y="124" width="11" height="76" rx="5" fill="#B8493A"/>
+      <rect x="177" y="126" width="3.4" height="72" rx="1.7" fill="#D9735F" opacity=".5"/>
+      <!-- 额枋 -->
+      <rect x="44" y="116" width="148" height="10" rx="3" fill="#8E3729"/>
+      <rect x="44" y="114" width="148" height="5" rx="2.5" fill="#3F7A6E"/>
+      <!-- 下檐 -->
+      <path d="M6 100
+    Q62 129 118 124
+    Q174 129 230 100
+    Q187.4 86 118 70
+    Q48.6 86 6 100Z" fill="#35605A"/>
+      <path d="M23.9 102.0
+    Q71.0 125.0 118.0 121.0
+    Q157.2 125.0 196.4 103.0
+    Q165.0 84.0 118.0 73.0
+    Q61.6 84.0 23.9 102.0Z" fill="#44786F"/>
+      <path d="M14 106 Q118 128 222 106"
+        fill="none" stroke="#2B4F4A" stroke-width="2.4" opacity=".5"/>
+      <!-- 上层墙身 -->
+      <rect x="78" y="46" width="80" height="30" rx="4" fill="#D9C59C"/>
+      <rect x="83" y="50" width="70" height="24" rx="4" fill="#EFE0BC"/>
+      <rect x="94" y="56" width="14" height="16" rx="4" fill="#6B4B34" opacity=".75"/>
+      <rect x="128" y="56" width="14" height="16" rx="4" fill="#6B4B34" opacity=".75"/>
+      <!-- 匾额 -->
+      <rect x="105" y="50" width="26" height="12" rx="2.5" fill="#2F5E8C"/>
+      <rect x="108" y="53" width="20" height="6" rx="1.5" fill="#DDB65C"/>
+      <!-- 上檐 -->
+      <path d="M34 40
+    Q76 63 118 58
+    Q160 63 202 40
+    Q170.1 30 118 14
+    Q65.9 30 34 40Z" fill="#35605A"/>
+      <path d="M47.4 42.0
+    Q82.7 59.0 118.0 55.0
+    Q147.4 59.0 176.8 43.0
+    Q153.3 28.0 118.0 17.0
+    Q75.7 28.0 47.4 42.0Z" fill="#44786F"/>
+      <path d="M42 45 Q118 62 194 45"
+        fill="none" stroke="#2B4F4A" stroke-width="2" opacity=".5"/>
+      <!-- 宝顶 -->
+      <rect x="114" y="0" width="8" height="18" rx="3" fill="#B98F3C"/>
+      <circle cx="118" cy="-2" r="9" fill="#DDB65C"/>
+      <circle cx="115" cy="-5" r="3.4" fill="#F3DC9C" opacity=".8"/>
+      <path d="M113 -10 L118 -22 L123 -10Z" fill="#DDB65C"/>
+</svg>

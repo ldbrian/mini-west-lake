@@ -1,0 +1,167 @@
+# 西湖地图 · 底层框架原型
+
+代表作项目第一阶段的可运行地基。目标不是画完整西湖，而是验证一套**可扩展的矢量地图架构**：统一坐标系、四层语义缩放、图层、元素注册表、状态切换与渲染性能。
+
+**当前版本 V0.5.0**：四档缩放改成**四个可停留的语义层级**，倍率不变但中间倍率只在动画 / 手势中短暂经过，松手按对数吸附到档位。相机把 `level` 与连续 `scale` 拆开（`src/core/camera.js`），滚轮 / 双击逐级、双指捏合跟手、一次手势最多跨一档；三档地标素材按 `t = log(scale/from)/log(to/from)` 在 40%–70% 区间交叉淡化，共用同一世界锚点，到达档位无硬切。四档配置、淡化窗口与新增地标接入方式见 [缩放与素材过渡说明](docs/ZOOM_TRANSITION.md)。录屏见 `docs/zoom-walkthrough.mp4`。
+
+**V0.4.1**：三个标志性素材换成 `xihu-landmarks-v0.5-tiers`（透明 PNG，S/M/L 三档）。断桥、雷峰塔、曲院风荷不再只有一张固定图：02 层用 S（简笔）、03 层用 M（标准），点击聚焦用 L（完整）做信息卡头图。@2x 作绘制源按逻辑尺寸显示，锚点按各档重新标定；旧的 v0.1 WebP 已无引用。渲染管线只加了 `tiers` 档位选择，素材替换仍只改清单与文件。
+
+**V0.4.0**：大片绿色不再只是色块。在湖岸/堤树之外，新增第三类树位：**山体林相 + 草坪/公园面按面积稀疏撒点**（`src/data/tree-placement.js`，625 棵），用 evenodd 避开铺装广场洞，并与既有树保持 45 m 间距。全图 942 棵树，逐点复核仍 **0 落水**；中景能看到零星小树，近景不成花纹。见 [底图接入报告第 8 节](docs/BASEMAP_INTEGRATION.md)。
+
+**V0.3.9**：树不再落水。旧的手写树位 81 棵里有 38 棵压在湖面上；现在按底图水域环与堤身绿带生成 317 棵树位（`src/data/tree-placement.js`）：湖岸每 120 m 一棵、沿局部外法向退到陆地，苏堤/白堤每 75 m 一组退到绿带，逐点做 point-in-polygon 复核，**0 棵落水**。L2 只露 1/4 避免锯齿，L3/L4 全量出现。
+
+**V0.3.8**：把地图上的树收成**一种**。删除 v0.3.5 以来的「树冠圆点」整层（一万五千棵三条 path），也把断桥—白堤 4 棵带抠图残留的 WebP 柳树换成 SVG `willow.svg`；现在只剩 `registry.js` 采样布点的 SVG 小树实例。树冠加左上高光、收淡投影，四季与夜间统一走 `--tree-crown*` 变量。
+
+**V0.3.7**：把「路看不见」修掉了。根因不在坐标，在对比度：单层 `#b6b8ac` 的细灰线放在米白地面与浅绿草坪上只差一档明度，全景下就是一层灰雾。改成**双层线**（暖灰路肩 + 近白路面）、**把地面压深半档**让白路面浮起来、**线宽按缩放分四档**；道路数据扩到 12 条并做 Catmull-Rom 平滑，推岸改到**平滑之后**执行（旧顺序会把曲线重新甩回水里），并对全部水面环生效。自检 4 200+ 采样点 0 入水。见 [底图接入报告第 10 节](docs/BASEMAP_INTEGRATION.md)。
+
+**V0.3.6**：把「树站在哪」这件收尾了。堤从一条 6 px 棕线升级成有宽度的**堤身**（两侧绿带 + 中间步道），宽度不是拍的——沿堤轴每 5 m 向两侧打射线，量到「进水面」为止，那个距离就是堤宽，所以堤身与湖岸严丝合缝；同时从底图提了一层**草坪/公园绿地**多边形（43 块、32 km²），树终于是长在草地上，而不是浮在水里或米色纸面上。见 [底图接入报告第 9 节](docs/BASEMAP_INTEGRATION.md)。
+
+**V0.3.5**：树改成**按底图提取的真实树位逐棵重绘**（15 041 棵），不再用平铺纹样——「一排排沿堤的树」是真的排布，眼睛认不出重复周期。树冠 3.0–5.2 m，三条 path 承载全部树（DOM 只多 3 个节点），绿/水色同步向底图靠。见 [底图接入报告第 8 节](docs/BASEMAP_INTEGRATION.md)。
+
+**V0.3.4**：林相改成「一棵棵小树」的树点纹样 + 更饱和的绿（后被 V0.3.5 取代——纹样重复感无法消除）。
+
+**V0.3.3**：接入真实栅格底图（`assets/basemap`），但**没有**把它当产品底图铺上去——而是当作几何真源，重提取了湖岸、岛屿、苏堤白堤与山体林相，替掉了 v0.1 的手工平滑骨架。水域/岛屿/堤岸精度由「数十至数百米」收敛到 **±10–15 m**。底图本身以「底图参考」图层留在应用里（默认关闭、带 ODbL 署名、可一键校准）。
+
+**上一版 V0.2**：在 V0.1 地基上升级为「可承载外部高质量素材」的渲染框架——素材注册表（AssetRegistry）、17 层配置驱动图层、语义 LOD、单一地标焦点、季节/天气/昼夜素材变体。见 [V0.2 交付报告](docs/V02_DELIVERY.md)。
+
+## 运行
+
+零依赖，无需 `npm install`。需要一个 Node 18+：
+
+```bash
+E:/SmartThing/.runtime/node/node.exe serve.js
+# 浏览器打开 http://127.0.0.1:4173
+```
+
+## 操作
+
+| 操作 | 效果 |
+| --- | --- |
+| 滚轮 | 以鼠标位置为锚点平滑缩放，连续穿过四个语义层 |
+| 拖拽 | 平移地图 |
+| 左侧层级按钮 / 数字键 `1`–`4` | 离散跳转到对应层，0.9 秒动画 |
+| 右侧状态面板 | 切换季节、天气、昼夜（改主题变量 + 替换素材变体） |
+| 点击地标 | 进入单一焦点：平滑靠近、周围弱化、显示精细素材；Esc 退出 |
+| 图层面板 | 勾选/拖动滑块，独立控制每层显隐与透明度 |
+| 素材状态面板 | 查看素材清单加载错误与降级提示 |
+| 性能压测面板 | 选元素数量与分布模式，采样约 2.5 秒 |
+| 方向键 | 平移地图 |
+| 移动端底部 tab | 层级 / 状态 / 压测三个抽屉，点遮罩收起；选层级后自动收起 |
+
+URL 参数可预设视图，便于分享与自动化截图：
+
+```
+http://127.0.0.1:4173/?level=3&season=autumn&weather=rainy&time=night
+```
+
+画风：默认给林相铺「一棵棵小树」纹样 + 更饱和的绿（屏幕尺寸恒定，见 `docs/BASEMAP_INTEGRATION.md` 第 8 节）；加 `&art=flat` 退回纸面平涂对照。
+
+浏览器控制台可通过 `window.__westlake` 直接访问 `camera / state / renderer / perf / assets`。
+
+## 目录结构
+
+```
+E:/Westlake/
+├── index.html              页面骨架与 UI 面板
+├── styles.css              主题变量 + 图层样式 + 响应式
+├── sample.html             高完成度视觉样板（纸上湖山方向）
+├── sample.css / sample.js  样板样式与程序化矢量场景
+├── serve.js                零依赖静态服务器
+├── assets/                 外部素材（V0.2）
+│   ├── manifest.json       素材清单（唯一注册入口）
+│   ├── basemap/            真实栅格底图 v0.1（校准基准，非产品底图）
+│   │   ├── basemap.json    投影原点 / viewBox / 分辨率清单
+│   │   ├── westlake-base-*.webp   2048 / 4096 / 8192 三档
+│   │   └── tiles/          32×35 张 256px 瓦片
+│   ├── svg/                通用矢量素材 + 占位素材
+│   ├── tiles/              地理基础素材（预留）
+│   ├── buildings/          普通建筑素材
+│   └── landmarks/          特色地标素材
+├── src/
+│   ├── config.js           世界坐标基准、四层语义缩放、LAYERS 图层表、LOD 判定
+│   ├── geo.js              经纬度投影与平滑矢量路径
+│   ├── main.js             入口组装（含 AssetRegistry 装配）
+│   ├── perf.js             压力测试工具
+│   ├── data/
+│   │   ├── anchors.js      真实地理锚点唯一真源（文保碑 + 腾讯 POI）
+│   │   ├── geo-extracted.js 底图提取的几何（自动生成，勿手改）
+│   │   ├── skeleton.js     骨架矢量（水域/岛/堤/林相取自提取结果）
+│   │   ├── registry.js     元素定义、地标组件、实例列表（支持 assetId）
+│   │   ├── calibration.js  人工标注的坐标覆盖表（渲染时优先于原值）
+│   │   ├── calibration.json 标注结果（标注模式写回，稀疏只记改过的点）
+│   │   └── pois.js         地点/入口/集合点/上车点/码头/路线（与地图元素分离）
+│   ├── core/
+│   │   ├── camera.js       viewBox 相机、锚点缩放、层级动画与权重
+│   │   ├── state.js        季节/天气/昼夜状态层
+│   │   ├── assets.js       AssetRegistry：加载/缓存/去重/变体/占位/降级
+│   │   ├── basemap.js      底图图层：三级分辨率 + 瓦片视口裁剪
+│   │   ├── label-layout.js 屏幕空间避让：符号去重 + 标签四位择优（纯函数）
+│   │   └── renderer.js     图层权重、元素虚拟化、素材接入、焦点、固定屏幕尺寸
+│   └── ui/
+│       ├── controls.js     交互、HUD、压测面板、焦点、图层面板、校准视图
+│       └── annotate.js     标注模式（拖动改坐标、偏移对比、写回项目）
+├── tools/
+│   ├── export-terrain.mjs    地形层导出器（SVG + 坐标范围 + 栅格化命令）
+│   ├── check-positions.mjs   点位自检（落水/离岸距离，读标注覆盖表）
+│   └── extract-geometry.mjs  底图几何提取器（水/岛/堤/林相 → 世界坐标）
+│   ├── extract-trees.mjs     底图树位提取器（v0.3.8 起停用留档，产物不接入应用）
+│   ├── extract-green.mjs     底图绿地提取器（草坪/公园/湖滨绿带 → 多边形）
+│   ├── build-causeways.mjs   堤身形体生成器（量水隙得堤宽 → 绿带 + 步道）
+│   └── forest-stats.mjs      散树统计（旧随机方案，留作对照）
+├── exports/                导出产物（地形底图，见 EXPORT_TERRAIN.md）
+└── docs/
+    ├── ARCHITECTURE.md     架构说明（V0.1）
+    ├── ELEMENT_REGISTRY.md 元素注册表示例
+    ├── PERF_REPORT.md      性能测试结果（V0.1）
+    ├── GEO_DATA_SOURCE.md  坐标来源、精度与升级路径
+    ├── NEXT_STAGE.md       下一阶段素材生产清单与风险
+    ├── REVIEW_RESPONSE.md  截图评审逐条回应
+    ├── V02_ARCHITECTURE.md V0.2 架构变化说明
+    ├── ASSET_GUIDE.md      素材接入说明与命名规范
+    ├── V02_DELIVERY.md     V0.2 交付报告（本轮总览）
+    ├── EXPORT_TERRAIN.md   地形底图导出说明（坐标范围 / viewBox / 复导方式）
+    ├── BASEMAP_INTEGRATION.md  底图接入与骨架校准报告（V0.3 总览）
+    ├── POSITION_CALIBRATION.md 点位校准（标注模式用法、覆盖表机制、自检）
+    ├── DECLUTTER.md        点位拥挤的处理（一处一点、优先级、屏幕空间避让）
+    └── V01_ASSET_PACK_INTEGRATION.md  西湖素材包 v0.1 接入报告与质量评审
+```
+
+## 交付物索引
+
+1. **可运行框架原型** — 本目录，`serve.js` 启动
+2. **架构说明** — [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+3. **元素注册表示例** — [docs/ELEMENT_REGISTRY.md](docs/ELEMENT_REGISTRY.md)
+4. **性能测试结果** — [docs/PERF_REPORT.md](docs/PERF_REPORT.md)
+5. **下一阶段清单** — [docs/NEXT_STAGE.md](docs/NEXT_STAGE.md)
+6. **视觉样板** — `http://127.0.0.1:4173/sample.html`（确认风格后再批量生产）
+7. **坐标来源与精度** — [docs/GEO_DATA_SOURCE.md](docs/GEO_DATA_SOURCE.md)
+8. **评审回应** — [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md)
+9. **V0.2 交付报告** — [docs/V02_DELIVERY.md](docs/V02_DELIVERY.md)（修改清单、测试结果、性能对比、遗留问题）
+10. **V0.2 架构变化** — [docs/V02_ARCHITECTURE.md](docs/V02_ARCHITECTURE.md)
+11. **素材接入指南** — [docs/ASSET_GUIDE.md](docs/ASSET_GUIDE.md)（正式素材到位后按此接入）
+12. **素材包 v0.1 接入报告** — [docs/V01_ASSET_PACK_INTEGRATION.md](docs/V01_ASSET_PACK_INTEGRATION.md)（首波正式素材已接入，含质量评审与坐标修正）
+13. **地形底图导出** — [docs/EXPORT_TERRAIN.md](docs/EXPORT_TERRAIN.md)，产物在 `exports/`（viewBox `-3594 -2979 5910 6105`，1 px = 3 m，1970×2035；左上 120.107627/30.272941，右下 120.169083/30.217729）
+14. **底图接入与骨架校准** — [docs/BASEMAP_INTEGRATION.md](docs/BASEMAP_INTEGRATION.md)（底图为何不当产品底图、几何提取管线、十景碑残差表、遗留项）
+15. **点位校准工具** — [docs/POSITION_CALIBRATION.md](docs/POSITION_CALIBRATION.md)。顶栏「⊕ 校准点位」或快捷键 **A** 进入（`?annotate=1` 直链）；拖动 / 方向键 / 直接输经纬度三种改法，保存写回 `src/data/calibration.json`；`node tools/check-positions.mjs` 复检（当前 **17 点全部通过**）。
+16. **点位避让（去拥挤）** — [docs/DECLUTTER.md](docs/DECLUTTER.md)。断桥口从 6 个图元压到 3 个；符号按优先级让位、标签四位择优、放大自动复现；`renderer.declutterEnabled` 可开关做前后对照。
+17. **树形统一 + 林地稀疏树** — 见 [docs/BASEMAP_INTEGRATION.md 第 8 节](docs/BASEMAP_INTEGRATION.md)。`src/data/tree-placement.js` 生成 942 棵树位：湖岸/堤身按几何采样（317 棵），山体林相与草坪/公园面按面积稀疏撒点（625 棵，evenodd 避开洞），全部逐点复核不落水；素材为 `assets/svg/tree.svg` / `willow.svg`，四季/夜间走 `--tree-crown*`。原「树冠圆点」整层与底图提取产物只留档、不接入应用。
+18. **堤身与草坪面（树不再浮在水上/纸上）** — 见 [docs/BASEMAP_INTEGRATION.md 第 9 节](docs/BASEMAP_INTEGRATION.md)。`tools/build-causeways.mjs` 沿堤轴每 5 m 向两侧打射线、量到进水面为止，把「水隙宽度」当成堤宽 → `src/data/causeway-shapes.js`（绿带多边形 + 中间步道）；`tools/extract-green.mjs` 把草坪/公园/湖滨绿带提成多边形 → `src/data/green-extracted.js`（43 块，32 km²，含铺装广场的洞）。
+19. **道路可见性重做（双层线 + 平滑后推岸）** — 见 [docs/BASEMAP_INTEGRATION.md 第 10 节](docs/BASEMAP_INTEGRATION.md)。`src/data/skeleton.js` 的 `roadSpecs` 扩到 12 条，`roadPath()` = Catmull-Rom 平滑 → 逐点推离水面（局部法向 45 m）→ 软化 → 补推；`styles.css` 的 `.road-case` / `.road-fill` 双层线 + `--road-w` 按缩放分档；杨公堤按 `causeway: true` 跳过推岸。`tools/extract-roads.mjs` / `snap-roads.mjs` 是三条提取路线的留档，产物已删、不接入应用。
+20. **地标素材替换（v0.5 分层包）** — `assets/pack/landmarks-v05/` 18 张透明 PNG（3 地标 × S/M/L × @1x/@2x）；`assets/manifest.json` 的 `tiers` 描述尺寸/锚点/像素，`src/core/assets.js` 的 `contentOf(assetId, state, tier)` 按档取源，`renderer._syncLandmarks()` 按语义层选 S/M、聚焦选 L；焦点卡头图自动走 L 档。旧 WebP 留档但已无引用。
+21. **离散缩放与素材交叉淡化** — 见 [docs/ZOOM_TRANSITION.md](docs/ZOOM_TRANSITION.md)。`src/config.js` 集中四档倍率 / 边界 / safeArea / 淡化窗口；`camera.js` 分离 `level` 与连续 `scale`，松手对数吸附、一次最多跨一档、动画中断从当前画面重定向；`renderer._syncLandmarks()` 用 A/B 双槽按 40%–70% 窗口交叉淡化；交互合并滚轮、双击逐级、双指跟手，选中跨档保持。录屏 `docs/zoom-walkthrough.mp4`、帧率 `docs/zoom-perf.json`。
+
+> 西湖核心区骨架已由真实锚点（国务院文保碑坐标 + 腾讯位置服务 POI）约束，杭州疆域层与街区网格仍为示意。POI 的 `confidence` 已分级，入口/码头/上车点仍为 `low`，使用前请查看每条记录的 `meta`。详见 [坐标来源与精度说明](docs/GEO_DATA_SOURCE.md)。
+>
+> **V0.3 起**：水域、岛屿、苏堤白堤、山体林相不再手工平滑，改为从 `assets/basemap` 栅格提取（`tools/extract-geometry.mjs`），精度 ±10–15 m。底图只作校准基准，**不进入交付物**（OSM 样式与「纸上湖山」不符，且境外地图数据不能作国内产品底图）。
+>
+> **V0.3.1**：地形已经准了，反衬出地标/POI 的旧坐标是飘的（曲院风荷离岸 326 m、湖心亭 490 m）。新增「标注模式」：拖一下就能改，改完写回 `src/data/calibration.json`，不改原始数据、可整体回滚。
+>
+> **V0.3.2**：① 校准入口从折叠的图层面板搬到**顶栏常驻**（快捷键 A、`?annotate=1` 直链），放大精调时底图不再被层级 mask 关掉；② 加了**方向键微调（0.5/2/10 m）与经纬度直输**，选中即放大到 1 px ≈ 0.42 m；③ 用文保碑 / 底图岛心 / 公开面积三路证据，修掉曲院风荷、三潭印月、湖心亭、阮公墩、断桥、岳庙码头 6 处硬错，`check-positions` 从 5 个待核对降到 **0**。
+>
+> **V0.3.3**：修「断桥口挤成一团」。根因是同一处被画了两遍（POI 环 + 同名设施实例），三行标签又都朝上写。定下**一处一点**规则（业务点只归 POI 层，elements 只放场景细节），并新增屏幕空间避让：符号按优先级让位、标签在上下左右四个位置择优、放不下就只留点不写字。断桥口 6 个图元 → 3 个，标签零重叠；缩远了干净、放大自动长回来。见 [DECLUTTER.md](docs/DECLUTTER.md)。
+>
+> **V0.3.4**：底图里「一棵棵小树 + 鲜绿」的做法查清并搬了过来。那不是逐棵真树，是 OSM 的点阵纹样；我们用 SVG `<pattern>` 双套平铺单元在**自己的林相轮廓**上重绘，并按 `1/scale` 反算让树点**屏幕尺寸恒定**（等价于底图观感）。绿色 `--hill` 提饱和，四季/夜间各一套树冠色。渲染 0.40 ms，四级 0 报错。默认开启，`?art=flat` 退回纯平涂。
+>
+> **V0.3.5**：放弃纹样，改成「提位置、重画树」。`tools/extract-trees.mjs` 用「偏绿 + 比 9 px 模糊均值更暗」两条判据在底图里找树冠（只靠色相会命中 41% 的整片绿地），腐蚀后连通域取心；**连成一排的行道树会并成大区域，按 6 px 步长带抖动重采样**，这样堤上两排树不会整条丢掉。产出 15 041 棵 → `src/data/trees-extracted.js`。渲染只有 3 条 path，DOM 247–277，0.20 ms。顺带给 `hills` 补了 L4 权重，否则「现场细节」这一层树会落在米色纸面上。已知不足：树压在堤身上（我们堤比底图步道宽）、`曲院风荷` 草坪无独立多边形。
+>
+> **V0.3.6**：接着收掉 V0.3.5 的两条遗留。① **堤身**：`tools/build-causeways.mjs` 在堤轴上每 5 m 取站、沿法线向两侧射线，量到「进水面」为止——那个距离就是堤的真实半宽（水环在堤处本来就有缝），于是绿带宽度是实测的，堤身与湖岸齐缝；端点用半圆封头，只在「两侧都是水」的区间画，不会拖一条尾巴插进公园。步道宽度按底图 13–14 m。② **草坪面**：`tools/extract-green.mjs` 按「植被绿」整片提多边形（含树冠，色差一致），marching squares 连轮廓 + Chaikin 平滑 + DP 抽稀；洞用 evenodd 保留（铺装广场、建筑院子仍是纸色）。树于是长在草地上。实测 0.20 ms、DOM 294–324、四级 0 报错。

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>西湖地图 · 底层框架原型</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="西湖矢量地图框架原型"></svg>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">湖</div>
+        <div class="brand-copy">
+          <h1>西湖地图 <span>底层框架原型</span></h1>
+          <p>WEST LAKE · VECTOR MAP FOUNDATION</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="home-btn" id="homeButton" title="回到西湖全景（快捷键 0）">西湖全景</button>
+        <button type="button" class="annotate-launch" id="annotateLauncher" title="手动校准地标 / POI 的真实位置（快捷键 A）">
+          <span class="al-cross">⊕</span><span class="al-label">校准点位</span>
+        </button>
+        <div class="topbar-meta">
+          <span class="dot"></span>
+          v0.5.0 · 2026-12-11 · 示意数据
+        </div>
+      </div>
+    </header>
+
+    <nav class="level-nav" aria-label="语义缩放层级">
+      <div class="nav-caption">语义缩放 <span>SEMANTIC ZOOM</span></div>
+      <div class="level-list" id="levelNav"></div>
+    </nav>
+
+    <aside class="panel state-panel" aria-label="状态切换">
+      <h2>状态层 <small>STATE</small></h2>
+      <div class="state-row" data-key="season">
+        <span class="state-name">季节</span>
+        <div class="state-options">
+          <button type="button" data-value="spring">春</button>
+          <button type="button" data-value="summer">夏</button>
+          <button type="button" data-value="autumn">秋</button>
+          <button type="button" data-value="winter">冬</button>
+        </div>
+      </div>
+      <div class="state-row" data-key="weather">
+        <span class="state-name">天气</span>
+        <div class="state-options">
+          <button type="button" data-value="clear">晴</button>
+          <button type="button" data-value="rainy">雨</button>
+          <button type="button" data-value="snowy">雪</button>
+          <button type="button" data-value="foggy">雾</button>
+        </div>
+      </div>
+      <div class="state-row" data-key="time">
+        <span class="state-name">昼夜</span>
+        <div class="state-options">
+          <button type="button" data-value="day">昼</button>
+          <button type="button" data-value="dusk">暮</button>
+          <button type="button" data-value="night">夜</button>
+        </div>
+      </div>
+      <p class="state-note">状态仅切换主题变量与图层开关，不复制地图。</p>
+    </aside>
+
+    <div class="right-stack">
+      <details class="panel layer-panel" id="layerPanel">
+        <summary>图层 <span>LAYERS</span></summary>
+        <div class="layer-body">
+          <p class="layer-hint">勾选显隐 · 拖动调透明度</p>
+          <div class="layer-list" id="layerList"></div>
+          <button type="button" class="calib-button" id="calibToggle">校准视图（叠底图看偏差）</button>
+          <button type="button" class="calib-button" id="annotateToggle">标注位置（拖动改坐标）</button>
+        </div>
+      </details>
+
+      <details class="panel asset-panel" id="assetPanel">
+        <summary>素材状态 <span>ASSETS</span></summary>
+        <div class="asset-body" id="assetErrors">
+          <p class="asset-ok">素材清单加载中…</p>
+        </div>
+      </details>
+
+      <details class="panel perf-panel" id="perfPanel">
+        <summary>性能压测 <span>PERF HARNESS</span></summary>
+        <div class="perf-body">
+          <div class="perf-controls">
+            <label>元素数量
+              <select id="perfCount">
+                <option value="100">100</option>
+                <option value="500">500</option>
+                <option value="1000" selected>1,000</option>
+                <option value="2000">2,000</option>
+                <option value="5000">5,000</option>
+                <option value="10000">10,000</option>
+              </select>
+            </label>
+            <label>分布模式
+              <select id="perfMode">
+                <option value="stress" selected>密集压力</option>
+                <option value="viewport">视口分布</option>
+              </select>
+            </label>
+          </div>
+          <div class="perf-actions">
+            <button type="button" id="perfRun" class="primary">运行压力测试</button>
+            <button type="button" id="perfReset">恢复</button>
+          </div>
+          <div class="perf-result" id="perfResult">
+            <p class="perf-idle">选择数量后运行，采样约 2.5 秒。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- 标注模式面板：拖动地图上的标记即可改坐标，保存后写回 src/data/calibration.json -->
+    <aside class="panel annotate-panel" id="annotatePanel" hidden>
+      <div class="an-head">
+        <strong>标注位置</strong><span>ANNOTATE</span>
+        <button type="button" class="an-close" id="annotateClose" title="退出标注模式">×</button>
+      </div>
+      <p class="an-hint">按住图上的标记拖动，松手即落位。选中一个点后可用方向键微调、也可直接输入经纬度。</p>
+      <div class="an-tune" id="annotateTune" hidden>
+        <div class="an-tune-head">
+          <span class="an-tune-target" id="annotateTarget">未选中</span>
+          <span class="an-tune-step" id="annotateStep">
+            <button type="button" data-step="0.5">0.5</button>
+            <button type="button" data-step="2" class="active">2</button>
+            <button type="button" data-step="10">10</button>
+            <em>m</em>
+          </span>
+        </div>
+        <div class="an-pad" id="annotatePad">
+          <button type="button" data-dir="up" aria-label="向北">↑</button>
+          <button type="button" data-dir="left" aria-label="向西">←</button>
+          <button type="button" data-dir="right" aria-label="向东">→</button>
+          <button type="button" data-dir="down" aria-label="向南">↓</button>
+        </div>
+        <div class="an-coord">
+          <label>经<input type="text" id="annotateLon" inputmode="decimal" spellcheck="false"></label>
+          <label>纬<input type="text" id="annotateLat" inputmode="decimal" spellcheck="false"></label>
+          <button type="button" id="annotateApply">应用</button>
+        </div>
+      </div>
+      <p class="an-stats" id="annotateStats">已改 <b>0</b> / 19</p>
+      <div class="an-list" id="annotateList"></div>
+      <div class="an-actions">
+        <button type="button" id="annotateSave" class="primary">保存到项目</button>
+        <button type="button" id="annotateReset">全部还原</button>
+      </div>
+      <p class="an-status" id="annotateStatus"></p>
+    </aside>
+
+    <div class="focus-box" id="focusBox" hidden>
+      <img id="focusImage" class="focus-image" alt="" hidden>
+      <div class="focus-copy">
+        <strong id="focusName">—</strong>
+        <span id="focusNote">—</span>
+      </div>
+      <button type="button" id="focusExit" title="退出焦点">退出焦点 ×</button>
+    </div>
+
+    <footer class="hud" aria-live="polite">
+      <div class="hud-primary">
+        <span class="hud-dot"></span>
+        <strong id="hudLevel">杭州疆域</strong>
+        <span id="hudHint" class="hud-hint"></span>
+      </div>
+      <div class="hud-metrics">
+        <span><small>层级</small><b id="hudScale">—</b></span>
+        <span><small>中心</small><b id="hudCoord">—</b></span>
+        <span><small>骨架要素</small><b id="hudSkeleton">0</b></span>
+        <span><small>可见实例</small><b id="hudVisible">0</b></span>
+        <span><small>注册实例</small><b id="hudElements">0</b></span>
+        <span><small>DOM 节点</small><b id="hudNodes">0</b></span>
+        <span><small>帧率</small><b id="hudFps">—</b></span>
+      </div>
+      <div class="scalebar">
+        <div class="scalebar-fill" id="scaleBarFill"></div>
+        <span id="scaleBarText">—</span>
+      </div>
+    </footer>
+
+    <div class="legend" aria-label="POI 图例">
+      <div><i style="--c:var(--poi-place)"></i>地点</div>
+      <div><i style="--c:var(--poi-entrance)"></i>入口</div>
+      <div><i style="--c:var(--poi-meeting)"></i>集合点</div>
+      <div><i style="--c:var(--poi-pickup)"></i>上车点</div>
+      <div><i style="--c:var(--poi-dock)"></i>码头</div>
+    </div>
+
+    <div class="mode-hint">滚轮 / 双击 / 双指捏合切层 · 拖拽平移 · 数字键 1–4 切层 · 0 回全景</div>
+    <div id="debugOverlay" class="debug-overlay" hidden></div>
+
+    <!-- 底图署名：仅在「底图参考」图层开启时出现（ODbL 要求） -->
+    <p class="basemap-credit" id="basemapCredit">
+      底图 © OpenStreetMap contributors（ODbL）· 仅作几何校准，非产品底图
+    </p>
+
+    <div class="dock-scrim" id="dockScrim" aria-hidden="true"></div>
+    <div class="mobile-dock" role="tablist" aria-label="移动端面板切换">
+      <button type="button" data-dock="level" class="active" role="tab">层级</button>
+      <button type="button" data-dock="state" role="tab">状态</button>
+      <button type="button" data-dock="perf" role="tab">压测</button>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

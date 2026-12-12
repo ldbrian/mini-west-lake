@@ -1,0 +1,130 @@
+{
+ "spec": "Asset Direction V1.0 · 资产接口草案 v0.1（Hark 提议，未经开发端确认）",
+ "view": "正对屏幕下方（南），不旋转 45°；竖立立牌，略带俯视；与 V0.1 地面正俯视北朝上 + 岛体向下挤出一致",
+ "light": "左上，亮面在左/上，暗面在右/下；资产不含接地投影，由程序画（参考：右下偏移的柔和椭圆）",
+ "assets": [
+  {
+   "name": "tree_oak_01..03",
+   "category": "基础资产/乔木",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 1.0,
+   "tint": "class: trunk, trunk-shade, leaf-dark, leaf-mid, leaf-light, leaf-hi（CSS 覆盖 fill）",
+   "reuse": true,
+   "generator": "gen/oak.py <seed>"
+  },
+  {
+   "name": "tree_willow_01..03",
+   "category": "基础资产/柳树",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 1.0,
+   "tint": "同上",
+   "reuse": true,
+   "generator": "gen/willow.py <seed>"
+  },
+  {
+   "name": "landmark_huxinting_01",
+   "category": "精品地标",
+   "format": "png+webp",
+   "size": "2048x1829",
+   "anchor": "底边中心，距底 20px（台基底面）",
+   "scale_ref": 1.6,
+   "tint": false,
+   "reuse": false,
+   "note": "金黄琉璃瓦重檐四角亭；只含亭与台基，不含岛和水"
+  },
+  {
+   "name": "tree_pine_01..03",
+   "category": "基础资产/松树",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 1.15,
+   "tint": "同乔木 class",
+   "reuse": true,
+   "generator": "gen/pine.py <seed>"
+  },
+  {
+   "name": "shrub_01..02, shrub_flower_01",
+   "category": "基础资产/灌木",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 0.35,
+   "tint": "leaf-*；花灌木另有 flower, flower-hi",
+   "reuse": true,
+   "generator": "gen/shrub.py <seed> [flower]"
+  },
+  {
+   "name": "rock_01..03",
+   "category": "基础资产/岩石",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    252
+   ],
+   "scale_ref": 0.25,
+   "tint": "rock-dark, rock-mid, rock-light, rock-hi, moss",
+   "reuse": true,
+   "generator": "gen/rock.py <seed>",
+   "note": "岸边湖石/山石；可成组散放"
+  },
+  {
+   "name": "bridge_arch_small_01",
+   "category": "环境模块/小桥",
+   "format": "svg",
+   "size": "viewBox 512x256",
+   "anchor": [
+    256,
+    236
+   ],
+   "ends": [
+    [
+     40,
+     214
+    ],
+    [
+     472,
+     214
+    ]
+   ],
+   "scale_ref": "整幅 256 高 = 1.0 单位（桥长约 1.7 单位）",
+   "tint": "stone-*, rail, rail-shade, water-shade",
+   "reuse": true,
+   "generator": "gen/bridge.py",
+   "note": "仅侧视东西向；南北向跨桥需另出端视版本"
+  },
+  {
+   "name": "landmark_santan_tower_01",
+   "category": "精品地标/三潭印月石塔",
+   "format": "svg",
+   "size": "viewBox 256x256",
+   "anchor": [
+    128,
+    248
+   ],
+   "scale_ref": 1.4,
+   "tint": "stone-*, hole, water-ring",
+   "reuse": "三座同模，程序摆三处",
+   "generator": "gen/santan.py",
+   "note": "v2 按实景轮廓重画：水中宽座、扁球塔身赤道圆孔、托盘、短鼓、宽伞盖、葫芦顶；实物约 2 米，独立水中地标夸张放大到 1.4；三座同模"
+  }
+ ],
+ "scale_note": "scale_ref 指整幅 viewBox 高度对应的单位数（256px 高 = scale_ref × TREE_UNIT）"
+}

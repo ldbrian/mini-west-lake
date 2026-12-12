@@ -1,0 +1,21 @@
+# 本地临时与实验产物
+.tmp/
+node_modules/
+*.log
+
+# WorkBuddy 本地记忆（工作日志，不属于项目）
+.workbuddy/
+
+# 内部几何真源：OSM 衍生栅格（© OpenStreetMap contributors, ODbL）
+# 按《测绘法》与地图审核要求，境外地图数据不能作为国内地图产品底图对外发布；
+# 本仓库只把底图当"提取源 / 校准基准"在本地用，不分发。
+# 项目在无底图时仍可运行（矢量地图与实验页都不依赖它，"底图参考"图层会自动失效）。
+assets/basemap/
+assets/westlake-basemap-v0.1/
+assets/westlake-basemap-v0.1.zip
+
+# 素材交付包原件（解包后的 assets/xihu-v1 等目录已入库）
+assets/*.zip
+
+# 叠加了 OSM 底图的校准截图
+docs/lab-shots-roads/calib-underlay.png

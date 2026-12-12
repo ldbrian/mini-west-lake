@@ -1,0 +1,218 @@
+/**
+ * A+C 混合视觉实验 · 配置
+ * ------------------------------------------------------------------
+ * 这是独立实验，不改动正式地图的 config.js。
+ * 坐标约定与正式版完全一致：世界坐标（米），x 向东、y 向南，
+ * scale = 屏幕像素 / 世界米，由 geo.js 的投影得到。
+ *
+ * 实验区：小瀛洲（三潭印月）+ 湖心亭 + 阮公墩 + 苏堤南段。
+ * 这里同时具备：完整湖面、三座真实岛、湖岸、堤岸步道、植被、地标建筑。
+ */
+
+// 与正式版 GEO_ORIGIN 保持一致，确保经纬度锚点可直接复用
+export const ORIGIN = Object.freeze({ lon: 120.145, lat: 30.246 });
+
+/** 三档可停留的"微缩世界"视角。scale 仍是屏幕像素/世界米。 */
+export const VIEWS = Object.freeze([
+  {
+    id: 'overview', name: '微缩全景', scale: 0.34, center: [-420, 430],
+    hint: '三岛 · 苏堤 · 湖岸陆地',
+  },
+  {
+    id: 'island', name: '小瀛洲', scale: 1.7, center: [-435, 538],
+    hint: '三潭印月 · 岛面起伏 · 树群',
+  },
+  {
+    // detail 取景南移 54 m：三潭石塔移到离岸更远的湖面后，仍要在塔基上方留出水面与渐隐的余量。
+    id: 'detail', name: '亭台细节', scale: 3.2, center: [-432, 644],
+    hint: '攒尖亭 · 石塔 · 体积与遮挡',
+  },
+  {
+    // 白堤测试段：北山街岸（东）—断桥—白堤—锦带桥—白堤—孤山（西）。
+    // OSM 实际堤线约 929 m；0.85 px/m 把两端岸/岛和碑亭一起收进画面。
+    id: 'baidi', name: '白堤', scale: 0.85, center: [-25, -1320],
+    hint: '北山街 · 断桥 · 锦带桥 · 一柳一桃 · 孤山',
+  },
+  {
+    // 断桥近景：桥面两端 + 北山街岸碑亭；桥轴 37°、堤轴约 34°，不旋转
+    id: 'duanqiao', name: '断桥', scale: 5, center: [230, -1710],
+    hint: '断桥 37° · 桥拱 · 北山街碑亭',
+  },
+  {
+    // 锦带桥近景：桥台外端与两侧堤头收窄；桥轴 36°，不旋转
+    id: 'jindai', name: '锦带桥', scale: 5, center: [-118, -1210],
+    hint: '锦带桥 36° · 桥台引坡 · 堤头收窄',
+  },
+  {
+    // 全湖铺填：完整湖面 + 六分区植被 + 七处地标预留框。
+    // 0.20 / [-325,-290] 覆盖北端保俶塔(y=-1916)到南端雷峰塔(y=1339)，七框全在画面内。
+    id: 'full', name: '全湖', scale: 0.20, center: [-325, -290],
+    hint: '全湖陆地 · 统一挤出 · 七处预留位',
+  },
+  {
+    // 苏堤近景：压堤桥—望山桥一带，能同时看到一柳一桃与桥头收窄
+    id: 'sudi', name: '苏堤', scale: 1.4, center: [-1040, 260],
+    hint: '苏堤六桥 · 一柳一桃 · OSM 断口',
+  },
+]);
+
+/**
+ * 2.5D 挤出参数（世界米）。放大时厚度同比增大，符合微缩世界的 3D 直觉。
+ * 光源固定左上：顶面最亮，左侧壁亮、右侧壁暗，投影统一朝右下。
+ */
+export const RELIEF = Object.freeze({
+  islandLift: 26,      // 旧字段：岛屿台地保留，陆地裙边已统一走 landLift
+  causewayLift: 8,     // 旧字段：仅历史对照保留
+  // 全湖统一陆地挤出：6 m × 0.8(K)=4.8 世界米，按世界单位随缩放走。
+  // 堤、岛、湖岸（含北山街岸）与白堤桥台共用这一个值，不再各用各的。
+  landLift: 4.8,
+  baidiLift: 4.8,       // 兼容白堤既有引用；数值恒等于 landLift
+  hillLift: 20,        // 岛面小丘附加抬升
+  treeLift: 0,         // 树的锚点贴地（高度写在素材里）
+  shadowDx: 10,        // 投影朝右下
+  shadowDy: 14,
+  lightAngle: -0.62,   // 仅文档记录，实际明暗烘在素材里
+});
+
+/** 统一调色板：丰富但不过艳，圆润玩具质感 */
+export const PALETTE = Object.freeze({
+  waterDeep: '#5FA6B4',
+  waterMid: '#79BCC4',
+  waterShallow: '#A7D9D6',
+  ripple: '#D8F0EC',
+  waterShadow: '#2E5F68',
+
+  islandSideLight: '#C9A87C',
+  islandSideDark: '#A4845C',
+  islandEdge: '#8E704E',
+  grassTop: '#A9C86B',
+  grassLight: '#BED882',
+  grassDark: '#8FB256',
+  sand: '#E4D8AC',
+
+  causewaySide: '#B79A6E',
+  causewayTop: '#CBBB8E',
+  pathTop: '#E8DEC0',
+  roadCase: '#A2937B',
+  roadFill: '#E3DCC9',
+
+  shadow: '#24474E',
+  ink: '#2A3B3E',
+});
+
+/** 素材策略：A 程序化 / B 独立素材 / C 混合（默认） / D 新资产包对照 */
+export const MODES = Object.freeze([
+  { id: 'A', name: '程序化', desc: '地形·植被·建筑全部由 SVG 代码生成' },
+  { id: 'B', name: '独立素材', desc: '植被·建筑用独立 SVG 素材组合，地形仍程序化' },
+  { id: 'C', name: '混合', desc: '地形程序化 + 建筑用独立素材 + 植被程序化' },
+  { id: 'D', name: '新资产', desc: '乔木/柳树/松树/灌木/湖石/三潭石塔换 v1 SVG（可换色），小瀛洲加湖心亭做尺寸测试' },
+]);
+
+/** 真实锚点（经纬度），直接复用正式版标注数据 */
+export const ANCHORS = Object.freeze({
+  xiaoyingzhou: [120.140616, 30.241176],
+  huxinting: [120.139747, 30.248506],
+  ruangongdun: [120.136804, 30.248771],
+  gushan: [120.13807, 30.254046],
+  threePools: [120.14048, 30.24121],
+  suCausewaySouth: [120.1365, 30.2290],
+});
+
+/**
+ * 白堤/桥衔接参数。
+ * 桥的 ends / end_width_px / deck_height_px 一律以 assets.json（v4）为准，
+ * 这里只留 assets.json 缺失时的兜底，避免场景在素材加载失败时崩掉。
+ */
+export const BAIDI = Object.freeze({
+  taperM: 15,            // 靠桥最后 15 m 堤宽收窄到桥台外端宽
+  treeClearM: 14,        // 桥头再留一个树位（约一步）
+  pxToM: 38 / 256,       // 1 源图像素 = 38/256 世界米（树 256 px = 38 m）
+  bridgeEntries: Object.freeze({
+    duanqiao: 'landmark_duanqiao_01',
+    jindai: 'bridge_jindai_01',
+  }),
+  bridgeFallback: Object.freeze({
+    duanqiao: { ends: [[48.7, 422], [337.6, 38.7]], endWidthPx: 102, deckHeightPx: 18 },
+    jindai: { ends: [[42.4, 340.4], [265.7, 33]], endWidthPx: 85, deckHeightPx: 16 },
+  }),
+});
+
+/**
+ * 苏堤六桥。桥位来自 OSM 命名桥梁要素中心点（2026-12-12 查询），
+ * 端点/桥台宽/桥面高来自新包 assets.json；与白堤一样只按两点距离缩放，不旋转。
+ */
+export const SUDI = Object.freeze({
+  halfWidthM: 19.3,      // CAUSEWAY_SHAPES.sudi.halfWidth（OSM 水域缝宽）
+  roadWidthM: 12,
+  taperM: 15,
+  treeClearM: 14,
+  pxToM: BAIDI.pxToM,
+  bridges: Object.freeze([
+    { key: 'kuahong', name: '跨虹桥', asset: 'bridge_sudi_kuahong_01', lonlat: [120.1312717, 30.2527813],
+      fallback: { w: 103, h: 183, ax: 51.3, ay: 98.5, ends: [[32.6, 14.6], [69.9, 153.7]], endWidthPx: 51, deckHeightPx: 18 } },
+    { key: 'dongpu', name: '东浦桥', asset: 'bridge_sudi_dongpu_01', lonlat: [120.1319182, 30.2506121],
+      fallback: { w: 109, h: 204, ax: 54.1, ay: 109.2, ends: [[32.6, 14.6], [75.6, 174.9]], endWidthPx: 51, deckHeightPx: 18 } },
+    { key: 'yadi', name: '压堤桥', asset: 'bridge_sudi_yadi_01', lonlat: [120.1333581, 30.2463764],
+      fallback: { w: 101, h: 174, ax: 50.1, ay: 94.2, ends: [[32.6, 14.6], [67.6, 145.0]], endWidthPx: 51, deckHeightPx: 18 } },
+    { key: 'wangshan', name: '望山桥', asset: 'bridge_sudi_wangshan_01', lonlat: [120.134805, 30.241398],
+      fallback: { w: 112, h: 216, ax: 55.7, ay: 115.0, ends: [[32.6, 14.6], [78.7, 186.5]], endWidthPx: 51, deckHeightPx: 18 } },
+    { key: 'suolan', name: '锁澜桥', asset: 'bridge_sudi_suolan_01', lonlat: [120.1363571, 30.2369192],
+      fallback: { w: 132, h: 218, ax: 65.5, ay: 115.9, ends: [[31.6, 17.6], [99.4, 185.4]], endWidthPx: 51, deckHeightPx: 18 } },
+    { key: 'yingbo', name: '映波桥', asset: 'bridge_sudi_yingbo_01', lonlat: [120.1386832, 30.2329551],
+      fallback: { w: 118, h: 189, ax: 58.7, ay: 101.6, ends: [[31.8, 17.1], [85.6, 157.2]], endWidthPx: 51, deckHeightPx: 18 } },
+  ]),
+});
+
+/**
+ * 环湖三条主干道（北山街 / 南山路 / 杨公堤）。
+ * 线形来源：`SKELETON.roads` 的控制点先按真实湖岸做贴岸/位移，
+ * 再平滑、重采样。宽度为路面米数；casing 为路缘外扩后的总宽。
+ *   - 北山街、南山路：贴真实岸线外侧，offset = 路中线离水边距离
+ *   - 杨公堤：西岸堤路，用 6 个世界坐标控制点重新定线（骨架折线中段
+ *     会甩到西侧 -2130 m，不能直接用于可见道路）
+ * 这三条只用于实验页视觉，不改变正式地图数据。
+ */
+export const ROADS = Object.freeze([
+  {
+    id: 'beishan', name: '北山街', width: 16, casing: 22, offset: 46, labelAt: 0.52,
+    // 骨架贴岸派生后，西端还要沿北岸一直向西、在曲院风荷门口南拐接杨公堤北口
+    tail: [[-1370, -935], [-1500, -965], [-1640, -990], [-1760, -1010]],
+  },
+  {
+    id: 'nanshan', name: '南山路', width: 22, casing: 28, labelAt: 0.56,
+    // 湖滨 → 东岸 → 雷峰塔东侧 → 南岸 → 花港 → 杨公堤南口（世界米，x 东 / y 南）
+    points: [[980, -500], [900, -300], [800, 20], [620, 250], [520, 500],
+      [540, 750], [560, 1000], [600, 1200], [500, 1380], [150, 1520],
+      [-250, 1580], [-600, 1520],
+      [-760, 1512], [-920, 1500], [-1080, 1488], [-1240, 1476], [-1400, 1462],
+      [-1500, 1455], [-1560, 1450]],
+  },
+  {
+    id: 'yangongdi', name: '杨公堤', width: 14, casing: 19, labelAt: 0.5, levee: true,
+    // 曲院风荷（接北山街西端）→ 郭庄 → 花港西侧 → 南山路（世界米，x 东 / y 南）
+    // 2026-12-12 二次修：北段旧点放在 x≈-1660，而底图上同一条路在 x≈-1815，
+    // 且 y≈-775 处渲染水面从 -1755 向东连成一片——等于把路直接放进水里，
+    // nudgeOutOfWater 逐点外推就把路画成了「几」字。现按底图逐 100 m 读数重排；
+    // 两端分别落在北山街西口 (-1760,-1010) 与南山路西口 (-1560,1450)。
+    points: [[-1760, -1010], [-1795, -880], [-1810, -740], [-1818, -600],
+      [-1812, -450], [-1800, -320], [-1788, -200], [-1762, -90],
+      [-1732, 20], [-1702, 140], [-1672, 260], [-1645, 340],
+      [-1668, 470], [-1712, 590], [-1762, 710], [-1798, 830],
+      [-1800, 930], [-1770, 1040], [-1728, 1150], [-1690, 1250],
+      [-1648, 1340], [-1600, 1415], [-1560, 1450]],
+  },
+]);
+
+/** 七处地标预留位：先留空不种树，灰框 + 名字，尺寸单位米。 */
+export const LANDMARK_SLOTS = Object.freeze([
+  // 2026-12-12 三处修正：旧值用的是「腾讯 POI 代表点 / 示意坐标」，与项目
+  // docs/POSITION_CALIBRATION.md 警告一致——代表点会落进水面或偏移数百米。
+  // 改用可核验的文物/百科坐标，均落在提取岸线外的陆地上。
+  { id: 'leifeng', name: '雷峰塔', lonlat: [120.14500, 30.23389], w: 72, h: 72, source: '维基百科·雷峰夕照全国文保碑坐标（30°14′2″N 120°8′42″E）' },
+  { id: 'baochu', name: '保俶塔', lonlat: [120.14361, 30.26333], w: 54, h: 54, source: 'Wikidata / AroundUs GPS（宝石山顶塔本体）' },
+  { id: 'pinghu', name: '平湖秋月', lonlat: [120.1414694, 30.2546778], w: 52, h: 40, source: '国务院文保碑' },
+  { id: 'xiling', name: '西泠印社', lonlat: [120.13500, 30.25310], w: 64, h: 48, source: 'OSM/Wikidata 点位' },
+  { id: 'yuewang', name: '岳王庙', lonlat: [120.13016, 30.25414], w: 84, h: 64, source: 'Wikidata / AroundUs GPS（栖霞岭南麓 · 岳飞墓庙）' },
+  { id: 'huagang', name: '花港观鱼', lonlat: [120.1373917, 30.2343861], w: 60, h: 48, source: '国务院文保碑' },
+  { id: 'liulang', name: '柳浪闻莺', lonlat: [120.1530806, 30.2458083], w: 66, h: 52, source: '国务院文保碑' },
+]);

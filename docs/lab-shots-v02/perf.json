@@ -1,0 +1,65 @@
+{
+  "capturedAt": "2026-12-11T11:24:15.830Z",
+  "viewport": "1440x900",
+  "note": "无头 Chrome 模拟，非真机；renderMs = 连续 30 次 render() 的平均耗时",
+  "v02": [
+    {
+      "view": "overview",
+      "scale": 0.34,
+      "renderMs": 0.887,
+      "actors": 378,
+      "nodes": 6683
+    },
+    {
+      "view": "island",
+      "scale": 1.55,
+      "renderMs": 0.7,
+      "actors": 254,
+      "nodes": 8246
+    },
+    {
+      "view": "landmark",
+      "scale": 3.3,
+      "renderMs": 0.217,
+      "actors": 31,
+      "nodes": 8466
+    },
+    {
+      "view": "detail",
+      "scale": 3.6,
+      "renderMs": 0.653,
+      "actors": 182,
+      "nodes": 8466
+    }
+  ],
+  "v01": [
+    {
+      "view": "overview",
+      "scale": 0.34,
+      "renderMs": 0.393,
+      "actors": 179,
+      "nodes": 2048
+    },
+    {
+      "view": "island",
+      "scale": 1.55,
+      "renderMs": 0.4,
+      "actors": 140,
+      "nodes": 2048
+    },
+    {
+      "view": "landmark",
+      "scale": 3.3,
+      "renderMs": 0.12,
+      "actors": 11,
+      "nodes": 2048
+    },
+    {
+      "view": "detail",
+      "scale": 3.6,
+      "renderMs": 0.267,
+      "actors": 97,
+      "nodes": 2048
+    }
+  ]
+}

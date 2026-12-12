@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 256" width="512" height="256">
+<!-- bridge_arch_small · 侧视东西向 · 桥长约 1.4 单位 · 锚点 (256,236) 桥中水面线 · 接岸点 (40,214)/(472,214) · 光源左上 -->
+<path class="stone-mid" fill="#BDB8AC" d="M30 236 L40 214 C120 206 170 140 256 132 C342 140 392 206 472 214 L482 236 L360 236 C350 190 310 162 256 162 C202 162 162 190 152 236 Z"/>
+<path class="stone-dark" fill="#8E8A80" d="M360 236 C350 190 310 162 256 162 C202 162 162 190 152 236 L170 236 C178 198 212 176 256 176 C300 176 334 198 342 236 Z"/>
+<path class="water-shade" fill="#3F7F8F" opacity="0.55" d="M170 236 C178 198 212 176 256 176 C300 176 334 198 342 236 Z"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="152.0" y1="236.0" x2="168.0" y2="236.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="155.5" y1="216.8" x2="171.0" y2="220.5"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="165.9" y1="199.0" x2="179.8" y2="206.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="182.5" y1="183.7" x2="193.8" y2="193.6"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="204.0" y1="171.9" x2="212.0" y2="184.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="229.1" y1="164.5" x2="233.2" y2="178.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="256.0" y1="162.0" x2="256.0" y2="176.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="282.9" y1="164.5" x2="278.8" y2="178.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="308.0" y1="171.9" x2="300.0" y2="184.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="329.5" y1="183.7" x2="318.2" y2="193.6"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="346.1" y1="199.0" x2="332.2" y2="206.0"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="356.5" y1="216.8" x2="341.0" y2="220.5"/>
+<line class="stone-dark" stroke="#8E8A80" stroke-width="2" x1="360.0" y1="236.0" x2="344.0" y2="236.0"/>
+<path class="stone-light" fill="#DAD5C8" d="M40 214 C120 206 170 140 256 132 C342 140 392 206 472 214 L472 222 C392 214 342 150 256 142 C170 150 120 214 40 222 Z"/>
+<path class="rail" fill="#A9A396" d="M44 214 C122 205 170 128 256 118 C342 128 390 205 468 214 L468 204 C390 194 342 112 256 102 C170 112 122 194 44 204 Z"/>
+<path class="stone-hi" fill="#F1EDE3" d="M44 204 C122 194 170 112 256 102 C342 112 390 194 468 204 L468 200 C390 190 342 108 256 98 C170 108 122 190 44 200 Z"/>
+<rect class="rail-shade" fill="#857F73" x="65.4" y="192.0" width="8.0" height="18.0" rx="2"/>
+<rect class="stone-hi" fill="#F1EDE3" x="65.4" y="190.0" width="8.0" height="4.0" rx="2"/>
+<rect class="rail-shade" fill="#857F73" x="124.8" y="159.8" width="8.0" height="18.0" rx="2"/>
+<rect class="stone-hi" fill="#F1EDE3" x="124.8" y="157.8" width="8.0" height="4.0" rx="2"/>
+<rect class="rail-shade" fill="#857F73" x="184.2" y="119.9" width="8.0" height="18.0" rx="2"/>
+<rect class="stone-hi" fill="#F1EDE3" x="184.2" y="117.9" width="8.0" height="4.0" rx="2"/>
+<rect class="rail-shade" fill="#857F73" x="252.0" y="96.0" width="8.0" height="18.0" rx="2"/>
+<rect class="stone-hi" fill="#F1EDE3" x="252.0" y="94.0" width="8.0" height="4.0" rx="2"/>
+<rect class="rail-shade" fill="#857F73" x="319.8" y="119.9" width="8.0" height="18.0" rx="2"/>
+<rect class="stone-hi" fill="#F1EDE3" x="319.8" y="117.9" width="8.0" height="4.0" rx="2"/>
+<rect class="rail-shade" fill="#857F73" x="379.2" y="159.8" width="8.0" height="18.0" rx="2"/>
+<rect class="stone-hi" fill="#F1EDE3" x="379.2" y="157.8" width="8.0" height="4.0" rx="2"/>
+<rect class="rail-shade" fill="#857F73" x="438.6" y="192.0" width="8.0" height="18.0" rx="2"/>
+<rect class="stone-hi" fill="#F1EDE3" x="438.6" y="190.0" width="8.0" height="4.0" rx="2"/>
+</svg>

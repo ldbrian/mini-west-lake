@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-12-11T10:43:44.321Z",
+  "viewport": "1440x900",
+  "samples": [
+    {
+      "shot": "overview-C",
+      "view": 0,
+      "scale": 0.34,
+      "center": {
+        "x": -420,
+        "y": 430
+      },
+      "mode": "C",
+      "stats": {
+        "actors": 179,
+        "domNodes": 2048,
+        "mode": "C"
+      },
+      "renderMs": 0.407
+    },
+    {
+      "shot": "overview-A",
+      "view": 0,
+      "scale": 0.34,
+      "center": {
+        "x": -420,
+        "y": 430
+      },
+      "mode": "A",
+      "stats": {
+        "actors": 179,
+        "domNodes": 2109,
+        "mode": "A"
+      },
+      "renderMs": 0.5
+    },
+    {
+      "shot": "overview-B",
+      "view": 0,
+      "scale": 0.34,
+      "center": {
+        "x": -420,
+        "y": 430
+      },
+      "mode": "B",
+      "stats": {
+        "actors": 179,
+        "domNodes": 570,
+        "mode": "B"
+      },
+      "renderMs": 0.52
+    },
+    {
+      "shot": "island-C",
+      "view": 1,
+      "scale": 1.7,
+      "center": {
+        "x": -435,
+        "y": 530
+      },
+      "mode": "C",
+      "stats": {
+        "actors": 125,
+        "domNodes": 2048,
+        "mode": "C"
+      },
+      "renderMs": 0.44
+    },
+    {
+      "shot": "detail-C",
+      "view": 2,
+      "scale": 3.2,
+      "center": {
+        "x": -432,
+        "y": 590
+      },
+      "mode": "C",
+      "stats": {
+        "actors": 100,
+        "domNodes": 2048,
+        "mode": "C"
+      },
+      "renderMs": 0.293
+    },
+    {
+      "shot": "overview-skeleton",
+      "view": 0,
+      "scale": 0.34,
+      "center": {
+        "x": -420,
+        "y": 430
+      },
+      "mode": "C",
+      "stats": {
+        "actors": 179,
+        "domNodes": 2048,
+        "mode": "C"
+      },
+      "renderMs": 0.43
+    }
+  ]
+}

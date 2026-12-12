@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>断桥样板 · 西湖地图艺术方向</title>
+  <link rel="stylesheet" href="./sample.css" />
+</head>
+<body data-season="spring" data-time="day" data-weather="clear">
+  <div class="sample-shell">
+    <header class="sample-header">
+      <div>
+        <div class="eyebrow">WEST LAKE · ART DIRECTION SAMPLE</div>
+        <h1>断桥 · 白堤东段</h1>
+        <p>一小块高完成度视觉样板 —— 用于确认风格方向，不是完整西湖。</p>
+      </div>
+      <a class="back" href="./">返回框架原型 →</a>
+    </header>
+
+    <div class="sample-stage">
+      <div class="scene-wrap">
+        <svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="断桥白堤艺术方向样板">
+          <defs id="sceneDefs">
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--paper)" />
+              <stop offset="100%" stop-color="var(--paper-2)" />
+            </linearGradient>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--water)" />
+              <stop offset="100%" stop-color="var(--water-2)" />
+            </linearGradient>
+            <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--paper)" stop-opacity="0" />
+              <stop offset="100%" stop-color="var(--paper)" stop-opacity="1" />
+            </linearGradient>
+            <radialGradient id="glowGrad" cx="0.72" cy="0.10" r="0.65">
+              <stop offset="0%" stop-color="var(--glow)" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="var(--glow)" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="shadowFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="white" stop-opacity=".85" />
+              <stop offset="100%" stop-color="white" stop-opacity="0" />
+            </linearGradient>
+            <mask id="reflectionMask">
+              <rect x="0" y="452" width="1200" height="348" fill="url(#shadowFade)" />
+            </mask>
+            <filter id="paperGrain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComponentTransfer><feFuncA type="linear" slope="0.14" /></feComponentTransfer>
+            </filter>
+            <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" />
+            </filter>
+          </defs>
+          <g id="sceneLayers"></g>
+        </svg>
+      </div>
+
+      <aside class="sample-notes">
+        <div class="note-head">
+          <span>ART DIRECTION</span>
+          <strong>纸上湖山</strong>
+        </div>
+        <p class="note-lead">不做写实卫星图，也不做扁平图标。用纸本质感、克制的水墨色板、带手绘感的线条，做一张能被认出来的西湖。</p>
+        <div class="note-section">
+          <h3>三条原则</h3>
+          <ol>
+            <li>线条有呼吸感——山脊、岸线、柳枝都不用直线。</li>
+            <li>细节分层——远山概括，近景才出现柳条、瓦片、水纹。</li>
+            <li>颜色跟着状态走——四季昼夜只换变量，不换图形。</li>
+          </ol>
+        </div>
+        <div class="note-section">
+          <h3>本样板的可复用组件</h3>
+          <div class="component-list">
+            <span>垂柳</span><span>石拱桥</span><span>画舫</span>
+            <span>保俶塔</span><span>湖石</span><span>芦苇</span>
+            <span>水波纹</span><span>石板路</span>
+          </div>
+        </div>
+        <div class="note-section">
+          <h3>色板</h3>
+          <div class="swatches">
+            <i style="--s:var(--paper)"></i><i style="--s:var(--water)"></i>
+            <i style="--s:var(--hill-near)"></i><i style="--s:var(--leaf)"></i>
+            <i style="--s:var(--stone)"></i><i style="--s:var(--roof)"></i>
+            <i style="--s:var(--ink)"></i><i style="--s:var(--accent)"></i>
+          </div>
+        </div>
+        <p class="note-foot">确认这个方向后，再按此标准批量生产全湖元素。</p>
+      </aside>
+    </div>
+
+    <footer class="sample-controls">
+      <div class="control-group" id="ctrl-season">
+        <span>季节</span>
+        <button data-value="spring" class="active">春</button>
+        <button data-value="summer">夏</button>
+        <button data-value="autumn">秋</button>
+        <button data-value="winter">冬</button>
+      </div>
+      <div class="control-group" id="ctrl-time">
+        <span>昼夜</span>
+        <button data-value="day" class="active">昼</button>
+        <button data-value="dusk">暮</button>
+        <button data-value="night">夜</button>
+      </div>
+      <div class="control-group" id="ctrl-weather">
+        <span>天气</span>
+        <button data-value="clear" class="active">晴</button>
+        <button data-value="rainy">雨</button>
+        <button data-value="snowy">雪</button>
+      </div>
+      <div class="control-hint">切换后观察：颜色与图层在变，图形结构不变。</div>
+    </footer>
+  </div>
+  <script type="module" src="./sample.js"></script>
+</body>
+</html>

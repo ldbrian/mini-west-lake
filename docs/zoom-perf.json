@@ -1,0 +1,30 @@
+{
+  "note": "Chrome 154 headless / Windows；移动端为无头视口模拟（500px 下限），非真机数据",
+  "measuredAt": "2026-12-11T09:54:02.782Z",
+  "desktop": {
+    "frames": 185,
+    "avgFps": 43.5,
+    "p95FrameMs": 50,
+    "worstFrameMs": 66.7,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1
+  },
+  "mobile": {
+    "frames": 253,
+    "avgFps": 60,
+    "p95FrameMs": 16.7,
+    "worstFrameMs": 16.8,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2
+  }
+}

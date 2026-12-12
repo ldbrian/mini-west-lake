@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- landmark_santan_tower · 三潭印月石塔单座 · 约 0.9 单位（夸张） · 锚点 (128,248) 水面线 · 光源左上 -->
+<ellipse class="water-ring" fill="#CFE8EE" cx="128.0" cy="248.0" rx="46.0" ry="7.0" opacity="0.7"/>
+<path class="stone-mid" fill="#B3AEA2" d="M104 248 L106 214 L150 214 L152 248 Z"/>
+<path class="stone-dark" fill="#7F7B72" d="M136 248 L138 214 L150 214 L152 248 Z"/>
+<rect class="stone-light" fill="#D3CEC1" x="100.0" y="206.0" width="56.0" height="10.0" rx="3"/>
+<path class="stone-mid" fill="#B3AEA2" d="M114 206 L118 190 L138 190 L142 206 Z"/>
+<ellipse class="stone-dark" fill="#7F7B72" cx="131.0" cy="150.0" rx="48.0" ry="44.0"/>
+<ellipse class="stone-mid" fill="#B3AEA2" cx="127.0" cy="146.0" rx="45.0" ry="41.0"/>
+<ellipse class="stone-light" fill="#D3CEC1" cx="115.0" cy="132.0" rx="22.0" ry="18.0"/>
+<ellipse class="stone-hi" fill="#EEEADF" cx="108.0" cy="124.0" rx="7.0" ry="5.0"/>
+<ellipse class="hole" fill="#3B3A36" cx="100.0" cy="152.0" rx="6.3" ry="7.0"/>
+<ellipse class="stone-hi" fill="#EEEADF" cx="99.0" cy="143.5" rx="4.9" ry="1.6"/>
+<ellipse class="hole" fill="#3B3A36" cx="127.0" cy="156.0" rx="7.2" ry="8.0"/>
+<ellipse class="stone-hi" fill="#EEEADF" cx="126.0" cy="146.5" rx="5.6" ry="1.6"/>
+<ellipse class="hole" fill="#3B3A36" cx="154.0" cy="152.0" rx="6.3" ry="7.0"/>
+<ellipse class="stone-hi" fill="#EEEADF" cx="153.0" cy="143.5" rx="4.9" ry="1.6"/>
+<path class="stone-mid" fill="#B3AEA2" d="M88 110 C104 98 152 98 168 110 C152 116 104 116 88 110 Z"/>
+<path class="stone-dark" fill="#7F7B72" d="M128 116 C150 116 160 114 168 110 C160 118 140 120 128 118 Z"/>
+<path class="stone-light" fill="#D3CEC1" d="M92 108 C108 100 128 99 128 99 L128 104 C112 104 100 106 92 108 Z"/>
+<ellipse class="stone-mid" fill="#B3AEA2" cx="128.0" cy="94.0" rx="13.0" ry="11.0"/>
+<ellipse class="stone-light" fill="#D3CEC1" cx="124.0" cy="90.0" rx="5.0" ry="4.0"/>
+<ellipse class="stone-mid" fill="#B3AEA2" cx="128.0" cy="74.0" rx="9.0" ry="9.0"/>
+<ellipse class="stone-light" fill="#D3CEC1" cx="125.0" cy="71.0" rx="3.5" ry="3.0"/>
+<rect class="stone-dark" fill="#7F7B72" x="125.5" y="58.0" width="5.0" height="10.0" rx="2"/>
+</svg>

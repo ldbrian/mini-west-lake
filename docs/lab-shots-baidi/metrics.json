@@ -1,0 +1,925 @@
+{
+  "capturedAt": "2026-12-12T06:13:07.668Z",
+  "viewport": "1440x900",
+  "browser": "Chrome headless=new / --disable-gpu",
+  "pack": "assets/xihu-v1 (xihu-assets-v1-baidi-c)",
+  "treeUnitM": 38,
+  "notes": {
+    "bridgeScale": "k = 世界两端距离 / 素材 ends 距离；素材 256px = 38 世界米（与树同比例）",
+    "bridgeHeight": "源图投影 z*K, K=0.8（生成时假设）；地图岛体挤出 K=1.0（见 kMap）",
+    "beiting": "断桥东北桥头补一块小岸头（只在 D 显示），碑亭 scale_ref 1.1",
+    "kMethod": "kMap = 地形层 CTM.d / CTM.a（垂直像素密度 / 水平像素密度）；岛体挤出屏高 = 26 m × CTM.d"
+  },
+  "kSummary": {
+    "view": "detail",
+    "pxPerM": 3.2,
+    "islandLiftM": 26,
+    "skirtPx": 83.19,
+    "verticalPxPerM": 3.1994,
+    "horizontalPxPerM": 3.1994,
+    "kMap": 1,
+    "assetK": 0.8,
+    "ratio": "资产竖直比例 = 0.8 × 地图，桥拱/屋面比地图裙边矮约 20%"
+  },
+  "kProbe": {
+    "view": 2,
+    "camScale": 3.2,
+    "pxPerM_x": 3.1994,
+    "pxPerM_y": 3.1994,
+    "islandLiftM": 26,
+    "skirtPx": 83.19,
+    "verticalPxPerM": 3.1994,
+    "kMap": 1
+  },
+  "symbols": [
+    "xl-tree-oak-01",
+    "xl-shrub-01",
+    "xl-shrub-02",
+    "xl-shrub-flower-01",
+    "xl-tree-oak-02",
+    "xl-tree-oak-03",
+    "xl-tree-willow-01",
+    "xl-tree-willow-02",
+    "xl-tree-willow-03",
+    "xl-tree-pine-01",
+    "xl-tree-pine-02",
+    "xl-tree-pine-03",
+    "xl-rock-01",
+    "xl-rock-02",
+    "xl-rock-03",
+    "xl-tree-peach-01",
+    "xl-tree-peach-02",
+    "xl-tree-peach-03",
+    "xl-bridge-arch-small-01",
+    "xl-landmark-santan-tower-01",
+    "xl-landmark-duanqiao-01",
+    "xl-bridge-jindai-01",
+    "xl-landmark-duanqiao-beiting-01"
+  ],
+  "samples": [
+    {
+      "id": "baidi-wide",
+      "mode": "D",
+      "view": 3,
+      "scale": 1.35,
+      "center": {
+        "x": 30,
+        "y": -1428
+      },
+      "actors": 31,
+      "domNodes": 2122,
+      "visible": 31,
+      "baidiTrees": 28,
+      "renderMs": 0.193,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            2,
+            2
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            1.5,
+            1.5
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": {
+        "x": 154.4,
+        "y": -1623.5,
+        "px": [
+          47,
+          45
+        ],
+        "visible": true
+      },
+      "islandLiftM": 26,
+      "groundPxX": 1.3499,
+      "groundPxY": 1.3499,
+      "extrusionPx": 35.1,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.67,
+        "p95Ms": 16.8,
+        "fps": 60
+      }
+    },
+    {
+      "id": "baidi-near",
+      "mode": "D",
+      "view": 3,
+      "scale": 2.6,
+      "center": {
+        "x": 90,
+        "y": -1500
+      },
+      "actors": 31,
+      "domNodes": 2122,
+      "visible": 31,
+      "baidiTrees": 28,
+      "renderMs": 0.193,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            3.8,
+            3.8
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            2.8,
+            2.8
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": {
+        "x": 154.4,
+        "y": -1623.5,
+        "px": [
+          90,
+          87
+        ],
+        "visible": true
+      },
+      "islandLiftM": 26,
+      "groundPxX": 2.5997,
+      "groundPxY": 2.5997,
+      "extrusionPx": 67.59,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.66,
+        "p95Ms": 16.7,
+        "fps": 60
+      }
+    },
+    {
+      "id": "duanqiao-wide",
+      "mode": "D",
+      "view": 3,
+      "scale": 2.6,
+      "center": {
+        "x": 122,
+        "y": -1566
+      },
+      "actors": 28,
+      "domNodes": 2122,
+      "visible": 28,
+      "baidiTrees": 28,
+      "renderMs": 0.173,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            3.8,
+            3.8
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            2.8,
+            2.8
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": {
+        "x": 154.4,
+        "y": -1623.5,
+        "px": [
+          90,
+          87
+        ],
+        "visible": true
+      },
+      "islandLiftM": 26,
+      "groundPxX": 2.5997,
+      "groundPxY": 2.5997,
+      "extrusionPx": 67.59,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.67,
+        "p95Ms": 16.7,
+        "fps": 60
+      }
+    },
+    {
+      "id": "duanqiao-near",
+      "mode": "D",
+      "view": 4,
+      "scale": 5,
+      "center": {
+        "x": 146,
+        "y": -1588
+      },
+      "actors": 14,
+      "domNodes": 2122,
+      "visible": 14,
+      "baidiTrees": 28,
+      "renderMs": 0.16,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            7.3,
+            7.3
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            5.4,
+            5.4
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": {
+        "x": 154.4,
+        "y": -1623.5,
+        "px": [
+          173,
+          167
+        ],
+        "visible": true
+      },
+      "islandLiftM": 26,
+      "groundPxX": 5,
+      "groundPxY": 5,
+      "extrusionPx": 130,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.67,
+        "p95Ms": 16.7,
+        "fps": 60
+      }
+    },
+    {
+      "id": "jindai-near",
+      "mode": "D",
+      "view": 4,
+      "scale": 5.2,
+      "center": {
+        "x": 26,
+        "y": -1424
+      },
+      "actors": 26,
+      "domNodes": 2122,
+      "visible": 26,
+      "baidiTrees": 28,
+      "renderMs": 0.19,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            7.6,
+            7.6
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            5.6,
+            5.6
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": null,
+      "islandLiftM": 26,
+      "groundPxX": 5.1993,
+      "groundPxY": 5.1993,
+      "extrusionPx": 135.18,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 25.89,
+        "p95Ms": 33.4,
+        "fps": 38.6
+      }
+    },
+    {
+      "id": "baidi-west",
+      "mode": "D",
+      "view": 4,
+      "scale": 3.4,
+      "center": {
+        "x": -60,
+        "y": -1272
+      },
+      "actors": 20,
+      "domNodes": 2122,
+      "visible": 20,
+      "baidiTrees": 28,
+      "renderMs": 0.187,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            5,
+            5
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            3.7,
+            3.7
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": null,
+      "islandLiftM": 26,
+      "groundPxX": 3.4001,
+      "groundPxY": 3.4001,
+      "extrusionPx": 88.4,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.66,
+        "p95Ms": 16.7,
+        "fps": 60
+      }
+    },
+    {
+      "id": "baidi-wide-C",
+      "mode": "C",
+      "view": 3,
+      "scale": 1.35,
+      "center": {
+        "x": 30,
+        "y": -1428
+      },
+      "actors": 28,
+      "domNodes": 3796,
+      "visible": 28,
+      "baidiTrees": 28,
+      "renderMs": 0.247,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            2,
+            2
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            1.5,
+            1.5
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": null,
+      "islandLiftM": 26,
+      "groundPxX": 1.3499,
+      "groundPxY": 1.3499,
+      "extrusionPx": 35.1,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 16.67,
+        "p95Ms": 16.8,
+        "fps": 60
+      }
+    },
+    {
+      "id": "duanqiao-near-C",
+      "mode": "C",
+      "view": 4,
+      "scale": 5,
+      "center": {
+        "x": 146,
+        "y": -1588
+      },
+      "actors": 12,
+      "domNodes": 3796,
+      "visible": 12,
+      "baidiTrees": 28,
+      "renderMs": 0.183,
+      "bridges": [
+        {
+          "id": "duanqiao",
+          "k": 0.14734,
+          "assetSpanPx": 379.9,
+          "worldSpanM": 55.97,
+          "assetBearing": 37,
+          "roadBearing": 34,
+          "ends": [
+            [
+              125.5,
+              -1554.8
+            ],
+            [
+              156.8,
+              -1601.2
+            ]
+          ],
+          "devM": [
+            [
+              -1.19,
+              -0.85
+            ],
+            [
+              1.19,
+              0.85
+            ]
+          ],
+          "devPx": [
+            7.3,
+            7.3
+          ],
+          "lateralM": [
+            -1.46,
+            1.46
+          ]
+        },
+        {
+          "id": "jindai",
+          "k": 0.1484,
+          "assetSpanPx": 300,
+          "worldSpanM": 44.53,
+          "assetBearing": 36,
+          "roadBearing": 38.8,
+          "ends": [
+            [
+              11.8,
+              -1405.3
+            ],
+            [
+              39.7,
+              -1440
+            ]
+          ],
+          "devM": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              -0.86,
+              -0.66
+            ]
+          ],
+          "devPx": [
+            5.4,
+            5.4
+          ],
+          "lateralM": [
+            1.08,
+            -1.08
+          ]
+        }
+      ],
+      "beiting": null,
+      "islandLiftM": 26,
+      "groundPxX": 5,
+      "groundPxY": 5,
+      "extrusionPx": 130,
+      "kMap": 1,
+      "raf": {
+        "frames": 56,
+        "avgMs": 22.62,
+        "p95Ms": 33.4,
+        "fps": 44.2
+      }
+    }
+  ],
+  "santan": {
+    "santan": 3,
+    "towers": [
+      [
+        724
+      ],
+      [
+        813
+      ],
+      [
+        807
+      ]
+    ]
+  },
+  "cCounts": {
+    "dActive": 0,
+    "mode": "C",
+    "beitingRendered": false,
+    "bridgesRendered": 0,
+    "shadowsDisplay": "none",
+    "fullCausewayDisplay": "inline",
+    "cutCausewayDisplay": "none"
+  },
+  "errors": []
+}

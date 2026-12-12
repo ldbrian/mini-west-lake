@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- tree_willow · seed 2 · 锚点 (128,252) 树干根部中心 · 光源左上 · 不含接地投影 · class 可调色 -->
+<path class="trunk" fill="#7E5638" d="M119 252 C122 228 117 204 121 176 C123 160 128 146 136 134 L145 138 C138 150 135 164 134 180 C132 206 139 230 138 252 Z"/>
+<path class="trunk-shade" fill="#5F3F2A" d="M130 252 C130 230 127 206 129 180 C130 164 134 150 145 138 C138 150 135 164 134 180 C132 206 139 230 138 252 Z"/>
+<path class="trunk" fill="#7E5638" d="M128 170 C116 160 104 150 96 138 L101 134 C110 146 120 154 131 162 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M51.1 95.2 C51.1 139.0 38.2 173.0 43.2 192.5 C41.5 173.0 57.6 139.0 57.6 95.2 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M50.6 92.9 C50.6 128.8 41.7 156.8 46.9 172.8 C46.9 156.8 60.9 128.8 60.9 92.9 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M54.3 92.4 C54.3 129.8 49.7 158.9 53.7 175.5 C54.5 158.9 63.8 129.8 63.8 92.4 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M58.8 89.4 C58.8 142.1 53.6 183.1 57.7 206.5 C58.3 183.1 68.4 142.1 68.4 89.4 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M71.8 79.4 C71.8 136.6 69.9 181.1 72.5 206.6 C73.4 181.1 78.9 136.6 78.9 79.4 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M88.7 73.0 C88.7 128.7 84.6 172.0 88.2 196.7 C88.9 172.0 97.2 128.7 97.2 73.0 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M94.4 69.1 C94.4 131.2 92.1 179.6 95.6 207.2 C97.0 179.6 104.2 131.2 104.2 69.1 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M96.8 67.7 C96.8 129.3 98.5 177.2 100.7 204.5 C102.6 177.2 105.1 129.3 105.1 67.7 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M106.6 66.4 C106.6 131.4 108.0 181.9 110.3 210.8 C112.2 181.9 115.0 131.4 115.0 66.4 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M109.4 63.9 C109.4 114.4 110.6 153.7 112.5 176.1 C114.1 153.7 116.5 114.4 116.5 63.9 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M115.1 67.1 C115.1 117.3 119.5 156.3 120.9 178.6 C123.4 156.3 122.7 117.3 122.7 67.1 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M116.9 67.2 C116.9 129.2 117.7 177.4 120.2 205.0 C122.0 177.4 125.4 129.2 125.4 67.2 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M120.8 65.1 C120.8 124.7 119.7 171.1 122.2 197.6 C123.4 171.1 128.0 124.7 128.0 65.1 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M133.7 64.3 C133.7 132.8 137.8 186.0 138.9 216.4 C141.1 186.0 140.4 132.8 140.4 64.3 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M139.4 66.8 C139.4 128.4 147.5 176.3 147.8 203.6 C151.1 176.3 146.6 128.4 146.6 66.8 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M143.2 67.0 C143.2 110.8 149.3 144.9 150.2 164.4 C153.1 144.9 150.7 110.8 150.7 67.0 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M142.8 63.9 C142.8 128.3 143.5 178.4 146.0 207.0 C147.8 178.4 151.3 128.3 151.3 63.9 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M152.2 70.1 C152.2 116.8 155.9 153.0 158.1 173.8 C160.9 153.0 162.1 116.8 162.1 70.1 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M161.8 70.5 C161.8 126.5 164.4 170.1 166.2 195.0 C168.3 170.1 169.6 126.5 169.6 70.5 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M162.6 69.8 C162.6 124.3 166.8 166.8 168.9 191.0 C171.9 166.8 172.9 124.3 172.9 69.8 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M180.0 76.8 C180.0 128.9 185.2 169.5 186.3 192.7 C188.9 169.5 187.4 128.9 187.4 76.8 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M188.1 87.2 C188.1 125.6 196.9 155.4 197.7 172.4 C201.5 155.4 197.3 125.6 197.3 87.2 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M198.1 91.2 C198.1 125.8 216.2 152.6 214.2 168.0 C219.7 152.6 205.2 125.8 205.2 91.2 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M197.2 89.3 C197.2 129.7 212.0 161.1 211.5 179.0 C216.7 161.1 206.6 129.7 206.6 89.3 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M198.9 90.6 C198.9 130.6 207.4 161.8 208.0 179.6 C211.5 161.8 207.1 130.6 207.1 90.6 Z"/>
+<path class="leaf-dark" fill="#6F9A48" opacity="0.9" d="M204.5 99.7 C204.5 146.0 223.3 182.1 221.9 202.7 C228.1 182.1 213.9 146.0 213.9 99.7 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M49.0 99.5 C49.0 130.9 34.7 155.3 40.4 169.3 C38.6 155.3 56.8 130.9 56.8 99.5 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M54.5 97.4 C54.5 145.9 50.3 183.7 54.0 205.3 C54.8 183.7 63.6 145.9 63.6 97.4 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M62.5 90.4 C62.5 129.9 51.9 160.7 56.7 178.2 C55.7 160.7 70.2 129.9 70.2 90.4 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M67.2 90.0 C67.2 137.8 61.7 174.9 64.9 196.1 C64.9 174.9 73.7 137.8 73.7 90.0 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M69.6 87.5 C69.6 130.0 56.9 163.0 61.6 181.9 C59.8 163.0 75.4 130.0 75.4 87.5 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M69.8 87.1 C69.8 121.0 64.8 147.3 68.0 162.3 C68.1 147.3 76.2 121.0 76.2 87.1 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M82.9 78.1 C82.9 115.7 74.9 145.0 78.7 161.8 C78.0 145.0 89.3 115.7 89.3 78.1 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M87.5 78.2 C87.5 123.3 81.5 158.4 85.3 178.4 C85.4 158.4 95.4 123.3 95.4 78.2 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M96.5 73.0 C96.5 130.5 98.8 175.3 100.8 200.9 C102.9 175.3 104.7 130.5 104.7 73.0 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M110.0 71.2 C110.0 121.9 109.6 161.3 111.5 183.8 C112.5 161.3 115.8 121.9 115.8 71.2 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M114.2 70.4 C114.2 122.4 110.4 162.8 113.1 185.8 C113.3 162.8 120.1 122.4 120.1 70.4 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M117.2 72.2 C117.2 120.9 118.3 158.9 120.8 180.5 C122.8 158.9 126.1 120.9 126.1 72.2 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M122.2 70.8 C122.2 118.3 128.3 155.2 129.0 176.3 C131.7 155.2 129.1 118.3 129.1 70.8 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M129.0 67.1 C129.0 125.6 126.9 171.1 129.5 197.1 C130.3 171.1 135.7 125.6 135.7 67.1 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M135.7 72.5 C135.7 129.1 133.9 173.0 136.5 198.2 C137.5 173.0 142.9 129.1 142.9 72.5 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M139.8 70.5 C139.8 121.3 140.8 160.8 142.9 183.3 C144.6 160.8 147.4 121.3 147.4 70.5 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M142.5 69.0 C142.5 114.0 146.1 149.0 148.0 169.0 C150.5 149.0 151.4 114.0 151.4 69.0 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M151.9 71.1 C151.9 125.8 154.6 168.5 156.4 192.8 C158.4 168.5 159.5 125.8 159.5 71.1 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M159.4 75.2 C159.4 121.5 168.9 157.4 168.8 178.0 C172.4 157.4 166.3 121.5 166.3 75.2 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M183.7 86.0 C183.7 119.9 190.5 146.3 191.6 161.4 C194.8 146.3 192.3 119.9 192.3 86.0 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M187.1 90.4 C187.1 141.3 199.9 180.9 198.7 203.6 C202.7 180.9 192.8 141.3 192.8 90.4 Z"/>
+<path class="leaf-mid" fill="#93BF5E" opacity="1.0" d="M199.9 100.4 C199.9 144.3 215.5 178.4 214.2 197.9 C219.2 178.4 207.2 144.3 207.2 100.4 Z"/>
+<path class="leaf-light" fill="#B6D67C" opacity="1.0" d="M83.6 86.0 C83.6 125.5 77.9 156.3 81.3 173.9 C81.3 156.3 90.5 125.5 90.5 86.0 Z"/>
+<path class="leaf-light" fill="#B6D67C" opacity="1.0" d="M90.5 85.9 C90.5 134.2 89.3 171.7 91.1 193.1 C91.8 171.7 95.6 134.2 95.6 85.9 Z"/>
+<path class="leaf-light" fill="#B6D67C" opacity="1.0" d="M94.5 80.9 C94.5 139.8 87.2 185.6 90.8 211.8 C90.2 185.6 100.5 139.8 100.5 80.9 Z"/>
+<path class="leaf-light" fill="#B6D67C" opacity="1.0" d="M103.3 76.2 C103.3 115.3 105.8 145.6 107.6 163.0 C109.7 145.6 111.1 115.3 111.1 76.2 Z"/>
+<path class="leaf-light" fill="#B6D67C" opacity="1.0" d="M120.4 77.1 C120.4 119.9 118.6 153.2 120.7 172.2 C121.3 153.2 125.9 119.9 125.9 77.1 Z"/>
+<path class="leaf-light" fill="#B6D67C" opacity="1.0" d="M123.2 77.1 C123.2 135.2 123.6 180.3 125.5 206.1 C126.8 180.3 129.6 135.2 129.6 77.1 Z"/>
+<path class="leaf-light" fill="#B6D67C" opacity="1.0" d="M130.7 73.8 C130.7 128.0 137.8 170.1 138.3 194.2 C141.3 170.1 137.7 128.0 137.7 73.8 Z"/>
+<ellipse class="leaf-mid" fill="#93BF5E" cx="80" cy="88" rx="26" ry="16.1"/>
+<ellipse class="leaf-mid" fill="#93BF5E" cx="112" cy="70" rx="30" ry="18.6"/>
+<ellipse class="leaf-mid" fill="#93BF5E" cx="150" cy="70" rx="30" ry="18.6"/>
+<ellipse class="leaf-mid" fill="#93BF5E" cx="184" cy="88" rx="26" ry="16.1"/>
+<ellipse class="leaf-mid" fill="#93BF5E" cx="130" cy="88" rx="34" ry="21.1"/>
+<ellipse class="leaf-mid" fill="#93BF5E" cx="56" cy="110" rx="20" ry="12.4"/>
+<ellipse class="leaf-mid" fill="#93BF5E" cx="206" cy="112" rx="20" ry="12.4"/>
+<ellipse class="leaf-dark" fill="#6F9A48" cx="84.7" cy="93.7" rx="20.8" ry="9.9" opacity="0.55"/>
+<ellipse class="leaf-dark" fill="#6F9A48" cx="117.4" cy="76.6" rx="24.0" ry="11.4" opacity="0.55"/>
+<ellipse class="leaf-dark" fill="#6F9A48" cx="155.4" cy="76.6" rx="24.0" ry="11.4" opacity="0.55"/>
+<ellipse class="leaf-dark" fill="#6F9A48" cx="188.7" cy="93.7" rx="20.8" ry="9.9" opacity="0.55"/>
+<ellipse class="leaf-dark" fill="#6F9A48" cx="136.1" cy="95.5" rx="27.2" ry="12.9" opacity="0.55"/>
+<ellipse class="leaf-dark" fill="#6F9A48" cx="59.6" cy="114.4" rx="16.0" ry="7.6" opacity="0.55"/>
+<ellipse class="leaf-dark" fill="#6F9A48" cx="209.6" cy="116.4" rx="16.0" ry="7.6" opacity="0.55"/>
+<ellipse class="leaf-light" fill="#B6D67C" cx="73.5" cy="83.3" rx="14.3" ry="7.8"/>
+<ellipse class="leaf-light" fill="#B6D67C" cx="104.5" cy="64.6" rx="16.5" ry="9.0"/>
+<ellipse class="leaf-light" fill="#B6D67C" cx="142.5" cy="64.6" rx="16.5" ry="9.0"/>
+<ellipse class="leaf-hi" fill="#D6EAA4" cx="90" cy="72" rx="10" ry="4.5" transform="rotate(-18 90 72)"/>
+</svg>

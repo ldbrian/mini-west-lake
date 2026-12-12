@@ -1,0 +1,167 @@
+/**
+ * 实验相机：复用正式版 Camera 的坐标约定与手感（对数缩放、松手吸附、
+ * 一次手势最多跨一档），但档位表换成实验区自己的 VIEWS。
+ * 这样正式版 camera.js 一行不动，实验可独立调倍率与构图。
+ */
+import { VIEWS } from './config.js';
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** VIEWS 是取景预设，顺序不等于缩放顺序；档位只取出现过的倍率并排序。 */
+const ZOOM_STOPS = [...new Set(VIEWS.map((v) => v.scale))].sort((a, b) => a - b);
+const MIN_SCALE = ZOOM_STOPS[0];
+const MAX_SCALE = ZOOM_STOPS[ZOOM_STOPS.length - 1];
+const GESTURE_EPS = 0.04;
+const nearestZoomStop = (s) => ZOOM_STOPS.reduce((best, v) =>
+  Math.abs(Math.log(s / v)) < Math.abs(Math.log(s / best)) ? v : best, ZOOM_STOPS[0]);
+
+export class MiniCamera {
+  constructor({ width = 1280, height = 800, onChange = () => {} } = {}) {
+    this.width = width;
+    this.height = height;
+    this.view = 0;
+    this.scale = VIEWS[0].scale;
+    this.center = { x: VIEWS[0].center[0], y: VIEWS[0].center[1] };
+    this.gesture = null;
+    this.onChange = onChange;
+    this._anim = null;
+  }
+
+  resize(w, h) {
+    this.width = w; this.height = h; this.onChange(this);
+  }
+
+  get viewBox() {
+    const w = this.width / this.scale;
+    const h = this.height / this.scale;
+    return { minX: this.center.x - w / 2, minY: this.center.y - h / 2,
+      width: w, height: h, maxX: this.center.x + w / 2, maxY: this.center.y + h / 2 };
+  }
+
+  screenToWorld(sx, sy) {
+    const v = this.viewBox;
+    return { x: v.minX + sx / this.scale, y: v.minY + sy / this.scale };
+  }
+
+  /** 跟手缩放：以屏幕焦点为锚；松手后只吸附倍率，中心不跳到任何取景预设 */
+  zoomAt(sx, sy, factor) {
+    if (!this.gesture) {
+      this.gesture = { startScale: this.scale, focus: { sx, sy } };
+    } else {
+      this.gesture.focus = { sx, sy };
+    }
+    this._stop();
+    const before = this.screenToWorld(sx, sy);
+    this.scale = clamp(this.scale * factor, MIN_SCALE, MAX_SCALE);
+    const after = this.screenToWorld(sx, sy);
+    this.center.x += before.x - after.x;
+    this.center.y += before.y - after.y;
+    this.onChange(this);
+  }
+
+  panBy(dx, dy) {
+    this._stop();
+    if (this.gesture) this.gesture.focus = null;
+    this.center.x -= dx / this.scale;
+    this.center.y -= dy / this.scale;
+    this.onChange(this);
+  }
+
+  /** 松手吸附：只把倍率收到最近的缩放档，中心保持当前画面 */
+  snap() {
+    if (!this.gesture) return Promise.resolve();
+    const { startScale, focus } = this.gesture;
+    this.gesture = null;
+    const delta = Math.log(this.scale / startScale);
+    const toScale = Math.abs(delta) < GESTURE_EPS ? startScale : nearestZoomStop(this.scale);
+    return this._animateZoom(toScale, focus);
+  }
+
+  /** 双击缩放：沿缩放档位走一档，同样不跳预设中心 */
+  stepZoom(dir, focus = null) {
+    this._stop();
+    this.gesture = null;
+    const current = nearestZoomStop(this.scale);
+    const i = clamp(ZOOM_STOPS.indexOf(current) + Math.sign(dir), 0, ZOOM_STOPS.length - 1);
+    return this._animateZoom(ZOOM_STOPS[i], focus);
+  }
+
+  goToView(index, instant = false) {
+    const i = clamp(Math.round(index), 0, VIEWS.length - 1);
+    const v = VIEWS[i];
+    this.gesture = null;
+    this._stop();
+    if (instant) {
+      this.view = i; this.scale = v.scale;
+      this.center = { x: v.center[0], y: v.center[1] };
+      this.onChange(this);
+      return Promise.resolve();
+    }
+    return this._animate(v.scale, v.center, i);
+  }
+
+  _animate(toScale, toCenter, toView) {
+    const from = { x: this.center.x, y: this.center.y, s: this.scale };
+    const dur = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 90 : 520;
+    return new Promise((resolve) => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        const t = clamp((now - t0) / dur, 0, 1);
+        const e = ease(t);
+        this.center.x = lerp(from.x, toCenter[0], e);
+        this.center.y = lerp(from.y, toCenter[1], e);
+        this.scale = Math.exp(lerp(Math.log(from.s), Math.log(toScale), e));
+        this.onChange(this);
+        if (t < 1) this._anim = requestAnimationFrame(tick);
+        else {
+          this._anim = null; this.view = toView; this.scale = toScale;
+          this.center = { x: toCenter[0], y: toCenter[1] };
+          this.onChange(this); resolve();
+        }
+      };
+      this._anim = requestAnimationFrame(tick);
+    });
+  }
+
+  /** 只插值倍率，保持 focus 所指世界点不动；不影响取景预设与 view */
+  _animateZoom(toScale, focus = null) {
+    this._stop();
+    const fromScale = this.scale;
+    const world = focus
+      ? this.screenToWorld(focus.sx, focus.sy)
+      : { x: this.center.x, y: this.center.y };
+    const centerFor = (s) => (focus
+      ? { x: world.x + (this.width / 2 - focus.sx) / s,
+          y: world.y + (this.height / 2 - focus.sy) / s }
+      : { ...world });
+    const dur = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 90 : 260;
+    return new Promise((resolve) => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        const t = clamp((now - t0) / dur, 0, 1);
+        const e = ease(t);
+        this.scale = Math.exp(lerp(Math.log(fromScale), Math.log(toScale), e));
+        const c = centerFor(this.scale);
+        this.center.x = c.x; this.center.y = c.y;
+        this.onChange(this);
+        if (t < 1) {
+          this._anim = requestAnimationFrame(tick);
+        } else {
+          this._anim = null;
+          this.scale = toScale;
+          this.center = centerFor(toScale);
+          this.onChange(this);
+          resolve();
+        }
+      };
+      this._anim = requestAnimationFrame(tick);
+    });
+  }
+
+  _stop() {
+    if (this._anim !== null) cancelAnimationFrame(this._anim);
+    this._anim = null;
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>西湖地图 · 微缩视觉实验 V0.2</title>
+  <link rel="stylesheet" href="./src/lab2/lab2.css" />
+</head>
+<body>
+  <main id="app" class="lab-app">
+    <svg id="labMap" xmlns="http://www.w3.org/2000/svg" role="img"
+      aria-label="西湖三潭印月微缩世界视觉实验 V0.2"></svg>
+
+    <header class="lab-topbar">
+      <div class="lab-brand">
+        <div class="lab-mark">岛</div>
+        <div>
+          <h1>微缩西湖 <span>视觉实验</span></h1>
+          <p>MINIATURE WEST LAKE · A+C EXPERIMENT · V0.2</p>
+        </div>
+      </div>
+      <div class="lab-topright">
+        <a class="lab-toggle ghost" href="./lab.html" title="打开 V0.1 对照版本">V0.1 对照 ↗</a>
+        <a class="lab-toggle" href="./index.html?level=2" title="回到正式矢量地图">正式地图 ↗</a>
+        <span class="lab-stamp">三潭印月 · 湖心亭 · 阮公墩 · 苏堤</span>
+      </div>
+    </header>
+
+    <nav class="lab-mode" aria-label="素材策略">
+      <span class="lab-mode-cap">素材策略</span>
+      <div class="lab-mode-list" id="modeList"></div>
+      <p class="lab-mode-note" id="modeNote">地形程序化 + 特色建筑独立素材 + 植被程序化</p>
+    </nav>
+
+    <nav class="lab-views" aria-label="微缩视角">
+      <span class="lab-views-cap">视角</span>
+      <div class="lab-view-list" id="viewList"></div>
+    </nav>
+
+    <aside class="lab-panel">
+      <label class="lab-switch">
+        <input type="checkbox" id="skeletonToggle" />
+        <span>显示真实地理骨架（虚线）</span>
+      </label>
+      <p class="lab-panel-note">叠加提取轮廓，核对卡通地形是否改变真实岸线 / 岛位 / 堤线。</p>
+      <div class="lab-stats" id="labStats">—</div>
+    </aside>
+
+    <div class="lab-caption">
+      <strong>地形起伏 · 植被群落 · 地标 · 步道桥梁</strong>
+      <span>滚轮 / 双击缩放 · 拖拽平移 · 数字键 1–4 切视角 · A/B/C 切素材策略 · S 骨架</span>
+    </div>
+  </main>
+  <script type="module" src="./src/lab2/main.js"></script>
+</body>
+</html>

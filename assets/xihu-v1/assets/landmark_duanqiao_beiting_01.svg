@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- landmark_duanqiao_beiting · 断桥残雪碑亭 · scale_ref 1.1 · 锚点 (128,248) 台基底面中心 · 正面朝南 · 光源左上 -->
+<path class="base-mid" fill="#B9B3A6" d="M48 248 L52 222 L204 222 L208 248 Z"/>
+<path class="base-dark" fill="#8A8478" d="M160 248 L162 222 L204 222 L208 248 Z"/>
+<rect class="base-light" fill="#D8D2C4" x="44.0" y="214.0" width="168.0" height="10.0" rx="2"/>
+<rect class="base-dark" fill="#8A8478" x="92.0" y="236.0" width="14.0" height="1.5" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="112.0" y="236.0" width="14.0" height="1.5" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="132.0" y="236.0" width="14.0" height="1.5" rx="0"/>
+<rect class="base-dark" fill="#8A8478" x="152.0" y="236.0" width="14.0" height="1.5" rx="0"/>
+<rect class="stele-shade" fill="#A7A194" x="112.0" y="150.0" width="34.0" height="64.0" rx="2"/>
+<rect class="stele" fill="#CFC9BB" x="110.0" y="148.0" width="32.0" height="66.0" rx="2"/>
+<rect class="stele-shade" fill="#A7A194" x="106.0" y="206.0" width="44.0" height="8.0" rx="1"/>
+<rect class="text" fill="#3A3A36" x="122.0" y="160.0" width="8.0" height="6.0" rx="1"/>
+<rect class="text" fill="#3A3A36" x="122.0" y="172.0" width="8.0" height="6.0" rx="1"/>
+<rect class="text" fill="#3A3A36" x="122.0" y="184.0" width="8.0" height="6.0" rx="1"/>
+<rect class="text" fill="#3A3A36" x="122.0" y="196.0" width="8.0" height="6.0" rx="1"/>
+<rect class="pillar" fill="#9C3B2E" x="64.0" y="128.0" width="9.0" height="86.0" rx="1"/>
+<rect class="pillar" fill="#9C3B2E" x="84.0" y="128.0" width="9.0" height="86.0" rx="1"/>
+<rect class="pillar-shade" fill="#7A2C22" x="168.0" y="128.0" width="9.0" height="86.0" rx="1"/>
+<rect class="pillar-shade" fill="#7A2C22" x="186.0" y="128.0" width="9.0" height="86.0" rx="1"/>
+<rect class="beam" fill="#5D6B5E" x="58.0" y="122.0" width="140.0" height="10.0" rx="1"/>
+<rect class="pillar" fill="#9C3B2E" x="58.0" y="132.0" width="140.0" height="4.0" rx="0"/>
+<path class="roof-dark" fill="#3E4447" d="M22 120 C40 118 52 112 62 100 L194 100 C204 112 216 118 234 120 C220 130 200 132 128 132 C56 132 36 130 22 120 Z"/>
+<path class="roof-mid" fill="#5A6266" d="M30 116 C46 112 58 104 68 88 L188 88 C198 104 210 112 226 116 C206 122 180 124 128 124 C76 124 50 122 30 116 Z"/>
+<path class="roof-light" fill="#7D878B" d="M30 116 C46 112 58 104 68 88 L128 88 L128 124 C76 124 50 122 30 116 Z"/>
+<rect class="roof-dark" fill="#3E4447" x="40.0" y="102.2" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="50.0" y="102.4" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="60.0" y="102.6" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="70.0" y="102.8" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="80.0" y="103.0" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="90.0" y="103.2" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="100.0" y="103.4" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="110.0" y="103.6" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="120.0" y="103.8" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="130.0" y="104.0" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="140.0" y="103.8" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="150.0" y="103.6" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="160.0" y="103.4" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="170.0" y="103.2" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="180.0" y="103.0" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="190.0" y="102.8" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="200.0" y="102.6" width="1.4" height="16.0" rx="0"/>
+<rect class="roof-dark" fill="#3E4447" x="210.0" y="102.4" width="1.4" height="16.0" rx="0"/>
+<path class="roof-dark" fill="#3E4447" d="M86 88 L98 60 L158 60 L170 88 Z"/>
+<path class="roof-mid" fill="#5A6266" d="M92 88 L102 64 L154 64 L164 88 Z"/>
+<path class="roof-light" fill="#7D878B" d="M92 88 L102 64 L128 64 L128 88 Z"/>
+<rect class="roof-dark" fill="#3E4447" x="94.0" y="56.0" width="68.0" height="7.0" rx="3"/>
+<rect class="roof-hi" fill="#A8B1B4" x="96.0" y="56.0" width="30.0" height="2.5" rx="1"/>
+<path class="roof-dark" fill="#3E4447" d="M92 58 C88 54 86 48 86 44 L92 50 Z"/>
+<path class="roof-dark" fill="#3E4447" d="M164 58 C168 54 170 48 170 44 L164 50 Z"/>
+<path class="roof-hi" fill="#A8B1B4" d="M30 116 C46 112 58 104 68 88 L72 88 C62 104 50 113 36 117 Z"/>
+</svg>
