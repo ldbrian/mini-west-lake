@@ -10,11 +10,19 @@
  * 表现层"（抬升、明暗、造型），不改变任何地理坐标与相对距离。
  */
 import { GEO_EXTRACTED as GEO } from '../data/geo-extracted.js';
+import { WATER_OSM } from '../data/geo-water-osm.js';
 import { CAUSEWAY_SHAPES } from '../data/causeway-shapes.js';
 import { SKELETON } from '../data/skeleton.js';
 import { lonlat, smoothPoints } from '../geo.js';
 import { ANCHORS, RELIEF, BAIDI, SUDI, ROADS, LANDMARK_SLOTS } from './config.js';
 import { rng, TREE_SPRITES, BUILDING_SPRITES } from './sprites.js';
+
+/**
+ * 水面与岛屿几何：改用 OSM 真值（tools/build-geo-osm.mjs 生成）。
+ * 旧版由底图水色掩膜提取，西侧把曲院风荷/郭庄的绿地误判为水、环内还有
+ * 一块 0.27 km² 的伪造「岛」；OSM 外环与底图水边重合 1–3 m，岛屿是真内环。
+ */
+const WATER = WATER_OSM;
 
 /**
  * 可视化校准的覆盖层（世界坐标）。
@@ -212,7 +220,7 @@ function resamplePolyline(pts, step) {
  * 导出给 calib.html 用，保证拖动时的预览线 == 重建后的最终线（所见即所得）。
  */
 export function refineRoad(points, minEdge = 16) {
-  const ring = GEO.waters[0].world;
+  const ring = WATER.waters[0].world;
   const c = centroid(ring);
   let pts = smoothPoints(points.map((p) => [p[0], p[1]]), false, 0.5, 8);
   pts = resamplePolyline(pts, 16);
@@ -226,7 +234,7 @@ export function refineRoad(points, minEdge = 16) {
 }
 
 export function getWaterRing() {
-  return GEO.waters[0].world;
+  return WATER.waters[0].world;
 }
 
 /**
@@ -250,9 +258,10 @@ function buildRoads(waterRing) {
   const c = centroid(waterRing);
   return ROADS.map((spec) => {
     const sk = src.get(spec.id);
-    if (!sk) return null;
+    // 湖滨路在骨架里没有条目，直接来自 OSM 折线
+    if (!sk && !spec.points) return null;
     const ov = overrides.roads[spec.id]?.points;
-    let pts = pathPoints(sk.path);
+    let pts = sk ? pathPoints(sk.path) : [];
     let calibrated = false;
     if (Array.isArray(ov) && ov.length >= 2) {
       // 校准过的线形：按人给的点走，但只保留「不压水」这一条硬约束，
@@ -268,17 +277,23 @@ function buildRoads(waterRing) {
       pts = smoothPoints(pts, false, 0.5, 4);
     }
     if (!calibrated) {
-      pts = nudgeOutOfWater(pts, waterRing, c);
-      pts = resamplePolyline(pts, 16);
-      // 重采样后可能又跨过小海湾，最后再推一次，保证可见路面不落水
-      pts = nudgeOutOfWater(pts, waterRing, c);
-      pts = clearShoreEdge(pts, waterRing, c, Math.max(16, spec.width / 2 + 4));
-      // 端点接路网：派生线不会自己长到路口上
-      pts = appendTail(pts, spec.tail);
-      pts = resamplePolyline(pts, 16);
-      pts = nudgeOutOfWater(pts, waterRing, c);
-      // 重采样后必须再收一次边：上一步 clearShoreEdge 是在旧落点上算的
-      pts = clearShoreEdge(pts, waterRing, c, Math.max(16, spec.width / 2 + 4));
+      if (spec.levee) {
+        // 堤路（杨公堤）：OSM 中心线就在堤中间，两侧都是水。
+        // 净空会把整条路推到一侧岸上，所以只做重采样，不做推离。
+        pts = resamplePolyline(pts, 16);
+      } else {
+        // 岸线路径：OSM 已是真实中心线，净空只做「路面边缘不落水」的低限，
+        // 不再像旧版那样一律推 16 m（那会把贴岸的路推离岸）
+        const minEdge = spec.minEdge ?? Math.max(10, spec.width / 2 + 5);
+        pts = nudgeOutOfWater(pts, waterRing, c);
+        pts = resamplePolyline(pts, 16);
+        pts = nudgeOutOfWater(pts, waterRing, c);
+        pts = clearShoreEdge(pts, waterRing, c, minEdge);
+        pts = appendTail(pts, spec.tail);
+        pts = resamplePolyline(pts, 16);
+        pts = nudgeOutOfWater(pts, waterRing, c);
+        pts = clearShoreEdge(pts, waterRing, c, minEdge);
+      }
     }
     const waterHits = pts.reduce((n, p) => n + (inRing(p, waterRing) ? 1 : 0), 0);
     const cum = measurePolyline(pts);
@@ -622,7 +637,7 @@ function extrudeBand(outer, inner, lift) {
 
 /** 地标预留位：坐标仍取 OSM/权威锚点，落在水面或贴岸时外推 14 m 上岸 */
 function buildPlaceholders() {
-  const water = GEO.waters[0].world;
+  const water = WATER.waters[0].world;
   const list = LANDMARK_SLOTS.map((slot) => {
     const raw = lonlat(...slot.lonlat);
     const near = nearestOnRing(raw, water);
@@ -810,7 +825,7 @@ function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
 function matchIsland(lon, lat) {
   const target = lonlat(lon, lat);
   let best = null; let bestD = Infinity;
-  GEO.islands.forEach((isl) => {
+  WATER.islands.forEach((isl) => {
     const d = Math.hypot(isl.center[0] - target[0], isl.center[1] - target[1]);
     if (d < bestD) { bestD = d; best = isl; }
   });
@@ -834,8 +849,10 @@ function buildIslands(placeholders = []) {
       trees: { step: 30, seed: 505, minEdge: 12, kinds: ['broadleaf', 'pine', 'willow'],
         weights: { broadleaf: 5, pine: 2.2, willow: 1.6 } } },
   ];
-  return specs.map((spec) => {
+  const picked = [];
+  const main = specs.map((spec) => {
     const { island, target } = matchIsland(...spec.anchor);
+    picked.push(island);
     const lift = RELIEF.landLift;
     const g = extrudeRing(island.world, lift, { smooth: false, tiers: spec.tiers, tierStep: 8 });
     const buildingAt = target;
@@ -864,6 +881,19 @@ function buildIslands(placeholders = []) {
     return { ...spec, lift, ...g, world: island.world, areaM2: island.areaM2, trees, buildingAt,
       center: g.centroid };
   });
+
+  // 其余 OSM 内环：真实存在的小洲/半岛（西里湖、柳浪闻莺一带等）。
+  // 不画出来的话，waterPath 会把它们填成水，岸线就少一块。
+  const extras = WATER.islands
+    .filter((isl) => !picked.includes(isl) && isl.areaM2 >= 1500)
+    .map((isl, k) => {
+      const g = extrudeRing(isl.world, RELIEF.landLift, { smooth: false });
+      return {
+        id: `isle-${k + 1}`, name: '', extra: true, lift: RELIEF.landLift, ...g,
+        world: isl.world, areaM2: isl.areaM2, trees: [], buildingAt: null, center: g.centroid,
+      };
+    });
+  return [...main, ...extras];
 }
 
 /**
@@ -991,8 +1021,8 @@ function buildSudi(manifest, roadLines = []) {
     halfWidth: SUDI.halfWidthM, roadWidth: SUDI.roadWidthM,
     trees, gaps, bridgeInfo, length: total,
     grounding: {
-      north: { p: north, onLand: !inRing(north, GEO.waters[0].world) },
-      south: { p: south, onLand: !inRing(south, GEO.waters[0].world) },
+      north: { p: north, onLand: !inRing(north, WATER.waters[0].world) },
+      south: { p: south, onLand: !inRing(south, WATER.waters[0].world) },
     },
   };
 }
@@ -1173,7 +1203,7 @@ function buildBaidi(manifest, roadLines = []) {
   });
 
   const grounding = {
-    east: { p: east, onLand: !inRing(east, GEO.waters[0].world) },
+    east: { p: east, onLand: !inRing(east, WATER.waters[0].world) },
     west: { p: westExt, inGushan: gushan ? inRing(westExt, gushan.world) : false },
   };
 
@@ -1190,8 +1220,17 @@ function buildBaidi(manifest, roadLines = []) {
  * 与白堤、孤山用同一挤出厚度。顶面留在真实岸线坐标，裙边朝南。
  */
 function buildNorthBank(baidi) {
-  // 真实岸线有 OSM 提取噪声，轻平滑去掉锯齿但不改走向
-  const shore = smoothPoints(GEO.waters[0].world.slice(493, 509), false, 0.5, 4);
+  // 取断桥以东那段北岸（旧版用固定下标 slice(493,509)，换几何后会取到别处）
+  const shoreRing = WATER.waters[0].world;
+  let anchor = null; let best = Infinity;
+  shoreRing.forEach((p) => {
+    const d = Math.hypot(p[0] - 300, p[1] + 1500);
+    if (d < best) { best = d; anchor = p; }
+  });
+  const i0 = shoreRing.indexOf(anchor);
+  const seg = [];
+  for (let k = 0; k < 18; k += 1) seg.push(shoreRing[(i0 + k) % shoreRing.length]);
+  const shore = smoothPoints(seg, false, 0.5, 4);
   if (shore.length < 3) return null;
   const outer = shore.map(([x, y]) => [x, y - 260]);
   const ring = [...shore, ...outer.reverse()];
@@ -1313,7 +1352,7 @@ let cached = null;
 export function buildScene(manifest = null) {
   if (cached) return cached;
   const placeholders = buildPlaceholders();
-  const water = GEO.waters[0]; // 外西湖主水面
+  const water = WATER.waters[0]; // 外西湖主水面
   const roads = buildRoads(water.world);
   const roadLines = roads.map((r) => r.pts);
   const islands = buildIslands(placeholders);
@@ -1334,7 +1373,16 @@ export function buildScene(manifest = null) {
     .concat(buildSudiBuildings(causeways.sudi));
   cached = {
     islands, causeway, causeways: causeways.list, northBank, shore, placeholders, buildings, roads,
-    waterPath: pathOf(smoothPoints(water.world, true, 0.4, 5)),
+    // 水面 = 主湖 + 所有小水面（茅家埠/乌龟潭/浴鹄湾/金沙港…）。
+    // 旧版只画 waters[0]，其余水面数据存在但从未渲染，西侧因此看起来是干的。
+    waterPath: WATER.waters
+      .map((w) => pathOf(smoothPoints(w.world, true, 0.4, w === water ? 3 : 2)))
+      .join(' '),
+    // 小水面单独一条：ml-water 是按整条 path 的 bbox 做线性渐变，
+    // 小水面落在边缘会取到最浅色，看起来发白。这里用纯色补一层。
+    waterSmallPath: WATER.waters.slice(1)
+      .map((w) => pathOf(smoothPoints(w.world, true, 0.4, 2)))
+      .join(' '),
     landCover: buildLandCover(),
     stats: {
       islandCount: islands.length,

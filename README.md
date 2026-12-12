@@ -39,7 +39,7 @@ node serve.js
 | 页面 | 说明 |
 | --- | --- |
 | `index.html` | 正式矢量地图（四档语义缩放、图层、地标） |
-| `lab.html` | 微缩视觉实验页：全湖岸带、六分区植被、苏堤六桥、环湖三路（视角 7 全湖 / 8 苏堤） |
+| `lab.html` | 微缩视觉实验页：全湖岸带、六分区植被、苏堤六桥、环湖四路（含湖滨路；视角 7 全湖 / 8 苏堤） |
 | `lab2.html` | 实验页第二版（同一套相机与场景，用于 A/B 对照） |
 | `calib.html` | 坐标校准页：拖道路控制点 / 地标框 / 自定义点位，保存写回 `src/data/lab-overrides.json` |
 
@@ -52,6 +52,12 @@ node serve.js
 缺少底图时项目照常运行：矢量地图、实验页、校准页都不依赖它，只有 index.html 里
 「底图参考」图层会加载失败（该图层默认关闭）。要恢复校准对照，把自己的底图按
 `docs/BASEMAP_INTEGRATION.md` 的投影约定放回 `assets/basemap/` 即可。
+
+微缩实验页（`lab.html` / `calib.html`）的**水面、岛屿、环湖道路几何**已改用
+`src/data/osm/` 下的 OSM 矢量快照（`relation/2308774 西湖` + 6 条环湖路 way）构建，
+产物是 `geo-water-osm.js` / `roads-osm.js`。**同样只作内部几何基准**：正式地图
+（`index.html`）没有切到这套数据，对外发布前必须换成腾讯地图 / 高德 / 天地图重采样
+（约束见 `docs/FULL_LAKE_FILL_REPORT.md` §8.7）。为什么放弃「底图像素提取」见同文 §8.1。
 
 ## 操作
 
@@ -107,7 +113,10 @@ http://127.0.0.1:4173/?level=3&season=autumn&weather=rainy&time=night
 │   ├── perf.js             压力测试工具
 │   ├── data/
 │   │   ├── anchors.js      真实地理锚点唯一真源（文保碑 + 腾讯 POI）
-│   │   ├── geo-extracted.js 底图提取的几何（自动生成，勿手改）
+│   │   ├── geo-extracted.js 底图提取的几何（自动生成，勿手改；v0.3 用，lab 已不引用）
+│   │   ├── geo-water-osm.js OSM 真值水面 + 岛屿（自动生成，lab 用）
+│   │   ├── roads-osm.js     OSM 真值环湖四路中心线（自动生成，lab 用）
+│   │   ├── osm/             OSM 原始快照（构建离线，不联网）
 │   │   ├── skeleton.js     骨架矢量（水域/岛/堤/林相取自提取结果）
 │   │   ├── registry.js     元素定义、地标组件、实例列表（支持 assetId）
 │   │   ├── calibration.js  人工标注的坐标覆盖表（渲染时优先于原值）
@@ -126,7 +135,9 @@ http://127.0.0.1:4173/?level=3&season=autumn&weather=rainy&time=night
 ├── tools/
 │   ├── export-terrain.mjs    地形层导出器（SVG + 坐标范围 + 栅格化命令）
 │   ├── check-positions.mjs   点位自检（落水/离岸距离，读标注覆盖表）
-│   └── extract-geometry.mjs  底图几何提取器（水/岛/堤/林相 → 世界坐标）
+│   ├── extract-geometry.mjs  底图几何提取器（水/岛/堤/林相 → 世界坐标；2026-12-12 起退役）
+│   ├── build-geo-osm.mjs     OSM 水面环 → geo-water-osm.js（拼环/投影/RDP 2.5 m/面积闸门）
+│   ├── build-roads-osm.mjs   OSM 道路 way → roads-osm.js（拼链/重采样/双幅取中/闭环对折）
 │   ├── extract-trees.mjs     底图树位提取器（v0.3.8 起停用留档，产物不接入应用）
 │   ├── extract-green.mjs     底图绿地提取器（草坪/公园/湖滨绿带 → 多边形）
 │   ├── build-causeways.mjs   堤身形体生成器（量水隙得堤宽 → 绿带 + 步道）
@@ -172,10 +183,13 @@ http://127.0.0.1:4173/?level=3&season=autumn&weather=rainy&time=night
 19. **道路可见性重做（双层线 + 平滑后推岸）** — 见 [docs/BASEMAP_INTEGRATION.md 第 10 节](docs/BASEMAP_INTEGRATION.md)。`src/data/skeleton.js` 的 `roadSpecs` 扩到 12 条，`roadPath()` = Catmull-Rom 平滑 → 逐点推离水面（局部法向 45 m）→ 软化 → 补推；`styles.css` 的 `.road-case` / `.road-fill` 双层线 + `--road-w` 按缩放分档；杨公堤按 `causeway: true` 跳过推岸。`tools/extract-roads.mjs` / `snap-roads.mjs` 是三条提取路线的留档，产物已删、不接入应用。
 20. **地标素材替换（v0.5 分层包）** — `assets/pack/landmarks-v05/` 18 张透明 PNG（3 地标 × S/M/L × @1x/@2x）；`assets/manifest.json` 的 `tiers` 描述尺寸/锚点/像素，`src/core/assets.js` 的 `contentOf(assetId, state, tier)` 按档取源，`renderer._syncLandmarks()` 按语义层选 S/M、聚焦选 L；焦点卡头图自动走 L 档。旧 WebP 留档但已无引用。
 21. **离散缩放与素材交叉淡化** — 见 [docs/ZOOM_TRANSITION.md](docs/ZOOM_TRANSITION.md)。`src/config.js` 集中四档倍率 / 边界 / safeArea / 淡化窗口；`camera.js` 分离 `level` 与连续 `scale`，松手对数吸附、一次最多跨一档、动画中断从当前画面重定向；`renderer._syncLandmarks()` 用 A/B 双槽按 40%–70% 窗口交叉淡化；交互合并滚轮、双击逐级、双指跟手，选中跨档保持。录屏 `docs/zoom-walkthrough.mp4`、帧率 `docs/zoom-perf.json`。
+22. **整图几何重建（实验页水面 / 岛屿 / 道路改用 OSM 矢量真值）** — 见 [docs/FULL_LAKE_FILL_REPORT.md 第 8 节](docs/FULL_LAKE_FILL_REPORT.md)。像素提取全图 IoU 仅 0.8942、含 0.27 km² 伪岛、主环东界凸出真实岸线 450 m，已退役；改由 `relation/2308774 西湖` 构建主湖 832 点 / 6.512 km²、24 岛、环湖四路 12.38 km；杨公堤用「闭环对折取中点」得到两条车道之间的真中线。合规边界见同文 §8.7。
 
 > 西湖核心区骨架已由真实锚点（国务院文保碑坐标 + 腾讯位置服务 POI）约束，杭州疆域层与街区网格仍为示意。POI 的 `confidence` 已分级，入口/码头/上车点仍为 `low`，使用前请查看每条记录的 `meta`。详见 [坐标来源与精度说明](docs/GEO_DATA_SOURCE.md)。
 >
 > **V0.3 起**：水域、岛屿、苏堤白堤、山体林相不再手工平滑，改为从 `assets/basemap` 栅格提取（`tools/extract-geometry.mjs`），精度 ±10–15 m。底图只作校准基准，**不进入交付物**（OSM 样式与「纸上湖山」不符，且境外地图数据不能作国内产品底图）。
+>
+> **2026-12-12 起（仅实验页）**：`lab.html` / `calib.html` 的水面/岛屿/环湖道路不再用上面的栅格提取，改由 OSM 矢量快照构建（`tools/build-geo-osm.mjs`、`tools/build-roads-osm.mjs`）。原因：栅格提取在北岸真实缺口与西侧碎水网处会串线，全图 IoU 0.8942、含 0.27 km² 伪岛、主环东界凸出真实岸线 450 m——杨公堤画歪只是最显眼的一处。正式地图 `index.html` 未受影响，仍是栅格提取 + 锚点约束。
 >
 > **V0.3.1**：地形已经准了，反衬出地标/POI 的旧坐标是飘的（曲院风荷离岸 326 m、湖心亭 490 m）。新增「标注模式」：拖一下就能改，改完写回 `src/data/calibration.json`，不改原始数据、可整体回滚。
 >

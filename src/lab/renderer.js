@@ -120,6 +120,11 @@ export class MiniRenderer {
       opacity: 0.35 }));
     water.appendChild(el('path', { d: s.waterPath, class: 'ml-lake',
       fill: 'url(#ml-water)', stroke: PALETTE.waterShallow, 'stroke-width': 10 }));
+    // 小水面（茅家埠/乌龟潭/浴鹄湾…）：纯色，避免线性渐变在边缘取到近白色
+    if (s.waterSmallPath) {
+      water.appendChild(el('path', { d: s.waterSmallPath, class: 'ml-lake-small',
+        fill: PALETTE.waterMid, stroke: PALETTE.waterShallow, 'stroke-width': 6 }));
+    }
     // 波纹只在水里：用 clipPath 把 pattern 裁到真实水面
     const clip = el('clipPath', { id: 'ml-water-clip' });
     clip.appendChild(el('path', { d: s.waterPath }));
