@@ -93,6 +93,24 @@ export class MiniCamera {
     return this._animateZoom(ZOOM_STOPS[i], focus);
   }
 
+  /** 只改倍率、不挪中心：缩放尺上的刻度按钮用这个 */
+  zoomTo(scale) {
+    this.gesture = null;
+    this.view = -1;
+    return this._animateZoom(clamp(scale, MIN_SCALE, MAX_SCALE), null);
+  }
+
+  /**
+   * 飞到任意世界点并停在该倍率：地标列表用这个。
+   * center 是取景中心（不是锚点），调用方自己把「塔脚下」抬到画面中间。
+   */
+  flyTo(center, scale) {
+    this.gesture = null;
+    this.view = -1;
+    const to = Array.isArray(center) ? center : [center.x, center.y];
+    return this._animate(clamp(scale, MIN_SCALE, MAX_SCALE), to, -1);
+  }
+
   goToView(index, instant = false) {
     const i = clamp(Math.round(index), 0, VIEWS.length - 1);
     const v = VIEWS[i];

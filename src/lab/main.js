@@ -1,8 +1,12 @@
 /**
- * 实验页入口：相机 + 渲染器 + 交互 + 模式/视角切换 + 性能采样。
+ * 页面入口：相机 + 渲染器 + 交互 + 缩放尺/地标目录 + 性能采样。
  * 暴露 window.__lab 供无头浏览器截图与验收脚本驱动。
+ *
+ * 界面只保留两件「产品」控件：左侧缩放尺、左侧地标目录。
+ * 素材策略（A/B/C/D）、骨架对照、统计面板都收进 ?dev=1 的调试面板，
+ * 截图默认不出现——这一版是要拿去给读者看的。
  */
-import { VIEWS, MODES } from './config.js';
+import { VIEWS, MODES, SCALE_TICKS, PLACES } from './config.js';
 import { MiniCamera } from './camera.js';
 import { MiniRenderer } from './renderer.js';
 import { setSceneOverrides } from './scene.js';
@@ -19,6 +23,13 @@ function size() {
 const s0 = size();
 const camera = new MiniCamera({ width: s0.w, height: s0.h });
 
+/** 打开页面默认停在「全湖」，整片湖和所有地标名一次看全 */
+const FULL_VIEW = Math.max(0, VIEWS.findIndex((v) => v.id === 'full'));
+const viewParam = params.has('view') ? Number(params.get('view')) : NaN;
+const startView = Number.isInteger(viewParam) && viewParam >= 0 && viewParam < VIEWS.length
+  ? viewParam : FULL_VIEW;
+camera.goToView(startView, true);
+
 // 桥的 ends / 桥台宽 / 桥面高一律以新包 assets.json 为准：
 // 先读清单再建场景，才能让堤断口宽度与 v4 桥台严格对上。
 const manifest = await fetch('assets/xihu-v1/assets/assets.json', { cache: 'no-store' })
@@ -33,14 +44,107 @@ const overrides = overridesParam === '0' ? null
     .catch(() => null);
 if (overrides) setSceneOverrides(overrides);
 
+const DEFAULT_MODE = 'D';
 const renderer = new MiniRenderer(svg, camera, {
-  mode: (MODES.find((m) => m.id === params.get('mode')) || MODES[2]).id,
+  mode: (MODES.find((m) => m.id === params.get('mode')) || MODES.find((m) => m.id === DEFAULT_MODE)).id,
   showSkeleton: ['1', 'true'].includes(params.get('skeleton')),
   manifest,
 });
-camera.onChange = () => renderer.render();
 
-// ---- 新资产包 V1：异步加载，D 模式在就绪前自动退回程序化素材 ----
+// ------------------------------------------------------------------
+// 缩放尺：0.20 → 5.00 px/m 对数均分七档，轨道上还有一个跟手的指针
+// ------------------------------------------------------------------
+const rulerEl = document.getElementById('zoomRuler');
+const readoutEl = document.getElementById('zoomReadout');
+const SCALE_LO = SCALE_TICKS[0].scale;
+const SCALE_HI = SCALE_TICKS[SCALE_TICKS.length - 1].scale;
+const LOG_LO = Math.log(SCALE_LO);
+const LOG_HI = Math.log(SCALE_HI);
+
+const trackEl = document.createElement('div');
+trackEl.className = 'lab-ruler-track';
+const fineEl = document.createElement('div');
+fineEl.className = 'lab-ruler-fine';
+rulerEl.append(trackEl, fineEl);
+
+const tickNodes = SCALE_TICKS.map((t, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'lab-tick';
+  b.style.left = `${(i / (SCALE_TICKS.length - 1)) * 100}%`;
+  b.title = `缩放到「${t.name}」`;
+  b.innerHTML = `<i></i><span>${t.name}</span>`;
+  b.addEventListener('click', () => {
+    camera.zoomTo(t.scale);
+    clearPlaceActive();
+  });
+  rulerEl.appendChild(b);
+  return b;
+});
+
+const needleEl = document.createElement('div');
+needleEl.className = 'lab-ruler-needle';
+rulerEl.appendChild(needleEl);
+
+const scalePct = (s) => Math.min(1, Math.max(0, (Math.log(s) - LOG_LO) / (LOG_HI - LOG_LO)));
+
+let lastReadout = '';
+let lastTick = -2;
+function syncZoomUi() {
+  needleEl.style.left = `${(scalePct(camera.scale) * 100).toFixed(2)}%`;
+  // 一屏多少米 = 视口宽度 / (px/m)，比「1:2000」这种缩尺比更好读
+  const meters = camera.width / camera.scale;
+  const txt = meters >= 950 ? `一屏 ${(meters / 1000).toFixed(2)} km` : `一屏 ${Math.round(meters)} m`;
+  if (txt !== lastReadout) { readoutEl.textContent = txt; lastReadout = txt; }
+  let best = 0;
+  let bestD = Infinity;
+  SCALE_TICKS.forEach((t, i) => {
+    const d = Math.abs(Math.log(camera.scale / t.scale));
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  if (best !== lastTick) {
+    tickNodes.forEach((n, i) => n.classList.toggle('active', i === best));
+    lastTick = best;
+  }
+}
+
+// ------------------------------------------------------------------
+// 地标目录：点一条 → 飞到该地标，按各自的倍率停住
+// ------------------------------------------------------------------
+const placeListEl = document.getElementById('placeList');
+const placeCountEl = document.getElementById('placeCount');
+placeCountEl.textContent = `${PLACES.length} 处`;
+
+const placeNodes = PLACES.map((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'lab-place';
+  b.innerHTML = `<span class="lab-num">${String(i + 1).padStart(2, '0')}</span>`
+    + `<span class="lab-pname">${p.name}</span>`
+    + `<span class="lab-phint">${p.hint}</span>`;
+  b.addEventListener('click', () => goPlace(p.id));
+  placeListEl.appendChild(b);
+  return b;
+});
+
+function clearPlaceActive() {
+  placeNodes.forEach((n) => n.classList.remove('active'));
+}
+
+/** 取景中心 = 地标锚点 + aim（立牌地标要把塔顶抬进画面） */
+function goPlace(id) {
+  const idx = PLACES.findIndex((p) => p.id === id);
+  if (idx < 0) return;
+  const p = PLACES[idx];
+  camera.flyTo([p.at[0], p.at[1] + (p.aim || 0)], p.scale);
+  placeNodes.forEach((n, i) => n.classList.toggle('active', i === idx));
+}
+
+// 相机一动就同步指针；这里才挂 onChange，保证尺子节点都已就绪
+camera.onChange = () => { renderer.render(); syncZoomUi(); };
+syncZoomUi();
+
+// ---- 新资产包 V1：异步加载，加载完成前 D 模式自动退回程序化素材 ----
 const assetsReady = loadXihuAssets(manifest)
   .then((assets) => {
     renderer.setXihuAssets(assets);
@@ -48,50 +152,15 @@ const assetsReady = loadXihuAssets(manifest)
     return assets;
   })
   .catch((err) => {
-    console.warn('[xihu-assets-v1] 加载失败，D 模式暂不可用：', err);
+    console.warn('[xihu-assets-v1] 加载失败：', err);
     updateStats();
     return null;
   });
 
-// ---- URL 预设：?view=1&mode=C 便于截图与分享 ----
-const viewParam = Number(params.get('view'));
-if (Number.isInteger(viewParam) && viewParam >= 0 && viewParam < VIEWS.length) {
-  camera.goToView(viewParam, true);
-}
+// ---- 调试面板：?dev=1 打开，或按 h 临时开关 ----
+const devParam = (params.get('dev') || params.get('hud') || '').toLowerCase();
+document.body.classList.toggle('is-dev', ['1', 'true', 'yes'].includes(devParam));
 
-// ---- 视角按钮 ----
-const viewList = document.getElementById('viewList');
-VIEWS.forEach((v, i) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'lab-view-btn' + (i === camera.view ? ' active' : '');
-  b.innerHTML = `<span>${i + 1} · ${v.name}</span><small>${v.hint}</small>`;
-  b.addEventListener('click', () => {
-    camera.goToView(i);
-    viewList.querySelectorAll('.lab-view-btn').forEach((n, j) => n.classList.toggle('active', j === i));
-  });
-  viewList.appendChild(b);
-});
-
-// ---- 素材策略按钮 ----
-const modeList = document.getElementById('modeList');
-const modeNote = document.getElementById('modeNote');
-MODES.forEach((m) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'lab-mode-btn' + (m.id === renderer.mode ? ' active' : '');
-  b.innerHTML = `${m.id}<small>${m.name}</small>`;
-  b.addEventListener('click', () => {
-    renderer.setMode(m.id);
-    modeNote.textContent = m.desc;
-    modeList.querySelectorAll('.lab-mode-btn').forEach((n) => n.classList.toggle('active', n === b));
-    updateStats();
-  });
-  modeList.appendChild(b);
-});
-modeNote.textContent = MODES.find((m) => m.id === renderer.mode).desc;
-
-// ---- 骨架开关 ----
 const skeletonToggle = document.getElementById('skeletonToggle');
 skeletonToggle.checked = renderer.showSkeleton;
 skeletonToggle.addEventListener('change', () => renderer.setSkeleton(skeletonToggle.checked));
@@ -99,16 +168,12 @@ skeletonToggle.addEventListener('change', () => renderer.setSkeleton(skeletonTog
 // ---- 交互 ----
 let drag = null;
 let pinch = null;
-/** 自由缩放后不再高亮任何取景预设；按钮/数字键跳转时再恢复 */
-function clearViewActive() {
-  viewList.querySelectorAll('.lab-view-btn').forEach((n) => n.classList.remove('active'));
-}
 svg.addEventListener('wheel', (e) => {
   e.preventDefault();
   const rect = svg.getBoundingClientRect();
   const f = Math.exp(-e.deltaY * 0.0016);
   camera.zoomAt(e.clientX - rect.left, e.clientY - rect.top, f);
-  clearViewActive();
+  clearPlaceActive();
   clearTimeout(svg._wheelTimer);
   svg._wheelTimer = setTimeout(() => camera.snap(), 130);
 }, { passive: false });
@@ -118,7 +183,7 @@ svg.addEventListener('dblclick', (e) => {
   const rect = svg.getBoundingClientRect();
   const dir = e.shiftKey ? -1 : 1;
   camera.stepZoom(dir, { sx: e.clientX - rect.left, sy: e.clientY - rect.top });
-  clearViewActive();
+  clearPlaceActive();
 });
 
 svg.addEventListener('pointerdown', (e) => {
@@ -128,7 +193,7 @@ svg.addEventListener('pointerdown', (e) => {
     if (pinch.size === 2) {
       const pts = [...pinch.values()];
       drag = { pinchDist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) };
-      clearViewActive();
+      clearPlaceActive();
       return;
     }
   }
@@ -148,6 +213,7 @@ svg.addEventListener('pointermove', (e) => {
   const dx = e.clientX - drag.x;
   const dy = e.clientY - drag.y;
   drag.moved += Math.abs(dx) + Math.abs(dy);
+  if (drag.moved > 3) clearPlaceActive();
   camera.panBy(dx, dy);
   drag.x = e.clientX; drag.y = e.clientY;
 });
@@ -159,21 +225,21 @@ svg.addEventListener('pointerup', endPointer);
 svg.addEventListener('pointercancel', endPointer);
 
 window.addEventListener('keydown', (e) => {
-  if (/^[1-9]$/.test(e.key) && Number(e.key) <= VIEWS.length) {
-    const i = Number(e.key) - 1;
-    camera.goToView(i);
-    viewList.querySelectorAll('.lab-view-btn').forEach((n, j) => n.classList.toggle('active', j === i));
+  if (e.key === 'h' || e.key === 'H') {
+    document.body.classList.toggle('is-dev');
+    const on = document.body.classList.contains('is-dev');
+    skeletonToggle.checked = renderer.showSkeleton;
+    if (on) updateStats();
   }
-  if (['a', 'A', 'b', 'B', 'c', 'C'].includes(e.key)) {
+  if (e.key === 's' && document.body.classList.contains('is-dev')) {
+    skeletonToggle.checked = !skeletonToggle.checked;
+    renderer.setSkeleton(skeletonToggle.checked);
+  }
+  // 内部对照用：A/B/C/D 只在调试面板打开时生效
+  if (document.body.classList.contains('is-dev') && ['a', 'A', 'b', 'B', 'c', 'C', 'd', 'D'].includes(e.key)) {
     const m = MODES.find((x) => x.id === e.key.toUpperCase());
-    if (m) { renderer.setMode(m.id); updateStats(); modeNote.textContent = m.desc;
-      modeList.querySelectorAll('.lab-mode-btn').forEach((n) => n.classList.toggle('active', n.textContent.startsWith(m.id))); }
+    if (m) { renderer.setMode(m.id); updateStats(); }
   }
-  if (['d', 'D'].includes(e.key)) {
-    renderer.setMode('D'); updateStats(); modeNote.textContent = MODES.find((x) => x.id === 'D').desc;
-    modeList.querySelectorAll('.lab-mode-btn').forEach((n) => n.classList.toggle('active', n.textContent.startsWith('D')));
-  }
-  if (e.key === 's') { skeletonToggle.checked = !skeletonToggle.checked; renderer.setSkeleton(skeletonToggle.checked); }
 });
 
 window.addEventListener('resize', () => { const n = size(); camera.resize(n.w, n.h); });
@@ -195,31 +261,34 @@ function sampleFps(now) {
 requestAnimationFrame(sampleFps);
 
 function updateStats() {
+  if (!document.body.classList.contains('is-dev')) return;
   const s = renderer.scene.stats;
   const treePx = TREE_UNIT_M * camera.scale;
   const assetLine = renderer.assets
-    ? `新资产 <b>${renderer.assets.symbols.length}</b> symbol · 乔木屏高 <b>${treePx.toFixed(1)}</b> px`
+    ? `素材 <b>${renderer.assets.symbols.length}</b> symbol · 乔木屏高 <b>${treePx.toFixed(1)}</b> px`
       + ` · 松 <b>${(treePx * 1.15).toFixed(1)}</b> px`
-    : '新资产加载中…';
+    : '素材加载中…';
   statsEl.innerHTML =
-    `视角 scale <b>${camera.scale.toFixed(3)}</b> px/m · FPS <b>${fps.toFixed(0)}</b><br>` +
+    `scale <b>${camera.scale.toFixed(3)}</b> px/m · FPS <b>${fps.toFixed(0)}</b><br>` +
     `模式 <b>${renderer.mode}</b> · 立体物可见 <b>${renderer.stats.actors}</b><br>` +
     `全湖树 <b>${s.treeCount}</b> · 灌木 <b>${s.shrubCount}</b> · 湖石 <b>${s.rockCount}</b><br>` +
-    `岛 <b>${s.islandCount}</b> · 建筑/桥 <b>${s.buildingCount}</b> · 预留框 <b>${s.placeholderCount}</b><br>` +
+    `岛 <b>${s.islandCount}</b> · 建筑/桥 <b>${s.buildingCount}</b> · 占位框 <b>${s.placeholderCount}</b><br>` +
     `道路 <b>${s.roadCount}</b> 条 · 总长 <b>${(s.roadLengthM / 1000).toFixed(1)}</b> km<br>` +
     `陆地挤出 <b>${s.landLiftM.toFixed(1)} m</b> · DOM 节点 <b>${renderer.stats.domNodes}</b><br>` +
-    `${assetLine}<br>` +
-    `岛面积 小瀛洲 <b>${(renderer.scene.islands[0].areaM2 / 10000).toFixed(1)}</b> 公顷`;
+    `${assetLine}`;
 }
 updateStats();
 setInterval(updateStats, 600);
 
 // ---- 验收接口 ----
 window.__lab = {
-  camera, renderer, assetsReady,
+  camera, renderer, assetsReady, places: PLACES, ticks: SCALE_TICKS,
   goView: (i) => camera.goToView(i, true),
+  goPlace,
+  zoomTo: (s) => camera.zoomTo(s),
   setMode: (m) => { renderer.setMode(m); updateStats(); },
   setSkeleton: (on) => renderer.setSkeleton(on),
+  setDev: (on) => { document.body.classList.toggle('is-dev', !!on); updateStats(); },
   snapshot: () => ({
     view: camera.view, scale: camera.scale, center: { ...camera.center },
     mode: renderer.mode, stats: { ...renderer.stats },
@@ -236,7 +305,7 @@ window.__lab = {
     landLiftM: renderer.scene.stats.landLiftM,
     roads: (renderer.scene.roads || []).map((r) => ({
       id: r.id, name: r.name, lengthM: +r.lengthM.toFixed(1),
-      widthM: r.width, casingM: r.casing, points: r.pts.length, label: r.label,
+      width: r.width, casing: r.casing, points: r.pts.length, label: r.label,
     })),
     placeholders: (renderer.scene.placeholders || []).map((p) => ({
       id: p.id, name: p.name,

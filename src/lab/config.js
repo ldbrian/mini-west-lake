@@ -1,4 +1,5 @@
 import { ROADS_OSM } from '../data/roads-osm.js';
+import { lonlat } from '../geo.js';
 
 /**
  * A+C 混合视觉实验 · 配置
@@ -219,8 +220,11 @@ export const LANDMARK_SLOTS = Object.freeze([
  * 觉得和树的比例不对就改这里，不用动素材包。
  */
 export const LANDMARKS = Object.freeze([
-  { id: 'leifeng-tower', name: '雷峰塔', assetKind: 'leifeng', at: 'leifeng', scale: 1, seed: 71 },
-  { id: 'baochu-tower', name: '保俶塔', assetKind: 'baochu', at: 'baochu', scale: 1, seed: 73 },
+  // labelTop：名字抬到塔身以上。素材画布高度（38 × scale_ref）里有透明留白，
+  // 塔/楼实际只占画布的一部分，所以这里是「塔尖到锚点」的实测米数，
+  // 不是画布高度——按画布高写会把名字顶到半空里。
+  { id: 'leifeng-tower', name: '雷峰塔', assetKind: 'leifeng', at: 'leifeng', scale: 1, seed: 71, labelTop: 152 },
+  { id: 'baochu-tower', name: '保俶塔', assetKind: 'baochu', at: 'baochu', scale: 1, seed: 73, labelTop: 96 },
   /*
    * 御书楼：assets.json 建议 scale_ref 1.6（= 38 × 1.6 = 60.8 m 宽高）。
    * 但观景平台是「贴水物」，它的侧壁高度由素材自带比例决定：
@@ -242,8 +246,8 @@ export const LANDMARKS = Object.freeze([
    * 岳王庙门楼：面阔五间重檐歇山，1.5 → 57 m 高、85 m 宽，宽度正好对上
    *   84×64 的占位框；实物门楼高约 12 m，是按「地标夸张」处理的。
    */
-  { id: 'xiling-huayan', name: '西泠印社', assetKind: 'xiling', at: 'xiling', scale: 1, seed: 91, labelTop: 76 },
-  { id: 'yuemiao-gate', name: '岳王庙', assetKind: 'yuemiao', at: 'yuewang', scale: 1, seed: 97, labelTop: 57 },
+  { id: 'xiling-huayan', name: '西泠印社', assetKind: 'xiling', at: 'xiling', scale: 1, seed: 91, labelTop: 58 },
+  { id: 'yuemiao-gate', name: '岳王庙', assetKind: 'yuemiao', at: 'yuewang', scale: 1, seed: 97, labelTop: 46 },
   // 花港观鱼、柳浪闻莺的御碑亭都复用断桥碑亭素材（assetKind 相同，只是位置不同）
   { id: 'huagang-beiting', name: '花港观鱼御碑亭', assetKind: 'beiting', at: 'huagang-beiting', scale: 0.3, seed: 101 },
   { id: 'liulang-beiting', name: '柳浪闻莺御碑亭', assetKind: 'beiting', at: 'liulang-beiting', scale: 0.3, seed: 103 },
@@ -312,3 +316,44 @@ export const LIULANG = Object.freeze({
   beiting: [812, 6],
   labelAt: [826, 30], // 名字落在草坪上（默认位置会埋进垂柳冠里）
 });
+
+/**
+ * 缩放刻度（页面左侧那把尺）。
+ * ------------------------------------------------------------------
+ * 位置按对数均分：0.20 px/m → 5.00 px/m，6 等分后每档正好差 1.71 倍，
+ * 所以网页上可以直接等距摆 7 个刻度，指针位置却仍是真实倍率的对数刻度。
+ * 0.20 / 0.34 / 1.71 / 5.00 与 VIEWS 的缩放档位重合，滚轮吸附不会跳针。
+ */
+export const SCALE_TICKS = Object.freeze([
+  { scale: 0.20, name: '全湖' },
+  { scale: 0.34, name: '环湖' },
+  { scale: 0.58, name: '湖岸' },
+  { scale: 1.00, name: '一隅' },
+  { scale: 1.71, name: '院落' },
+  { scale: 2.93, name: '细节' },
+  { scale: 5.00, name: '近观' },
+]);
+
+/**
+ * 地标目录（页面左侧地标列表）。
+ * ------------------------------------------------------------------
+ * 顺序是一条环湖的走法：北岸断桥起步 → 孤山 → 栖霞岭 → 宝石山 →
+ * 苏堤南下 → 花港 → 雷峰塔 → 柳浪 → 回到湖心的三潭印月。
+ *
+ * at   世界坐标（米，x 东 / y 南），与场景里实物落位一致
+ * aim  取景中心相对锚点再往北抬多少米——立牌地标的锚点在塔/楼脚下，
+ *      不抬的话画面一半是地面，塔顶尖会被裁掉
+ * scale 点进去停在哪一档（px/m）
+ */
+export const PLACES = Object.freeze([
+  { id: 'duanqiao', name: '断桥', hint: '北岸 · 白堤东端', at: [223, -1696], scale: 5.0, aim: 0 },
+  { id: 'pinghu', name: '平湖秋月', hint: '孤山南麓', at: [PINGHU.x, PINGHU.y + 8], scale: 4.0, aim: -14 },
+  { id: 'xiling', name: '西泠印社', hint: '孤山西端', at: lonlat(120.135, 30.2531), scale: 4.2, aim: -30 },
+  { id: 'yuewang', name: '岳王庙', hint: '栖霞岭南麓', at: lonlat(120.13016, 30.25414), scale: 3.2, aim: -28 },
+  { id: 'baochu', name: '保俶塔', hint: '宝石山顶', at: lonlat(120.14361, 30.26333), scale: 4.2, aim: -50 },
+  { id: 'sudi', name: '苏堤', hint: '西岸 · 六桥', at: [-1040, 260], scale: 1.4, aim: 0 },
+  { id: 'huagang', name: '花港观鱼', hint: '小南湖南岸', at: [HUAGANG.x, HUAGANG.y], scale: 4.5, aim: -6 },
+  { id: 'leifeng', name: '雷峰塔', hint: '夕照山顶', at: lonlat(120.145, 30.23389), scale: 3.2, aim: -76 },
+  { id: 'liulang', name: '柳浪闻莺', hint: '东南岸', at: [LIULANG.x, LIULANG.y], scale: 1.7, aim: 0 },
+  { id: 'santan', name: '三潭印月', hint: '湖心 · 小瀛洲', at: [-435, 538], scale: 1.7, aim: 0 },
+]);

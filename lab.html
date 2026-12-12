@@ -3,42 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>西湖地图 · A+C 混合视觉实验 V0.1</title>
+  <title>西湖没有正门 · 一个可以慢慢逛的微缩西湖</title>
+  <meta name="description" content="西湖没有正门：一个可以慢慢逛的微缩西湖。" />
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./src/lab/lab.css" />
 </head>
 <body>
   <main id="app" class="lab-app">
     <svg id="labMap" xmlns="http://www.w3.org/2000/svg" role="img"
-      aria-label="西湖三潭印月微缩世界视觉实验"></svg>
+      aria-label="西湖微缩地图"></svg>
 
     <header class="lab-topbar">
       <div class="lab-brand">
         <div class="lab-mark">岛</div>
         <div>
-          <h1>微缩西湖 <span>视觉实验</span></h1>
-          <p>MINIATURE WEST LAKE · A+C EXPERIMENT · V0.1</p>
+          <h1>西湖没有正门</h1>
+          <p class="lab-sub">一个可以慢慢逛的微缩西湖</p>
         </div>
       </div>
-      <div class="lab-topright">
+      <div class="lab-topright" id="devBar">
         <a class="lab-toggle" href="./calib.html" title="拖动道路/地标，保存后本页自动读取">坐标校准 ↗</a>
-        <a class="lab-toggle" href="./index.html?level=2" title="回到正式矢量地图">对照正式地图 ↗</a>
-        <span class="lab-stamp">全湖铺填 · 苏堤六桥 · 七处预留位</span>
+        <a class="lab-toggle" href="./index.html?level=2" title="回到正式矢量地图">正式地图 ↗</a>
       </div>
     </header>
 
-    <nav class="lab-mode" aria-label="素材策略">
-      <span class="lab-mode-cap">素材策略</span>
-      <div class="lab-mode-list" id="modeList"></div>
-      <p class="lab-mode-note" id="modeNote">地形程序化 + 建筑独立素材 + 植被程序化</p>
-    </nav>
+    <aside class="lab-rail">
+      <section class="lab-card">
+        <div class="lab-card-head">
+          <span class="lab-cap">缩放</span>
+          <span class="lab-readout" id="zoomReadout">一屏 —</span>
+        </div>
+        <div class="lab-ruler" id="zoomRuler" role="group" aria-label="缩放刻度"></div>
+        <p class="lab-hint">点刻度停一档 · 滚轮连续缩放</p>
+      </section>
 
-    <nav class="lab-views" aria-label="微缩视角">
-      <span class="lab-views-cap">视角</span>
-      <div class="lab-view-list" id="viewList"></div>
-    </nav>
+      <section class="lab-card">
+        <div class="lab-card-head">
+          <span class="lab-cap">地标</span>
+          <span class="lab-readout" id="placeCount">—</span>
+        </div>
+        <div class="lab-place-list" id="placeList"></div>
+      </section>
+    </aside>
 
-    <aside class="lab-panel">
+    <aside class="lab-panel" id="devPanel">
       <label class="lab-switch">
         <input type="checkbox" id="skeletonToggle" />
         <span>显示真实地理骨架（虚线）</span>
@@ -48,8 +56,7 @@
     </aside>
 
     <div class="lab-caption">
-      <strong>这是一座"世界"，还是一张贴了插画的地图？</strong>
-      <span>滚轮 / 双击缩放 · 拖拽平移 · 数字键 1–8 切视角 · A/B/C/D 切素材策略（D = 新资产对照）</span>
+      <span>滚轮缩放 · 拖拽漫游 · 左侧地标直达</span>
     </div>
   </main>
   <script type="module" src="./src/lab/main.js"></script>
