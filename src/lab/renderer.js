@@ -374,7 +374,7 @@ export class MiniRenderer {
         });
       }
       const t = el('text', {
-        x: r1(p.x),
+        x: r1(p.labelX != null ? p.labelX : p.x),
         y: r1(p.labelY != null ? p.labelY : p.y - p.h / 2 - 8),
         'text-anchor': 'middle',
       });
@@ -539,6 +539,19 @@ export class MiniRenderer {
           item.assetActive = true;
           const def = this.assets.singles[item.assetKind];
           return `<use href="#${def.id}" width="${def.w}" height="${def.h}" style="${bp.tint}"/>`;
+        }
+      }
+      if (item.flat && item.assetKind && this.assets) {
+        // 贴地物件（红鱼池）：不用 scale_ref、也没有 ends，k 由 scene 按
+        // 「size_m 长边 / 素材 rim 外框宽」算好；anchor 是池心地面。
+        const def = this.assets.singles[item.assetKind];
+        if (def) {
+          item.assetActive = true;
+          const k = item.flatK || 1;
+          item.bridgeK = k;
+          item.bridgeTx = item.x - def.ax * k;
+          item.bridgeTy = item.y - def.ay * k;
+          return `<use href="#${def.id}" width="${def.w}" height="${def.h}" style="${tintStyle(def.palette, item.seed || 1)}"/>`;
         }
       }
       if (item.assetKind) {

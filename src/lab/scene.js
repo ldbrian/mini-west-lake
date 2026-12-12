@@ -14,7 +14,7 @@ import { WATER_OSM } from '../data/geo-water-osm.js';
 import { CAUSEWAY_SHAPES } from '../data/causeway-shapes.js';
 import { SKELETON } from '../data/skeleton.js';
 import { lonlat, smoothPoints } from '../geo.js';
-import { ANCHORS, RELIEF, BAIDI, SUDI, ROADS, LANDMARK_SLOTS, LANDMARKS, PINGHU } from './config.js';
+import { ANCHORS, RELIEF, BAIDI, SUDI, ROADS, LANDMARK_SLOTS, LANDMARKS, PINGHU, HUAGANG, LIULANG } from './config.js';
 import { rng, TREE_SPRITES, BUILDING_SPRITES } from './sprites.js';
 
 /**
@@ -738,14 +738,15 @@ function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
 
   const trees = [];
   const occupied = [];
-  const putTree = (pt, kind, extra = {}) => {
-    if (occupied.some((q) => Math.hypot(q[0] - pt[0], q[1] - pt[1]) < 13)) return;
+  const putTree = (pt, kind, extra = {}, minGap = 13) => {
+    if (occupied.some((q) => Math.hypot(q[0] - pt[0], q[1] - pt[1]) < minGap)) return false;
     trees.push({
       x: r1(pt[0]), y: r1(pt[1]), kind,
       ...(kind === 'peach' ? { sprite: 'broadleaf' } : {}),
       baseLift: 0, rot: 0, tone: r(), seed: Math.floor(r() * 1e8), ...extra,
     });
     occupied.push(pt);
+    return true;
   };
 
   // 水边柳：只在离水边 15 m 内；各分区密度不同，偶尔留空
@@ -758,6 +759,29 @@ function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
     const edge = distToRing(pt, waterRing);
     if (edge > 15 || !landOK(pt)) return;
     putTree(pt, 'willow', { zone, edgeM: +edge.toFixed(1) });
+  });
+
+  /*
+   * 柳浪闻莺（wave3-g）：东南岸约 1 km 沿湖带密植垂柳。
+   * 与上面那条通用岸柳不同：只认「离水 ≤15 m」，两排（7 / 12.5 m）交错，
+   * 株距放宽到 5 m（通用规则是 13 m），少量随机空档免得排成栅栏。
+   * 南山路在这一段贴岸，路的净空从 18 m 放宽到 6 m——柳枝本来就压在路上。
+   */
+  const willowBand = [];
+  sampleRing(inner, 9).forEach(({ p }) => {
+    if (Math.hypot(p[0] - LIULANG.x, p[1] - LIULANG.y) > LIULANG.bandHalf) return;
+    LIULANG.rows.forEach((off, row) => {
+      // 交错空档 + 每株随机前后错位，避免两排排成栅栏
+      if (r() < 0.18 + row * 0.12) return;
+      const pt = landward(p, off + (r() - 0.5) * 4, (r() - 0.5) * 7);
+      const edge = distToRing(pt, waterRing);
+      if (edge > 15 || inRing(pt, waterRing)) return;
+      if (roads.some((rd) => distToPolyline(pt, rd) < 6)) return;
+      if (excludes.some((e) => Math.hypot(pt[0] - e[0], pt[1] - e[1]) < Math.min(e[2], 14))) return;
+      if (putTree(pt, 'willow', {
+        zone: 'east', edgeM: +edge.toFixed(1), band: 'liulang', row,
+      }, 5)) willowBand.push(pt);
+    });
   });
 
   // 内陆乔木：北岸/夕照山松多，西岸杨公堤乔木+灌木最密，东岸留湖滨广场
@@ -818,7 +842,7 @@ function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
       rot: 0, tone: r(), seed: Math.floor(r() * 1e8), treeIndex: i });
   });
 
-  return { ...band, trees, rocks, shrubs };
+  return { ...band, trees, rocks, shrubs, willowBand: willowBand.length };
 }
 
 /** 找最接近某经纬度的提取岛 */
@@ -1364,6 +1388,8 @@ function buildLandmarks(placeholders) {
     if (Array.isArray(at)) return at;
     if (at === 'pinghu-building') return [PINGHU.x, PINGHU.y];
     if (at === 'pinghu-beiting') return PINGHU.beiting;
+    if (at === 'huagang-beiting') return HUAGANG.beiting;
+    if (at === 'liulang-beiting') return LIULANG.beiting;
     const p = slot(at);
     return p ? [p.x, p.y] : null;
   };
@@ -1375,6 +1401,9 @@ function buildLandmarks(placeholders) {
     yushulou: { w: 320, h: 320, ax: 160, ay: 312 },
     beiting: { w: 256, h: 256, ax: 128, ay: 248 },
     platform: { w: 91, h: 73, ax: 45.3, ay: 29.2 },
+    xiling: { w: 192, h: 512, ax: 96, ay: 504 },
+    yuemiao: { w: 384, h: 256, ax: 192, ay: 248 },
+    fishpond: { w: 147, h: 113, ax: 73.2, ay: 53.0 },
   };
 
   const list = [];
@@ -1391,6 +1420,8 @@ function buildLandmarks(placeholders) {
     // 已经有实物地标的占位框不再画灰框（灰框只留给还没出素材的地标）
     const ph = Array.isArray(spec.at) ? null : slot(spec.at);
     if (ph) ph.filled = true;
+    // 立牌地标的名字要抬到塔/楼顶以上，否则会压在建筑立面上
+    if (ph && spec.labelTop) ph.labelY = r1(at[1] - spec.labelTop - 8);
     if (spec.at === 'pinghu-building') {
       const pinghu = slot('pinghu');
       // 平湖秋月的文保碑点在孤山内侧，离观景台 60 m；标签跟着楼走，别飘在树林上
@@ -1413,6 +1444,30 @@ function buildLandmarks(placeholders) {
       [r1(PINGHU.x + half), r1(PINGHU.y)],
     ],
   });
+
+  /*
+   * wave3-g · 花港观鱼红鱼池：贴地下沉水面，按 size_m 定标（43 m 长边对素材
+   * rim 外框 134.4 px）。没有 ends，所以不走桥那套两点定标，改用 flat 标记 +
+   * 这里算好的 flatK；anchor（池心地面）落在 (x, y)。
+   * zBias 让它早于本地的树/亭画，避免盖住站在池南岸的树。
+   */
+  const pondK = HUAGANG.pondWidth / HUAGANG.artW;
+  list.push({
+    id: 'huagang-pond', name: '花港观鱼红鱼池',
+    sprite: 'fishpond', spriteDef: DIMS.fishpond,
+    flat: true, assetKind: 'fishpond', flatK: pondK,
+    x: r1(HUAGANG.x), y: r1(HUAGANG.y), baseLift: 0, noShadow: true, seed: 107,
+    zBias: -160,
+  });
+
+  // 这两个占位框现在有实物（红鱼池 / 柳浪垂柳带），撤框留名
+  ['huagang', 'liulang'].forEach((id) => {
+    const ph = slot(id);
+    if (ph) ph.filled = true;
+  });
+  // 柳浪闻莺的名字要落在草坪上，不然会埋进垂柳冠里
+  const ll = slot('liulang');
+  if (ll && LIULANG.labelAt) { ll.labelX = r1(LIULANG.labelAt[0]); ll.labelY = r1(LIULANG.labelAt[1]); }
   return list;
 }
 
@@ -1467,6 +1522,7 @@ export function buildScene(manifest = null) {
       placeholderCount: placeholders.length,
       landLiftM: RELIEF.landLift,
       buildingCount: buildings.length,
+      willowBandCount: shore.willowBand,
     },
   };
   return cached;

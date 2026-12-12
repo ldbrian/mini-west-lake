@@ -449,6 +449,55 @@
    "orientation": "贴水物，按方位角投影（长边东西向 90°，向南伸入湖面），不旋转",
    "generator": "gen/platform.py",
    "note": "尺寸 24×12 m 为假设未核实；ends 为北边两角（平台面高），用两点距离算缩放，对到御书楼南沿；平台面高与陆地挤出一致"
+  },
+  {
+   "name": "landmark_xiling_huayan_01",
+   "area": "孤山顶（西泠印社）",
+   "category": "精品地标/华严经塔",
+   "format": "svg",
+   "size": "viewBox 192x512",
+   "anchor": [
+    96,
+    504
+   ],
+   "scale_ref": 2.0,
+   "orientation": "竖立立牌，正对屏幕，不旋转（八角各向同形）",
+   "generator": "gen/huayan.py",
+   "note": "白石八角十一层密檐，八角须弥座+花岗岩平台；官方通高 13.895 m，scale_ref 2.0 为建议值（山顶标志物适度夸张）"
+  },
+  {
+   "name": "landmark_yuemiao_gate_01",
+   "area": "栖霞岭南麓（北山街）",
+   "category": "精品地标/岳王庙门楼",
+   "format": "svg",
+   "size": "viewBox 384x256",
+   "anchor": [
+    192,
+    248
+   ],
+   "scale_ref": 1.5,
+   "orientation": "竖立立牌，正对屏幕；门楼与忠烈祠坐北朝南，正面即朝屏幕一面；墓园为东西轴，未画（若画需用侧立面）",
+   "generator": "gen/yuemiao.py",
+   "note": "重檐歇山两层面阔五间，殷红八字墙，石狮一对；门楼正对岳湖"
+  },
+  {
+   "name": "landmark_huagang_fishpond_01",
+   "area": "花港观鱼",
+   "category": "精品地标/红鱼池+九曲桥",
+   "format": "svg",
+   "size": "viewBox 147x113",
+   "anchor": [
+    73.2,
+    53.0
+   ],
+   "size_m": [
+    43,
+    29
+   ],
+   "bearing": 0,
+   "orientation": "贴地物，下沉水面，按方位角投影；北侧池壁可见",
+   "generator": "gen/fishpond.py",
+   "note": "池形与尺寸为假设未核实，如 OSM 有红鱼池轮廓按真实轮廓重出；九曲桥形状为示意"
   }
  ],
  "scale_note": "scale_ref 指整幅 viewBox 高度对应的单位数（256px 高 = scale_ref × TREE_UNIT）"

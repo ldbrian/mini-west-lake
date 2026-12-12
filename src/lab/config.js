@@ -233,6 +233,20 @@ export const LANDMARKS = Object.freeze([
    */
   { id: 'pinghu-yushulou', name: '平湖秋月御书楼', assetKind: 'yushulou', at: 'pinghu-building', scale: 0.45, seed: 79 },
   { id: 'pinghu-beiting', name: '平湖秋月御碑亭', assetKind: 'beiting', at: 'pinghu-beiting', scale: 0.28, seed: 83 },
+  /*
+   * wave3-g
+   * 华严经塔：白石八角十一层密檐，实物通高 13.9 m。assets.json 建议 2.0
+   *   （= 76 m），接入后是树（38 m）的两倍高，在孤山顶上会盖过雷峰塔的
+   *   体量关系（雷峰塔 4.0 = 152 m，实高 72 m，压缩比 2.1×；华严经塔若
+   *   按 2.0 是 5.5×）。先按建议值上，看近景比例再定。
+   * 岳王庙门楼：面阔五间重檐歇山，1.5 → 57 m 高、85 m 宽，宽度正好对上
+   *   84×64 的占位框；实物门楼高约 12 m，是按「地标夸张」处理的。
+   */
+  { id: 'xiling-huayan', name: '西泠印社', assetKind: 'xiling', at: 'xiling', scale: 1, seed: 91, labelTop: 76 },
+  { id: 'yuemiao-gate', name: '岳王庙', assetKind: 'yuemiao', at: 'yuewang', scale: 1, seed: 97, labelTop: 57 },
+  // 花港观鱼、柳浪闻莺的御碑亭都复用断桥碑亭素材（assetKind 相同，只是位置不同）
+  { id: 'huagang-beiting', name: '花港观鱼御碑亭', assetKind: 'beiting', at: 'huagang-beiting', scale: 0.3, seed: 101 },
+  { id: 'liulang-beiting', name: '柳浪闻莺御碑亭', assetKind: 'beiting', at: 'liulang-beiting', scale: 0.3, seed: 103 },
 ]);
 
 /**
@@ -255,4 +269,46 @@ export const PINGHU = Object.freeze({
   width: 24,        // 东西向长边；ends 两点距离就是它
   depth: 12,        // 南北向进深（素材自带，仅记录/自检）
   beiting: [-320, -963],  // 御碑亭：楼东侧岸边（岸线往东北斜，沿东 13 m、贴岸 2 m）
+});
+
+/**
+ * 花港观鱼 · 红鱼池（wave3-g）
+ *
+ * 素材是「贴地下沉」的平面物件：rim（池岸）→ wall / wall-shade（北侧池壁）
+ * → water（水面下移 12 px），下沉感是素材里画好的，这里只负责定标与落位。
+ *
+ * 定标：素材没有 ends，用 size_m 的长边对素材 rim 外框（实测 134.4 × 92.3 px，
+ * viewBox 147×113 里有 6 px 透明边）→ k = 43 / 134.4 = 0.320 m/px。
+ * 池的进深因此是 92.3 × 0.32 ≈ 29.5 m（素材标的 29 m，差 0.5 m 可忽略）。
+ *
+ * 位置：占位框中心 (120.1373917, 30.2343861 → -731.7, 1284.2)。这里离小南湖
+ * 水边 32 m，四周再外扩 25×18 m 采样仍有 ≥12 m 净空，43×29 的池子放得下。
+ * OSM 在花港一带只有 6 个无名小水面，最近的 29×25 m（501 m²）在 (-743, 1272)，
+ * 不是红鱼池的实测轮廓（见 docs/WAVE3_LANDMARKS.md）。
+ */
+export const HUAGANG = Object.freeze({
+  x: -731.7,
+  y: 1284.2,
+  pondWidth: 43,
+  pondDepth: 29,
+  artW: 134.4,      // 素材 rim 外框宽（px），只用于定标
+  artH: 92.3,
+  // 御碑亭：池西岸，离池心 34 m、离湖 45 m
+  beiting: [-758, 1300],
+});
+
+/**
+ * 柳浪闻莺（wave3-g，不出新资产）
+ *
+ * 东南岸约 1 km 沿湖带：以占位框中心为起点，沿真实岸线 ±500 m 内密植垂柳，
+ * 只在离水 ≤15 m 的岸带里（两排：7 m / 12.5 m），比全湖通用的岸柳间距更密。
+ * 大草坪北侧放御碑亭（复用断桥碑亭）。
+ */
+export const LIULANG = Object.freeze({
+  x: 777.1,
+  y: 21.2,
+  bandHalf: 500,     // 沿湖带半长（米）
+  rows: [7, 12.5],   // 离水边的两排距
+  beiting: [812, 6],
+  labelAt: [826, 30], // 名字落在草坪上（默认位置会埋进垂柳冠里）
 });

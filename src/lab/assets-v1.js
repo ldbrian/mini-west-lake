@@ -1,5 +1,5 @@
 /**
- * 微缩西湖 · 新资产包 V1（wave2-f：第二波地标 + v4 桥台引坡）加载器
+ * 微缩西湖 · 新资产包 V1（wave3-g：第三批地标 + 第二波地标 + v4 桥台引坡）加载器
  * ------------------------------------------------------------------
  * 只做「素材注册 / 取源」这一层，不碰地形 / 水面 / 场景生成。
  *
@@ -21,7 +21,7 @@ import { rng } from './sprites.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
-/** 最新包（wave2-f：含之前全部资产 + 雷峰塔/保俶塔/御书楼/观景平台） */
+/** 最新包（wave3-g：含之前全部资产 + 华严经塔/岳王庙门楼/红鱼池） */
 const BASE = 'assets/xihu-v1/assets/';
 
 /** V0.1 里普通乔木的世界基准高度（米）。见 README / 报告里的换算。 */
@@ -44,6 +44,11 @@ const TINT_CLASSES = [
   'col', 'col-shade', 'gold', 'gold-hi', 'wall', 'wall-l', 'wall-m', 'wall-r', 'win',
   'brick-l', 'brick-m', 'brick-r', 'iron', 'iron-hi', 'ledge', 'ledge-shade',
   'lattice', 'lattice-shade', 'plaque', 'post',
+  // wave3-g：华严经塔（白石分层）/ 岳王庙门楼（红墙、门、石狮）/ 红鱼池（池壁、水面）
+  'st-l', 'st-m', 'st-r', 'relief', 'eave', 'eave-shade',
+  'plat-light', 'plat-mid', 'plat-dark',
+  'door', 'wall-red', 'wall-red-shade', 'wall-cap', 'lion', 'plaque-text', 'beam-hi',
+  'rim', 'wall-shade', 'deck-side', 'water', 'water-hi',
 ];
 
 /** 色相微调分组：叶子/花可以偏，石头和水只做很轻的明度变化 */
@@ -69,6 +74,14 @@ const TINT_GROUP = new Map([
   ['win', 'stone'], ['brick-l', 'stone'], ['brick-m', 'stone'], ['brick-r', 'stone'],
   ['iron', 'stone'], ['iron-hi', 'stone'], ['ledge', 'stone'], ['ledge-shade', 'stone'],
   ['lattice', 'stone'], ['lattice-shade', 'stone'], ['plaque', 'stone'], ['post', 'stone'],
+  // wave3-g：石材分层 / 檐 / 平台三级明暗都只动明度；红墙留红色相，只轻微明度
+  ['st-l', 'stone'], ['st-m', 'stone'], ['st-r', 'stone'], ['relief', 'stone'],
+  ['eave', 'stone'], ['eave-shade', 'stone'],
+  ['plat-light', 'stone'], ['plat-mid', 'stone'], ['plat-dark', 'stone'],
+  ['wall-red', 'stone'], ['wall-red-shade', 'stone'], ['wall-cap', 'stone'],
+  ['lion', 'stone'], ['plaque-text', 'stone'], ['beam-hi', 'trunk'],
+  ['door', 'trunk'], ['rim', 'stone'], ['wall-shade', 'stone'], ['deck-side', 'stone'],
+  ['water', 'water'], ['water-hi', 'water'],
 ]);
 
 const FAMILY_FILES = {
@@ -97,6 +110,10 @@ const SINGLE_FILES = {
   baochu: 'landmark_baochu_01.svg',
   yushulou: 'landmark_pinghu_yushulou_01.svg',
   platform: 'landmark_pinghu_platform_01.svg',
+  // wave3-g：第三批地标（华严经塔 / 岳王庙门楼 / 花港观鱼红鱼池）
+  xiling: 'landmark_xiling_huayan_01.svg',
+  yuemiao: 'landmark_yuemiao_gate_01.svg',
+  fishpond: 'landmark_huagang_fishpond_01.svg',
 };
 
 /** assets.json 里的条目名（注册表按它取 scale_ref / anchor / size / ends） */
@@ -123,6 +140,9 @@ const ENTRY_NAMES = {
   baochu: 'landmark_baochu_01',
   yushulou: 'landmark_pinghu_yushulou_01',
   platform: 'landmark_pinghu_platform_01',
+  xiling: 'landmark_xiling_huayan_01',
+  yuemiao: 'landmark_yuemiao_gate_01',
+  fishpond: 'landmark_huagang_fishpond_01',
 };
 
 /** 清单读不到时的兜底，数值与 baidi-d (v4 桥) assets.json 一致 */
@@ -163,6 +183,12 @@ const FALLBACK_META = {
   // 平台不读 scale_ref：ends（北边两角）对到世界的平台北沿，两点距离定标
   platform: { w: 91, h: 73, ax: 45.3, ay: 29.2, scaleRef: null,
     ends: [[8, 14.8], [82.6, 14.8]], bearing: 90, deckHeightPx: 18 },
+  // wave3-g：两座竖立立牌 + 一片贴地下沉水池
+  xiling: { w: 192, h: 512, ax: 96, ay: 504, scaleRef: 2.0 },
+  yuemiao: { w: 384, h: 256, ax: 192, ay: 248, scaleRef: 1.5 },
+  // 红鱼池不读 scale_ref：按 size_m 的 43 m 长边对素材 rim 外框（134.4 px）定标
+  fishpond: { w: 147, h: 113, ax: 73.2, ay: 53.0, scaleRef: null,
+    bearing: 0, sizeM: [43, 29], artW: 134.4, artH: 92.3 },
 };
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
