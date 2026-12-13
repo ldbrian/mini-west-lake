@@ -30,6 +30,9 @@ export class MiniCamera {
     this.center = { x: VIEWS[0].center[0], y: VIEWS[0].center[1] };
     this.gesture = null;
     this.onChange = onChange;
+    // 动画期间用 CSS transform 预览，避免每帧重绘整棵 SVG（由 main.js 接管）
+    this.onAnimStart = () => {};
+    this.onAnimEnd = () => {};
     this._anim = null;
   }
 
@@ -128,6 +131,7 @@ export class MiniCamera {
   _animate(toScale, toCenter, toView) {
     const from = { x: this.center.x, y: this.center.y, s: this.scale };
     const dur = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 90 : 520;
+    this.onAnimStart(this);
     return new Promise((resolve) => {
       const t0 = performance.now();
       const tick = (now) => {
@@ -141,7 +145,7 @@ export class MiniCamera {
         else {
           this._anim = null; this.view = toView; this.scale = toScale;
           this.center = { x: toCenter[0], y: toCenter[1] };
-          this.onChange(this); resolve();
+          this.onChange(this); this.onAnimEnd(this); resolve();
         }
       };
       this._anim = requestAnimationFrame(tick);
@@ -163,6 +167,7 @@ export class MiniCamera {
           y: world.y + (this.height / 2 - focus.sy) / s }
       : { ...world });
     const dur = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 90 : 260;
+    this.onAnimStart(this);
     return new Promise((resolve) => {
       const t0 = performance.now();
       const tick = (now) => {
@@ -179,6 +184,7 @@ export class MiniCamera {
           this.scale = toScale;
           this.center = centerFor(toScale);
           this.onChange(this);
+          this.onAnimEnd(this);
           resolve();
         }
       };
@@ -187,7 +193,10 @@ export class MiniCamera {
   }
 
   _stop() {
-    if (this._anim !== null) cancelAnimationFrame(this._anim);
+    if (this._anim !== null) {
+      cancelAnimationFrame(this._anim);
+      this.onAnimEnd(this);
+    }
     this._anim = null;
   }
 }

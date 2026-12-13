@@ -13,8 +13,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
 body { background: #cfe4e3; color: var(--lab-ink); }
 
 .lab-app { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+/*
+ * 画布四周各多铺 120 px：拖拽时用 CSS transform 平移整张 SVG（合成层，
+ * 不重绘 1700 个立体物），多出来的画布保证边缘不会露出页面底色。
+ * 这 120 px 必须在 main.js 的 OVERSCAN 同步，相机视口按放大后的尺寸算。
+ */
 #labMap {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+  position: absolute; left: -120px; top: -120px;
+  width: calc(100% + 240px); height: calc(100% + 240px);
   cursor: grab; touch-action: none; user-select: none;
 }
 #labMap:active { cursor: grabbing; }

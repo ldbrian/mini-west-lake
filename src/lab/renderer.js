@@ -761,7 +761,7 @@ export class MiniRenderer {
   }
 
   /** 动态物（船 + 车）共用一条刷新节拍：一帧最多一次整层重排 */
-  tickDynamic(dt) {
+  tickDynamic(dt, doRender = true) {
     let moved = false;
     if (this.boatFleet && !this.boatFleet.paused) { this.boatFleet.update(dt); moved = true; }
     if (this.carFleet && !this.carFleet.paused) { this.carFleet.update(dt); moved = true; }
@@ -774,7 +774,7 @@ export class MiniRenderer {
       : s < 0.45 ? 0.24 : s < 1.1 ? 0.09 : 1 / 60;
     if (this._dynSync >= interval) {
       this._dynSync = 0;
-      this.render();
+      if (doRender) this.render();
     }
     return this.boatFleet || this.carFleet;
   }

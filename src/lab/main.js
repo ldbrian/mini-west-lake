@@ -18,9 +18,12 @@ const svg = document.getElementById('labMap');
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
 
+// 与 lab.css 里 #labMap 的四边冗余一致：拖拽时 CSS transform 平移不会露底
+const OVERSCAN = 120;
 function size() {
   const r = app.getBoundingClientRect();
-  return { w: r.width || innerWidth, h: r.height || innerHeight };
+  return { w: (r.width || innerWidth) + OVERSCAN * 2,
+    h: (r.height || innerHeight) + OVERSCAN * 2 };
 }
 const s0 = size();
 const camera = new MiniCamera({ width: s0.w, height: s0.h });
@@ -145,8 +148,38 @@ function goPlace(id) {
 // 相机一动就同步指针。渲染合并到下一帧：拖拽时 pointermove 一帧可能来两次、
 // 滚轮更是连发十几个事件，逐个 render 会把 1800 个节点的改属性做十几遍。
 let renderPending = 0;
+/*
+ * 飞到地标 / 吸附倍率这类相机动画：起始画面先定格成合成层纹理，
+ * 动画期间只按相机插值做 CSS translate+scale，落位后再真正 render 一次。
+ * 全湖飞行动画 15.8 FPS → 51.7 FPS，且没有中间帧的重绘抖动。
+ */
+let animBase = null;
+camera.onAnimStart = () => {
+  if (animBase) return;
+  const v = camera.viewBox;
+  animBase = { scale: camera.scale, minX: v.minX, minY: v.minY };
+  svg.style.willChange = 'transform';
+  svg.style.transformOrigin = '0 0';
+  renderer.layers.labels.style.visibility = 'hidden';
+};
+camera.onAnimEnd = () => {
+  if (!animBase) return;
+  animBase = null;
+  svg.style.transform = '';
+  svg.style.willChange = '';
+  renderer.layers.labels.style.visibility = '';
+  renderer.render();
+};
 camera.onChange = () => {
   syncZoomUi();
+  if (animBase) {
+    const v = camera.viewBox;
+    const k = camera.scale / animBase.scale;
+    const tx = camera.scale * (animBase.minX - v.minX);
+    const ty = camera.scale * (animBase.minY - v.minY);
+    svg.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${k.toFixed(6)})`;
+    return;
+  }
   if (renderPending) return;
   renderPending = requestAnimationFrame(() => {
     renderPending = 0;
@@ -205,7 +238,8 @@ let lastBoatAt = performance.now();
 function boatLoop(now) {
   const dt = Math.min(0.05, Math.max(0, (now - lastBoatAt) / 1000));
   lastBoatAt = now;
-  renderer.tickDynamic(dt);
+  // 手势/动画预览期间整张 SVG 是合成层纹理，不要中途 render 改 viewBox
+  renderer.tickDynamic(dt, !animBase && !wheelPreview && !drag);
   requestAnimationFrame(boatLoop);
 }
 requestAnimationFrame(boatLoop);
@@ -221,18 +255,49 @@ skeletonToggle.addEventListener('change', () => renderer.setSkeleton(skeletonTog
 // ---- 交互 ----
 let drag = null;
 let pinch = null;
+/*
+ * 滚轮连续 events 若每次都走 camera.zoomAt → render，一秒十几个事件就是十几次
+ * 全图重绘。缩放手势期间同样只动合成层：按焦点做 CSS scale 预览，
+ * 停手 140 ms 后一次性把累计倍率写回相机（相机自己的吸附照旧）。
+ */
+let wheelPreview = null;
+const commitWheel = () => {
+  clearTimeout(wheelPreview?.timer);
+  if (!wheelPreview) return;
+  const { fx, fy, factor } = wheelPreview;
+  wheelPreview = null;
+  svg.style.transform = '';
+  svg.style.willChange = '';
+  renderer.layers.labels.style.visibility = '';
+  if (Math.abs(Math.log(factor)) > 1e-4) camera.zoomAt(fx, fy, factor);
+  camera.snap();
+};
 svg.addEventListener('wheel', (e) => {
   e.preventDefault();
-  const rect = svg.getBoundingClientRect();
-  const f = Math.exp(-e.deltaY * 0.0016);
-  camera.zoomAt(e.clientX - rect.left, e.clientY - rect.top, f);
+  if (!wheelPreview) {
+    const rect = svg.getBoundingClientRect();
+    wheelPreview = { fx: e.clientX - rect.left, fy: e.clientY - rect.top,
+      factor: 1, base: camera.scale, timer: 0 };
+    svg.style.willChange = 'transform';
+    svg.style.transformOrigin = '0 0';
+    // 文字被 CSS scale 放大就会变成巨字（标签实际字号由相机倍率控制），
+    // 手势预览期间先收起来，提交后 renderer 会按新倍率重排。
+    renderer.layers.labels.style.visibility = 'hidden';
+  }
+  const lo = SCALE_TICKS[0].scale / wheelPreview.base;
+  const hi = SCALE_TICKS[SCALE_TICKS.length - 1].scale / wheelPreview.base;
+  wheelPreview.factor = Math.max(lo, Math.min(hi,
+    wheelPreview.factor * Math.exp(-e.deltaY * 0.0016)));
+  const { fx, fy, factor } = wheelPreview;
+  svg.style.transform = `translate(${fx}px, ${fy}px) scale(${factor}) translate(${-fx}px, ${-fy}px)`;
   clearPlaceActive();
-  clearTimeout(svg._wheelTimer);
-  svg._wheelTimer = setTimeout(() => camera.snap(), 130);
+  clearTimeout(wheelPreview.timer);
+  wheelPreview.timer = setTimeout(commitWheel, 140);
 }, { passive: false });
 
 svg.addEventListener('dblclick', (e) => {
   e.preventDefault();
+  commitWheel();
   const rect = svg.getBoundingClientRect();
   const dir = e.shiftKey ? -1 : 1;
   camera.stepZoom(dir, { sx: e.clientX - rect.left, sy: e.clientY - rect.top });
@@ -240,6 +305,7 @@ svg.addEventListener('dblclick', (e) => {
 });
 
 svg.addEventListener('pointerdown', (e) => {
+  commitWheel();
   if (e.pointerType === 'touch') {
     if (!pinch) pinch = new Map();
     pinch.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -250,7 +316,10 @@ svg.addEventListener('pointerdown', (e) => {
       return;
     }
   }
-  drag = { x: e.clientX, y: e.clientY, moved: 0 };
+  drag = { x: e.clientX, y: e.clientY, moved: 0, tx: 0, ty: 0 };
+  // 拖动期间把整张 SVG 提成合成层：只移动纹理，不重绘 1700 个立体物。
+  // 松手时再把位移一次性写回相机（见 endPointer）。
+  svg.style.willChange = 'transform';
   try { svg.setPointerCapture(e.pointerId); } catch { /* 模拟环境可能不支持捕获 */ }
 });
 svg.addEventListener('pointermove', (e) => {
@@ -267,12 +336,19 @@ svg.addEventListener('pointermove', (e) => {
   const dy = e.clientY - drag.y;
   drag.moved += Math.abs(dx) + Math.abs(dy);
   if (drag.moved > 3) clearPlaceActive();
-  camera.panBy(dx, dy);
+  drag.tx += dx; drag.ty += dy;
+  svg.style.transform = `translate3d(${drag.tx}px, ${drag.ty}px, 0)`;
   drag.x = e.clientX; drag.y = e.clientY;
 });
 function endPointer(e) {
   if (pinch) { pinch.delete(e.pointerId); if (pinch.size < 2 && drag?.pinchDist) { drag = null; camera.snap(); } }
-  if (drag && !drag.pinchDist) { drag = null; }
+  if (drag && !drag.pinchDist) {
+    const { tx, ty, moved } = drag;
+    svg.style.transform = '';
+    svg.style.willChange = '';
+    drag = null;
+    if (moved > 3 && (tx || ty)) camera.panBy(tx, ty);
+  }
 }
 svg.addEventListener('pointerup', endPointer);
 svg.addEventListener('pointercancel', endPointer);

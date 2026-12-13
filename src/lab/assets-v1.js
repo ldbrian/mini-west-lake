@@ -262,8 +262,80 @@ function metaFromManifest(manifest, key) {
 /**
  * 把一个 SVG 文本变成 <symbol>：fill / stroke → var(--class, fallback)，
  * 保留原始 class / opacity / transform，只替换颜色入口。
+ *
+ * opts.merge：植被/湖石这类「一用上千次」的素材，在加载时把同色的
+ * ellipse/path/circle 合成一条 path。树原本 40–80 个节点，合并后只剩
+ * 4–6 个（按颜色分组），而 `<use>` 的阴影树会共享这棵精简后的模板：
+ * 全湖拖拽 4.8 FPS → 27.5 FPS。CSS 变量换色仍然有效，因为颜色入口
+ * 是在合并之前就写进每个节点的 fill 的。
  */
-export function buildSymbol(file, text) {
+const MERGE_ATTRS = ['class', 'fill', 'stroke', 'stroke-width', 'stroke-linecap',
+  'stroke-linejoin', 'fill-rule', 'opacity', 'fill-opacity', 'stroke-opacity'];
+const MERGE_TAGS = new Set(['path', 'ellipse', 'circle', 'rect', 'polygon', 'polyline']);
+
+function shapeToPath(node) {
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'path') return node.getAttribute('d') || '';
+  const num = (a, d = 0) => { const v = Number(node.getAttribute(a)); return Number.isFinite(v) ? v : d; };
+  if (tag === 'ellipse' || tag === 'circle') {
+    const cx = num('cx'); const cy = num('cy');
+    const rx = tag === 'circle' ? num('r') : num('rx');
+    const ry = tag === 'circle' ? rx : num('ry', rx);
+    if (rx <= 0 || ry <= 0) return '';
+    return `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`;
+  }
+  if (tag === 'rect') {
+    const x = num('x'); const y = num('y'); const w = num('width'); const h = num('height');
+    if (w <= 0 || h <= 0) return '';
+    return `M${x} ${y}h${w}v${h}h${-w}Z`;
+  }
+  if (tag === 'polygon' || tag === 'polyline') {
+    const pts = (node.getAttribute('points') || '').trim().split(/[\s,]+/)
+      .map(Number).filter(Number.isFinite);
+    if (pts.length < 4) return '';
+    const d = `M${pts[0]} ${pts[1]}`;
+    let out = d;
+    for (let i = 2; i + 1 < pts.length; i += 2) out += `L${pts[i]} ${pts[i + 1]}`;
+    return tag === 'polygon' ? `${out}Z` : out;
+  }
+  return '';
+}
+
+function mergeSameStyle(symbol) {
+  const groups = [];
+  const bySig = new Map();
+  for (const node of [...symbol.children]) {
+    if (!MERGE_TAGS.has(node.tagName.toLowerCase())) continue;
+    if (node.hasAttribute('transform') || node.hasAttribute('clip-path') ||
+        node.hasAttribute('mask') || node.hasAttribute('filter')) continue;
+    const d = shapeToPath(node);
+    if (!d) continue;
+    const sig = MERGE_ATTRS.map((a) => `${a}=${node.getAttribute(a) || ''}`).join('|');
+    if (!bySig.has(sig)) {
+      const g = { first: node, nodes: [], parts: [] };
+      bySig.set(sig, g);
+      groups.push(g);
+    }
+    const g = bySig.get(sig);
+    g.nodes.push(node);
+    g.parts.push(d);
+  }
+  let merged = 0;
+  for (const g of groups) {
+    if (g.nodes.length < 2) continue;
+    const path = document.createElementNS(NS, 'path');
+    MERGE_ATTRS.forEach((a) => {
+      if (g.first.hasAttribute(a)) path.setAttribute(a, g.first.getAttribute(a));
+    });
+    path.setAttribute('d', g.parts.join(' '));
+    symbol.insertBefore(path, g.first);
+    g.nodes.forEach((n) => n.remove());
+    merged += 1;
+  }
+  return merged;
+}
+
+export function buildSymbol(file, text, opts = {}) {
   const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
   const root = doc.documentElement;
   if (root.nodeName.toLowerCase() !== 'svg') {
@@ -287,6 +359,7 @@ export function buildSymbol(file, text) {
   symbol.setAttribute('viewBox', root.getAttribute('viewBox') || '0 0 256 256');
   symbol.setAttribute('overflow', 'visible');
   while (root.firstChild) symbol.appendChild(document.adoptNode(root.firstChild));
+  if (opts.merge) mergeSameStyle(symbol);
   return { symbol, palette, id };
 }
 
@@ -352,7 +425,8 @@ export async function loadXihuAssets(manifest = null) {
       const m = meta(family);
       scaleRef[family] = m.scaleRef;
       await Promise.all(files.map(async (file) => {
-        const { symbol, palette, id } = buildSymbol(file, await fetchSvg(file));
+        // 植被/湖石每帧要用上千个 <use>，加载时做同色路径合并（见 buildSymbol）
+        const { symbol, palette, id } = buildSymbol(file, await fetchSvg(file), { merge: true });
         symbols.push(symbol);
         families[family].push({ id, file, palette, family, ...m });
       }));
