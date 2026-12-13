@@ -1,0 +1,974 @@
+[
+ {
+  "name": "car_sedan_white_01",
+  "category": "点缀/车",
+  "cn": "私家车·白",
+  "version": 1,
+  "size_m": [
+   4.7,
+   1.8
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "car_sedan_white_01_h000.svg",
+    "viewBox": [
+     25,
+     57
+    ],
+    "anchor": [
+     11.1,
+     21.2
+    ]
+   },
+   "45": {
+    "file": "car_sedan_white_01_h045.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     22.0,
+     20.6
+    ]
+   },
+   "90": {
+    "file": "car_sedan_white_01_h090.svg",
+    "viewBox": [
+     46,
+     38
+    ],
+    "anchor": [
+     23.0,
+     12.4
+    ]
+   },
+   "135": {
+    "file": "car_sedan_white_01_h135.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     24.2,
+     20.6
+    ]
+   },
+   "180": {
+    "file": "car_sedan_white_01_h180.svg",
+    "viewBox": [
+     25,
+     56
+    ],
+    "anchor": [
+     13.0,
+     21.2
+    ]
+   },
+   "225": {
+    "file": "car_sedan_white_01_h225.svg",
+    "viewBox": [
+     46,
+     54
+    ],
+    "anchor": [
+     23.6,
+     20.6
+    ]
+   },
+   "270": {
+    "file": "car_sedan_white_01_h270.svg",
+    "viewBox": [
+     46,
+     36
+    ],
+    "anchor": [
+     22.2,
+     12.4
+    ]
+   },
+   "315": {
+    "file": "car_sedan_white_01_h315.svg",
+    "viewBox": [
+     46,
+     55
+    ],
+    "anchor": [
+     21.4,
+     20.6
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "car_sedan_silver_01",
+  "category": "点缀/车",
+  "cn": "私家车·银",
+  "version": 1,
+  "size_m": [
+   4.7,
+   1.8
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "car_sedan_silver_01_h000.svg",
+    "viewBox": [
+     25,
+     57
+    ],
+    "anchor": [
+     11.1,
+     21.2
+    ]
+   },
+   "45": {
+    "file": "car_sedan_silver_01_h045.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     22.0,
+     20.6
+    ]
+   },
+   "90": {
+    "file": "car_sedan_silver_01_h090.svg",
+    "viewBox": [
+     46,
+     38
+    ],
+    "anchor": [
+     23.0,
+     12.4
+    ]
+   },
+   "135": {
+    "file": "car_sedan_silver_01_h135.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     24.2,
+     20.6
+    ]
+   },
+   "180": {
+    "file": "car_sedan_silver_01_h180.svg",
+    "viewBox": [
+     25,
+     56
+    ],
+    "anchor": [
+     13.0,
+     21.2
+    ]
+   },
+   "225": {
+    "file": "car_sedan_silver_01_h225.svg",
+    "viewBox": [
+     46,
+     54
+    ],
+    "anchor": [
+     23.6,
+     20.6
+    ]
+   },
+   "270": {
+    "file": "car_sedan_silver_01_h270.svg",
+    "viewBox": [
+     46,
+     36
+    ],
+    "anchor": [
+     22.2,
+     12.4
+    ]
+   },
+   "315": {
+    "file": "car_sedan_silver_01_h315.svg",
+    "viewBox": [
+     46,
+     55
+    ],
+    "anchor": [
+     21.4,
+     20.6
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "car_sedan_red_01",
+  "category": "点缀/车",
+  "cn": "私家车·红",
+  "version": 1,
+  "size_m": [
+   4.7,
+   1.8
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "car_sedan_red_01_h000.svg",
+    "viewBox": [
+     25,
+     57
+    ],
+    "anchor": [
+     11.1,
+     21.2
+    ]
+   },
+   "45": {
+    "file": "car_sedan_red_01_h045.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     22.0,
+     20.6
+    ]
+   },
+   "90": {
+    "file": "car_sedan_red_01_h090.svg",
+    "viewBox": [
+     46,
+     38
+    ],
+    "anchor": [
+     23.0,
+     12.4
+    ]
+   },
+   "135": {
+    "file": "car_sedan_red_01_h135.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     24.2,
+     20.6
+    ]
+   },
+   "180": {
+    "file": "car_sedan_red_01_h180.svg",
+    "viewBox": [
+     25,
+     56
+    ],
+    "anchor": [
+     13.0,
+     21.2
+    ]
+   },
+   "225": {
+    "file": "car_sedan_red_01_h225.svg",
+    "viewBox": [
+     46,
+     54
+    ],
+    "anchor": [
+     23.6,
+     20.6
+    ]
+   },
+   "270": {
+    "file": "car_sedan_red_01_h270.svg",
+    "viewBox": [
+     46,
+     36
+    ],
+    "anchor": [
+     22.2,
+     12.4
+    ]
+   },
+   "315": {
+    "file": "car_sedan_red_01_h315.svg",
+    "viewBox": [
+     46,
+     55
+    ],
+    "anchor": [
+     21.4,
+     20.6
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "car_sedan_blue_01",
+  "category": "点缀/车",
+  "cn": "私家车·蓝",
+  "version": 1,
+  "size_m": [
+   4.7,
+   1.8
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "car_sedan_blue_01_h000.svg",
+    "viewBox": [
+     25,
+     57
+    ],
+    "anchor": [
+     11.1,
+     21.2
+    ]
+   },
+   "45": {
+    "file": "car_sedan_blue_01_h045.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     22.0,
+     20.6
+    ]
+   },
+   "90": {
+    "file": "car_sedan_blue_01_h090.svg",
+    "viewBox": [
+     46,
+     38
+    ],
+    "anchor": [
+     23.0,
+     12.4
+    ]
+   },
+   "135": {
+    "file": "car_sedan_blue_01_h135.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     24.2,
+     20.6
+    ]
+   },
+   "180": {
+    "file": "car_sedan_blue_01_h180.svg",
+    "viewBox": [
+     25,
+     56
+    ],
+    "anchor": [
+     13.0,
+     21.2
+    ]
+   },
+   "225": {
+    "file": "car_sedan_blue_01_h225.svg",
+    "viewBox": [
+     46,
+     54
+    ],
+    "anchor": [
+     23.6,
+     20.6
+    ]
+   },
+   "270": {
+    "file": "car_sedan_blue_01_h270.svg",
+    "viewBox": [
+     46,
+     36
+    ],
+    "anchor": [
+     22.2,
+     12.4
+    ]
+   },
+   "315": {
+    "file": "car_sedan_blue_01_h315.svg",
+    "viewBox": [
+     46,
+     55
+    ],
+    "anchor": [
+     21.4,
+     20.6
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "car_suv_black_01",
+  "category": "点缀/车",
+  "cn": "SUV·黑",
+  "version": 1,
+  "size_m": [
+   4.8,
+   1.9
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "car_suv_black_01_h000.svg",
+    "viewBox": [
+     25,
+     58
+    ],
+    "anchor": [
+     11.5,
+     22.6
+    ]
+   },
+   "45": {
+    "file": "car_suv_black_01_h045.svg",
+    "viewBox": [
+     47,
+     59
+    ],
+    "anchor": [
+     22.5,
+     22.1
+    ]
+   },
+   "90": {
+    "file": "car_suv_black_01_h090.svg",
+    "viewBox": [
+     46,
+     40
+    ],
+    "anchor": [
+     23.4,
+     14.5
+    ]
+   },
+   "135": {
+    "file": "car_suv_black_01_h135.svg",
+    "viewBox": [
+     47,
+     61
+    ],
+    "anchor": [
+     24.8,
+     23.8
+    ]
+   },
+   "180": {
+    "file": "car_suv_black_01_h180.svg",
+    "viewBox": [
+     25,
+     60
+    ],
+    "anchor": [
+     13.4,
+     24.4
+    ]
+   },
+   "225": {
+    "file": "car_suv_black_01_h225.svg",
+    "viewBox": [
+     47,
+     58
+    ],
+    "anchor": [
+     24.2,
+     23.8
+    ]
+   },
+   "270": {
+    "file": "car_suv_black_01_h270.svg",
+    "viewBox": [
+     46,
+     38
+    ],
+    "anchor": [
+     22.6,
+     14.5
+    ]
+   },
+   "315": {
+    "file": "car_suv_black_01_h315.svg",
+    "viewBox": [
+     47,
+     57
+    ],
+    "anchor": [
+     22.0,
+     22.1
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "car_suv_grey_01",
+  "category": "点缀/车",
+  "cn": "SUV·灰",
+  "version": 1,
+  "size_m": [
+   4.8,
+   1.9
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "car_suv_grey_01_h000.svg",
+    "viewBox": [
+     25,
+     58
+    ],
+    "anchor": [
+     11.5,
+     22.6
+    ]
+   },
+   "45": {
+    "file": "car_suv_grey_01_h045.svg",
+    "viewBox": [
+     47,
+     59
+    ],
+    "anchor": [
+     22.5,
+     22.1
+    ]
+   },
+   "90": {
+    "file": "car_suv_grey_01_h090.svg",
+    "viewBox": [
+     46,
+     40
+    ],
+    "anchor": [
+     23.4,
+     14.5
+    ]
+   },
+   "135": {
+    "file": "car_suv_grey_01_h135.svg",
+    "viewBox": [
+     47,
+     61
+    ],
+    "anchor": [
+     24.8,
+     23.8
+    ]
+   },
+   "180": {
+    "file": "car_suv_grey_01_h180.svg",
+    "viewBox": [
+     25,
+     60
+    ],
+    "anchor": [
+     13.4,
+     24.4
+    ]
+   },
+   "225": {
+    "file": "car_suv_grey_01_h225.svg",
+    "viewBox": [
+     47,
+     58
+    ],
+    "anchor": [
+     24.2,
+     23.8
+    ]
+   },
+   "270": {
+    "file": "car_suv_grey_01_h270.svg",
+    "viewBox": [
+     46,
+     38
+    ],
+    "anchor": [
+     22.6,
+     14.5
+    ]
+   },
+   "315": {
+    "file": "car_suv_grey_01_h315.svg",
+    "viewBox": [
+     47,
+     57
+    ],
+    "anchor": [
+     22.0,
+     22.1
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "car_taxi_01",
+  "category": "点缀/车",
+  "cn": "出租车",
+  "version": 1,
+  "size_m": [
+   4.7,
+   1.8
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "car_taxi_01_h000.svg",
+    "viewBox": [
+     25,
+     57
+    ],
+    "anchor": [
+     11.1,
+     21.2
+    ]
+   },
+   "45": {
+    "file": "car_taxi_01_h045.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     22.0,
+     20.6
+    ]
+   },
+   "90": {
+    "file": "car_taxi_01_h090.svg",
+    "viewBox": [
+     46,
+     38
+    ],
+    "anchor": [
+     23.0,
+     12.4
+    ]
+   },
+   "135": {
+    "file": "car_taxi_01_h135.svg",
+    "viewBox": [
+     46,
+     57
+    ],
+    "anchor": [
+     24.2,
+     20.6
+    ]
+   },
+   "180": {
+    "file": "car_taxi_01_h180.svg",
+    "viewBox": [
+     25,
+     56
+    ],
+    "anchor": [
+     13.0,
+     21.2
+    ]
+   },
+   "225": {
+    "file": "car_taxi_01_h225.svg",
+    "viewBox": [
+     46,
+     54
+    ],
+    "anchor": [
+     23.6,
+     20.6
+    ]
+   },
+   "270": {
+    "file": "car_taxi_01_h270.svg",
+    "viewBox": [
+     46,
+     36
+    ],
+    "anchor": [
+     22.2,
+     12.4
+    ]
+   },
+   "315": {
+    "file": "car_taxi_01_h315.svg",
+    "viewBox": [
+     46,
+     55
+    ],
+    "anchor": [
+     21.4,
+     20.6
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "bus_city_01",
+  "category": "点缀/车",
+  "cn": "公交车",
+  "version": 1,
+  "size_m": [
+   12,
+   2.5
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "bus_city_01_h000.svg",
+    "viewBox": [
+     30,
+     130
+    ],
+    "anchor": [
+     13.9,
+     65.5
+    ]
+   },
+   "45": {
+    "file": "bus_city_01_h045.svg",
+    "viewBox": [
+     91,
+     118
+    ],
+    "anchor": [
+     44.6,
+     58.5
+    ]
+   },
+   "90": {
+    "file": "bus_city_01_h090.svg",
+    "viewBox": [
+     104,
+     56
+    ],
+    "anchor": [
+     52.2,
+     27.5
+    ]
+   },
+   "135": {
+    "file": "bus_city_01_h135.svg",
+    "viewBox": [
+     91,
+     117
+    ],
+    "anchor": [
+     46.8,
+     58.5
+    ]
+   },
+   "180": {
+    "file": "bus_city_01_h180.svg",
+    "viewBox": [
+     30,
+     129
+    ],
+    "anchor": [
+     15.8,
+     65.5
+    ]
+   },
+   "225": {
+    "file": "bus_city_01_h225.svg",
+    "viewBox": [
+     91,
+     115
+    ],
+    "anchor": [
+     46.3,
+     58.5
+    ]
+   },
+   "270": {
+    "file": "bus_city_01_h270.svg",
+    "viewBox": [
+     104,
+     54
+    ],
+    "anchor": [
+     51.4,
+     27.5
+    ]
+   },
+   "315": {
+    "file": "bus_city_01_h315.svg",
+    "viewBox": [
+     91,
+     116
+    ],
+    "anchor": [
+     44.1,
+     58.5
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ },
+ {
+  "name": "cart_sightseeing_01",
+  "category": "点缀/车",
+  "cn": "景区观光车",
+  "version": 1,
+  "size_m": [
+   5.4,
+   1.6
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "headings": {
+   "0": {
+    "file": "cart_sightseeing_01_h000.svg",
+    "viewBox": [
+     23,
+     63
+    ],
+    "anchor": [
+     10.3,
+     25.0
+    ]
+   },
+   "45": {
+    "file": "cart_sightseeing_01_h045.svg",
+    "viewBox": [
+     49,
+     64
+    ],
+    "anchor": [
+     23.4,
+     25.6
+    ]
+   },
+   "90": {
+    "file": "cart_sightseeing_01_h090.svg",
+    "viewBox": [
+     51,
+     42
+    ],
+    "anchor": [
+     25.8,
+     17.4
+    ]
+   },
+   "135": {
+    "file": "cart_sightseeing_01_h135.svg",
+    "viewBox": [
+     49,
+     68
+    ],
+    "anchor": [
+     25.6,
+     30.4
+    ]
+   },
+   "180": {
+    "file": "cart_sightseeing_01_h180.svg",
+    "viewBox": [
+     23,
+     69
+    ],
+    "anchor": [
+     12.2,
+     31.8
+    ]
+   },
+   "225": {
+    "file": "cart_sightseeing_01_h225.svg",
+    "viewBox": [
+     49,
+     66
+    ],
+    "anchor": [
+     25.1,
+     30.4
+    ]
+   },
+   "270": {
+    "file": "cart_sightseeing_01_h270.svg",
+    "viewBox": [
+     51,
+     40
+    ],
+    "anchor": [
+     25.0,
+     17.4
+    ]
+   },
+   "315": {
+    "file": "cart_sightseeing_01_h315.svg",
+    "viewBox": [
+     49,
+     61
+    ],
+    "anchor": [
+     22.8,
+     25.6
+    ]
+   }
+  },
+  "layers": {
+   "shadow": "地面投影，常显",
+   "boat": "车身（沿用船只的组名）"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+ }
+]

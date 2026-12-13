@@ -369,3 +369,16 @@ export const BOATS = Object.freeze({
   speedMult: 10,
   hideSmallBelowScale: 0.5,
 });
+
+/**
+ * 车辆参数
+ * ------------------------------------------------------------------
+ * speedMult 默认与船共用一个演示倍率（BOATS.speedMult）：车按真实车速
+ * 30 / 25 / 15 km/h 模拟，再乘这个倍率播放。验收时 __lab.setCarSpeed 可单独调。
+ * hideBelowScale：全湖（0.20 px/m）时一辆 4.7 m 私家车只有 0.9 px、
+ * 一辆公交也只有 2.4 px，纯粹是噪点，整层隐藏；湖岸档（0.34 起）才显示。
+ */
+export const CARS = Object.freeze({
+  speedMult: BOATS.speedMult,
+  hideBelowScale: 0.28,
+});

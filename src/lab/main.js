@@ -6,12 +6,13 @@
  * 素材策略（A/B/C/D）、骨架对照、统计面板都收进 ?dev=1 的调试面板，
  * 截图默认不出现——这一版是要拿去给读者看的。
  */
-import { VIEWS, MODES, SCALE_TICKS, PLACES, BOATS } from './config.js';
+import { VIEWS, MODES, SCALE_TICKS, PLACES, BOATS, CARS } from './config.js';
 import { MiniCamera } from './camera.js';
 import { MiniRenderer } from './renderer.js';
 import { setSceneOverrides } from './scene.js';
 import { loadXihuAssets, TREE_UNIT_M } from './assets-v1.js';
 import { loadBoats, createBoatFleet } from './boats.js';
+import { loadCars, createCarFleet } from './cars.js';
 
 const svg = document.getElementById('labMap');
 const app = document.getElementById('app');
@@ -174,13 +175,28 @@ const boatsReady = loadBoats()
     return null;
   });
 
-// 船在动，页面需要持续动画；静态物只在相机变化时重排，船每帧插队。
+// ---- 车辆：72 张 8 向车图 + 41 辆车的路网行驶 ----
+const carsReady = loadCars()
+  .then((carAssets) => {
+    const fleet = createCarFleet(carAssets, renderer.scene, {
+      speedMult: CARS.speedMult,
+    });
+    renderer.setCarFleet(fleet);
+    updateStats();
+    return fleet;
+  })
+  .catch((err) => {
+    console.warn('[cars] 车包加载失败：', err);
+    updateStats();
+    return null;
+  });
+
+// 船和车共用一条动画节拍；静态物只在相机变化时重排，动态物按缩放决定刷新率。
 let lastBoatAt = performance.now();
 function boatLoop(now) {
   const dt = Math.min(0.05, Math.max(0, (now - lastBoatAt) / 1000));
   lastBoatAt = now;
-  const fleet = renderer.boatFleet;
-  if (fleet && !fleet.paused) renderer.tickBoats(dt);
+  renderer.tickDynamic(dt);
   requestAnimationFrame(boatLoop);
 }
 requestAnimationFrame(boatLoop);
@@ -304,10 +320,17 @@ function updateStats() {
       + ` / 小 ${fleet.boats.filter((b) => b.key === 'small').length}`
       + ` · 倍率 <b>×${fleet.speedMult}</b>`
     : '船加载中…';
+  const carFleet = renderer.carFleet;
+  const carLine = carFleet
+    ? `车 <b>${renderer.stats.cars}/${renderer.stats.carsTotal}</b> 辆 · 在跑 <b>${renderer.stats.carsMoving}</b>`
+      + ` · 车道 <b>${carFleet.lanes.length}</b> 条`
+      + ` · 环线 <b>${carFleet.loop.length}</b> 段`
+    : '车加载中…';
   statsEl.innerHTML =
     `scale <b>${camera.scale.toFixed(3)}</b> px/m · FPS <b>${fps.toFixed(0)}</b><br>` +
     `模式 <b>${renderer.mode}</b> · 立体物可见 <b>${renderer.stats.actors}</b><br>` +
     `${boatLine}<br>` +
+    `${carLine}<br>` +
     `全湖树 <b>${s.treeCount}</b> · 灌木 <b>${s.shrubCount}</b> · 湖石 <b>${s.rockCount}</b><br>` +
     `岛 <b>${s.islandCount}</b> · 建筑/桥 <b>${s.buildingCount}</b> · 占位框 <b>${s.placeholderCount}</b><br>` +
     `道路 <b>${s.roadCount}</b> 条 · 总长 <b>${(s.roadLengthM / 1000).toFixed(1)}</b> km<br>` +
@@ -319,7 +342,7 @@ setInterval(updateStats, 600);
 
 // ---- 验收接口 ----
 window.__lab = {
-  camera, renderer, assetsReady, boatsReady, places: PLACES, ticks: SCALE_TICKS,
+  camera, renderer, assetsReady, boatsReady, carsReady, places: PLACES, ticks: SCALE_TICKS,
   goView: (i) => camera.goToView(i, true),
   goPlace,
   zoomTo: (s) => camera.zoomTo(s),
@@ -331,6 +354,8 @@ window.__lab = {
   setBoatSpeed: (m) => {
     if (!renderer.boatFleet) return null;
     renderer.boatFleet.setSpeedMult(m);
+    // 一个倍率管水和陆：调船速时车跟着同倍率走
+    renderer.carFleet?.setSpeedMult(renderer.boatFleet.speedMult);
     updateStats();
     return renderer.boatFleet.speedMult;
   },
@@ -346,6 +371,27 @@ window.__lab = {
     camera.flyTo([b.x, b.y], scale);
     return { uid: b.uid, x: b.x, y: b.y, heading: b.heading, type: b.key };
   },
+  /** 车辆验收：报告 / 单独调倍率 / 暂停 / 飞近某辆车（uid、group 或 model） */
+  carReport: () => (renderer.carFleet ? renderer.carFleet.report() : null),
+  setCarSpeed: (m) => {
+    if (!renderer.carFleet) return null;
+    renderer.carFleet.setSpeedMult(m);
+    updateStats();
+    return renderer.carFleet.speedMult;
+  },
+  setCarsPaused: (p) => {
+    if (!renderer.carFleet) return null;
+    renderer.carFleet.setPaused(p);
+    return renderer.carFleet.paused;
+  },
+  focusCar: (uid, scale = 4.0) => {
+    const c = renderer.carFleet?.cars.find((x) => x.uid === uid)
+      || renderer.carFleet?.cars.find((x) => x.model === uid)
+      || renderer.carFleet?.cars.find((x) => x.key === uid);
+    if (!c) return null;
+    camera.flyTo([c.x, c.y], scale);
+    return { uid: c.uid, model: c.model, x: +c.x.toFixed(1), y: +c.y.toFixed(1), lane: c.lane.roadName };
+  },
   snapshot: () => ({
     view: camera.view, scale: camera.scale, center: { ...camera.center },
     mode: renderer.mode, stats: { ...renderer.stats },
@@ -360,6 +406,7 @@ window.__lab = {
     visibleActors: renderer.stats.actors,
     fps: +fps.toFixed(1),
     boats: renderer.boatFleet ? renderer.boatFleet.report() : null,
+    cars: renderer.carFleet ? renderer.carFleet.report() : null,
     landLiftM: renderer.scene.stats.landLiftM,
     roads: (renderer.scene.roads || []).map((r) => ({
       id: r.id, name: r.name, lengthM: +r.lengthM.toFixed(1),

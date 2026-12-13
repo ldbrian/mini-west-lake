@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 40" width="46" height="40">
+<!-- car_suv_black_01 · SUV·黑 · v1 · heading 90° (0=北,顺时针) · 锚点 (23.4, 14.5) 车辆中心地面 · 8 px/m · K 0.8 -->
+<g id="shadow">
+<path fill="#1E2A2A" opacity="0.28" d="M3.0 24.9 L43.0 24.9 L43.0 7.3 L3.0 7.3 Z"/>
+</g><g id="boat">
+<path fill="#141517" stroke="#141517" stroke-width="0.35" stroke-linejoin="round" d="M32.8 8.0 L38.8 8.0 L38.8 3.2 L32.8 3.2 Z"/>
+<path fill="#141517" stroke="#141517" stroke-width="0.35" stroke-linejoin="round" d="M8.4 8.0 L14.4 8.0 L14.4 3.2 L8.4 3.2 Z"/>
+<path fill="#515457" stroke="#515457" stroke-width="0.35" stroke-linejoin="round" d="M34.4 6.8 L37.2 6.8 L37.2 4.6 L34.4 4.6 Z"/>
+<path fill="#515457" stroke="#515457" stroke-width="0.35" stroke-linejoin="round" d="M10.0 6.8 L12.8 6.8 L12.8 4.6 L10.0 4.6 Z"/>
+<path fill="#969CA2" stroke="#969CA2" stroke-width="0.35" stroke-linejoin="round" d="M34.4 4.6 L37.2 4.6 L37.2 2.5 L34.4 2.5 Z"/>
+<path fill="#969CA2" stroke="#969CA2" stroke-width="0.35" stroke-linejoin="round" d="M10.0 4.6 L12.8 4.6 L12.8 2.5 L10.0 2.5 Z"/>
+<path fill="#25282A" stroke="#25282A" stroke-width="0.35" stroke-linejoin="round" d="M32.8 3.2 L38.8 3.2 L38.8 1.3 L32.8 1.3 Z"/>
+<path fill="#25282A" stroke="#25282A" stroke-width="0.35" stroke-linejoin="round" d="M8.4 3.2 L14.4 3.2 L14.4 1.3 L8.4 1.3 Z"/>
+<path fill="#EEE8CD" stroke="#EEE8CD" stroke-width="0.35" stroke-linejoin="round" d="M42.4 5.4 L42.8 5.4 L42.8 1.9 L42.4 1.9 Z"/>
+<path fill="#C32E29" stroke="#C32E29" stroke-width="0.35" stroke-linejoin="round" d="M4.0 5.4 L4.4 5.4 L4.4 1.9 L4.0 1.9 Z"/>
+<path fill="#383B3E" stroke="#383B3E" stroke-width="0.35" stroke-linejoin="round" d="M4.0 19.3 L42.8 19.3 L42.8 4.4 L4.0 4.4 Z"/>
+<path fill="#807D6E" stroke="#807D6E" stroke-width="0.35" stroke-linejoin="round" d="M42.4 6.3 L42.8 6.3 L42.8 5.4 L42.4 5.4 Z"/>
+<path fill="#691916" stroke="#691916" stroke-width="0.35" stroke-linejoin="round" d="M4.0 6.3 L4.4 6.3 L4.4 5.4 L4.0 5.4 Z"/>
+<path fill="#1B1D20" stroke="#1B1D20" stroke-width="0.35" stroke-linejoin="round" d="M17.9 2.4 L18.9 2.4 L18.9 -2.0 L17.9 -2.0 Z"/>
+<path fill="#32363B" stroke="#32363B" stroke-width="0.35" stroke-linejoin="round" d="M4.2 15.4 L42.6 15.4 L42.6 0.8 L4.2 0.8 Z"/>
+<path fill="#1E2021" stroke="#1E2021" stroke-width="0.35" stroke-linejoin="round" d="M4.0 20.4 L42.8 20.4 L42.8 19.3 L4.0 19.3 Z"/>
+<path fill="#32363B" stroke="#32363B" stroke-width="0.35" stroke-linejoin="round" d="M17.9 -2.0 L18.9 -2.0 L18.9 -3.0 L17.9 -3.0 Z"/>
+<path fill="#141517" stroke="#141517" stroke-width="0.35" stroke-linejoin="round" d="M32.8 22.9 L38.8 22.9 L38.8 18.1 L32.8 18.1 Z"/>
+<path fill="#141517" stroke="#141517" stroke-width="0.35" stroke-linejoin="round" d="M8.4 22.9 L14.4 22.9 L14.4 18.1 L8.4 18.1 Z"/>
+<path fill="#191B1E" stroke="#191B1E" stroke-width="0.35" stroke-linejoin="round" d="M4.2 20.0 L42.6 20.0 L42.6 18.6 L4.2 18.6 Z"/>
+<path fill="#515457" stroke="#515457" stroke-width="0.35" stroke-linejoin="round" d="M34.4 21.7 L37.2 21.7 L37.2 19.5 L34.4 19.5 Z"/>
+<path fill="#515457" stroke="#515457" stroke-width="0.35" stroke-linejoin="round" d="M10.0 21.7 L12.8 21.7 L12.8 19.5 L10.0 19.5 Z"/>
+<path fill="#969CA2" stroke="#969CA2" stroke-width="0.35" stroke-linejoin="round" d="M34.4 19.5 L37.2 19.5 L37.2 17.4 L34.4 17.4 Z"/>
+<path fill="#969CA2" stroke="#969CA2" stroke-width="0.35" stroke-linejoin="round" d="M10.0 19.5 L12.8 19.5 L12.8 17.4 L10.0 17.4 Z"/>
+<path fill="#1E2021" stroke="#1E2021" stroke-width="0.35" stroke-linejoin="round" d="M7.8 -1.0 L29.0 -1.0 L29.0 -1.4 L7.8 -1.4 Z"/>
+<path fill="#383B3E" stroke="#383B3E" stroke-width="0.35" stroke-linejoin="round" d="M7.8 -1.4 L29.0 -1.4 L29.0 -1.9 L7.8 -1.9 Z"/>
+<path fill="#2C3D49" stroke="#2C3D49" stroke-width="0.35" stroke-linejoin="round" d="M33.4 14.9 L33.4 1.3 L29.8 -2.5 L29.8 9.5 Z"/>
+<path fill="#374B5A" stroke="#374B5A" stroke-width="0.35" stroke-linejoin="round" d="M6.2 1.3 L6.2 14.9 L7.0 9.5 L7.0 -2.5 Z"/>
+<path fill="#EEE8CD" stroke="#EEE8CD" stroke-width="0.35" stroke-linejoin="round" d="M42.4 15.8 L42.8 15.8 L42.8 12.3 L42.4 12.3 Z"/>
+<path fill="#C32E29" stroke="#C32E29" stroke-width="0.35" stroke-linejoin="round" d="M4.0 15.8 L4.4 15.8 L4.4 12.3 L4.0 12.3 Z"/>
+<path fill="#25282A" stroke="#25282A" stroke-width="0.35" stroke-linejoin="round" d="M32.8 18.1 L38.8 18.1 L38.8 16.1 L32.8 16.1 Z"/>
+<path fill="#25282A" stroke="#25282A" stroke-width="0.35" stroke-linejoin="round" d="M8.4 18.1 L14.4 18.1 L14.4 16.1 L8.4 16.1 Z"/>
+<path fill="#1C1E21" stroke="#1C1E21" stroke-width="0.35" stroke-linejoin="round" d="M4.2 18.6 L42.6 18.6 L42.6 15.4 L4.2 15.4 Z"/>
+<path fill="#807D6E" stroke="#807D6E" stroke-width="0.35" stroke-linejoin="round" d="M42.4 16.7 L42.8 16.7 L42.8 15.8 L42.4 15.8 Z"/>
+<path fill="#691916" stroke="#691916" stroke-width="0.35" stroke-linejoin="round" d="M4.0 16.7 L4.4 16.7 L4.4 15.8 L4.0 15.8 Z"/>
+<path fill="#32363B" stroke="#32363B" stroke-width="0.35" stroke-linejoin="round" d="M7.0 9.5 L29.8 9.5 L29.8 -2.5 L7.0 -2.5 Z"/>
+<path fill="#1A2329" stroke="#1A2329" stroke-width="0.35" stroke-linejoin="round" d="M6.2 14.9 L33.4 14.9 L29.8 9.5 L7.0 9.5 Z"/>
+<path fill="#1B1D20" stroke="#1B1D20" stroke-width="0.35" stroke-linejoin="round" d="M17.9 14.8 L18.9 14.8 L18.9 10.3 L17.9 10.3 Z"/>
+<path fill="#1E2021" stroke="#1E2021" stroke-width="0.35" stroke-linejoin="round" d="M7.8 8.6 L29.0 8.6 L29.0 8.2 L7.8 8.2 Z"/>
+<path fill="#383B3E" stroke="#383B3E" stroke-width="0.35" stroke-linejoin="round" d="M7.8 8.2 L29.0 8.2 L29.0 7.7 L7.8 7.7 Z"/>
+<path fill="#32363B" stroke="#32363B" stroke-width="0.35" stroke-linejoin="round" d="M17.9 10.3 L18.9 10.3 L18.9 9.3 L17.9 9.3 Z"/>
+</g>
+</svg>
