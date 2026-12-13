@@ -175,6 +175,23 @@ export const SUDI = Object.freeze({
  *     会甩到西侧 -2130 m，不能直接用于可见道路）
  * 这三条只用于实验页视觉，不改变正式地图数据。
  */
+/**
+ * 桥位：杨公堤跨水段 + 孤山西北连北山街（西泠桥）。
+ * 杨公堤三处来自 OSM way[bridge=yes][name=杨公堤]（2026-12-12），每处双向两条
+ * way 端点几乎重合，合并成一座；端点即桥面落岸的两点，按两点距离定标。
+ * 西泠桥两端取孤山岛西北岸 (-1042,-880) 与北山街 (-1092,-956)，跨水 ~90 m。
+ */
+export const EXTRA_BRIDGES = Object.freeze([
+  { id: 'yanggong-1', name: '杨公堤桥（北）', kind: 'bridge',
+    ends: [[-1709, 68], [-1699, 92]], assetKind: 'bridge', seed: 6101 },
+  { id: 'yanggong-2', name: '杨公堤桥（中）', kind: 'bridge',
+    ends: [[-1655, 262], [-1646, 280]], assetKind: 'bridge', seed: 6107 },
+  { id: 'yanggong-3', name: '杨公堤桥（南）', kind: 'bridge',
+    ends: [[-1074, 1789], [-1061, 1811]], assetKind: 'bridge', seed: 6113 },
+  { id: 'xiling-qiao', name: '西泠桥', kind: 'bridge',
+    ends: [[-1042.5, -879.6], [-1091.7, -955.8]], assetKind: 'bridge', seed: 6121 },
+]);
+
 export const ROADS = Object.freeze([
   {
     id: 'beishan', name: '北山街', width: 16, casing: 22, labelAt: 0.52,

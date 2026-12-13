@@ -14,7 +14,7 @@ import { WATER_OSM } from '../data/geo-water-osm.js';
 import { CAUSEWAY_SHAPES } from '../data/causeway-shapes.js';
 import { SKELETON } from '../data/skeleton.js';
 import { lonlat, smoothPoints } from '../geo.js';
-import { ANCHORS, RELIEF, BAIDI, SUDI, ROADS, LANDMARK_SLOTS, LANDMARKS, PINGHU, HUAGANG, LIULANG } from './config.js';
+import { ANCHORS, RELIEF, BAIDI, SUDI, ROADS, EXTRA_BRIDGES, LANDMARK_SLOTS, LANDMARKS, PINGHU, HUAGANG, LIULANG } from './config.js';
 import { rng, TREE_SPRITES, BUILDING_SPRITES } from './sprites.js';
 
 /**
@@ -1356,6 +1356,24 @@ function buildSudiBuildings(sudi) {
   });
 }
 
+/**
+ * 杨公堤跨水桥 + 西泠桥：和苏堤六桥同一套 bridge actor（两端定标、不旋转）。
+ * 杨公堤是连续机动车道，不能像苏堤那样切断路（会破坏车辆车道），
+ * 所以桥只作 actor 叠在路面上，视觉上读成"路在水渠处变桥"。
+ */
+function buildExtraBridges() {
+  return EXTRA_BRIDGES.map((b) => {
+    const mid = [(b.ends[0][0] + b.ends[1][0]) / 2, (b.ends[0][1] + b.ends[1][1]) / 2];
+    return {
+      id: b.id, name: b.name, sprite: 'bridge', bridge: true, extraBridge: true,
+      assetKind: b.assetKind, x: r1(mid[0]), y: r1(mid[1]),
+      baseLift: 0, noShadow: true, seed: b.seed,
+      bridgeEnds: b.ends.map((p) => [r1(p[0]), r1(p[1])]),
+      spriteDef: { w: 512, h: 256, ax: 256, ay: 236 },
+    };
+  });
+}
+
 function buildBuildings(islands) {
   const list = [];
   const x = islands.find((i) => i.id === 'xiaoyingzhou');
@@ -1527,6 +1545,7 @@ export function buildScene(manifest = null) {
   const buildings = buildBuildings(islands)
     .concat(buildBaidiBuildings(causeways.baidi))
     .concat(buildSudiBuildings(causeways.sudi))
+    .concat(buildExtraBridges())
     .concat(buildLandmarks(placeholders));
   cached = {
     islands, causeway, causeways: causeways.list, northBank, shore, placeholders, buildings, roads,
