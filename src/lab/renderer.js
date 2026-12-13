@@ -99,7 +99,8 @@ export class MiniRenderer {
   _buildDefs() {
     const defs = el('defs');
     defs.innerHTML = `
-      <linearGradient id="ml-land" x1="0" y1="0" x2="0.2" y2="1">
+      <linearGradient id="ml-land" gradientUnits="userSpaceOnUse"
+        x1="-2900" y1="-2400" x2="1500" y2="2400">
         <stop offset="0%" stop-color="#DCE6BE"/>
         <stop offset="55%" stop-color="#CFDCA8"/>
         <stop offset="100%" stop-color="#BFD193"/>
@@ -163,18 +164,36 @@ export class MiniRenderer {
     waterDetail.appendChild(el('rect', { x: -100000, y: -100000, width: 200000,
       height: 200000, fill: 'url(#ml-ripple)', 'clip-path': 'url(#ml-water-clip)' }));
 
+    /*
+     * 岸带只该出现在水面之外。
+     * 旧版岸带外环按「质心径向外扩 260 m」生成：西岸金沙港/茅家埠是深凹湾，
+     * 径向线在凹口两侧翻折，外环整段回到湖面里，evenodd 顶面就把水填成草地
+     * （表现为绿地压在水上、船在草坪上开，小水面还被岸带盖掉一截）。
+     * 现在外环已改星形化（scene.js），再加这道保险：把**全部水面**从岸带
+     * 顶面与裙边裁掉，裁剪框是水面路径取反，几何再翻折也只会画到水外。
+     */
+    const landClip = el('clipPath', {
+      id: 'ml-land-clip', clipPathUnits: 'userSpaceOnUse',
+      x: -20000, y: -20000, width: 40000, height: 40000,
+    });
+    landClip.appendChild(el('path', {
+      d: `M-20000 -20000H20000V20000H-20000Z ${s.waterPath}`, 'clip-rule': 'evenodd',
+    }));
+    this.defs.appendChild(landClip);
+
     // 全湖岸带：外环 + 真实湖岸内环，与堤/岛统一 4.8 m 挤出。
     // 顶面用 evenodd 挖掉湖面；只画朝观察者的裙边，厚度随世界单位缩放。
     if (s.shore) {
       const sh = s.shore;
+      const dry = 'url(#ml-land-clip)';
       ground.appendChild(el('path', { d: sh.shadow, class: 'ml-shadow', 'fill-rule': 'evenodd',
-        fill: PALETTE.shadow, opacity: 0.2, filter: 'url(#ml-blur)' }));
+        fill: PALETTE.shadow, opacity: 0.2, filter: 'url(#ml-blur)', 'clip-path': dry }));
       ground.appendChild(el('path', { d: sh.skirtDark, class: 'ml-skirt',
-        fill: PALETTE.islandSideDark }));
+        fill: PALETTE.islandSideDark, 'clip-path': dry }));
       ground.appendChild(el('path', { d: sh.skirtLight, class: 'ml-skirt',
-        fill: PALETTE.islandSideLight }));
+        fill: PALETTE.islandSideLight, 'clip-path': dry }));
       ground.appendChild(el('path', { d: sh.top, class: 'ml-shore-top', 'fill-rule': 'evenodd',
-        fill: 'url(#ml-island-top)', stroke: 'none' }));
+        fill: 'url(#ml-land)', stroke: 'none', 'clip-path': dry }));
       ground.appendChild(el('path', { d: s.waterPath, class: 'ml-bank-edge',
         fill: 'none', stroke: PALETTE.sand, 'stroke-width': 1.6 }));
     }

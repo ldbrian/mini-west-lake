@@ -697,12 +697,36 @@ function sampleRing(ring, step) {
 function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
   const inner = smoothPoints(waterRing, true, 0.35, 4);
   const c = centroid(inner);
-  const outer = inner.map((p) => {
-    const dx = p[0] - c[0]; const dy = p[1] - c[1];
-    const len = Math.hypot(dx, dy) || 1;
-    const d = 260;
-    return [p[0] + (dx / len) * d, p[1] + (dy / len) * d];
-  });
+  /*
+   * 台地外缘不能直接「质心径向外扩」：西岸金沙港/茅家埠是深凹湾，
+   * 径向线在凹口两侧翻折，外环会整段穿回湖面——evenodd 顶面把水填成草地
+   * （绿地压在水上、船像在草坪上开），水里还会多出一圈假裙边（土墙横在水渠上）。
+   * 改成「按角度取岸线最大半径再外扩」：外环对质心是星形的，永远不会穿过内环。
+   */
+  const outer = (() => {
+    const bins = 720;
+    const d = 24;
+    const maxR = new Array(bins).fill(0);
+    inner.forEach((p) => {
+      const dx = p[0] - c[0]; const dy = p[1] - c[1];
+      const b = Math.floor(((Math.atan2(dy, dx) + Math.PI) / (Math.PI * 2)) * bins) % bins;
+      maxR[b] = Math.max(maxR[b], Math.hypot(dx, dy));
+    });
+    // 空箱（这一束射线没落到岸点）先借左右邻居，再做 1-2-1 平滑去掉台阶
+    for (let i = 0; i < bins; i += 1) {
+      if (!maxR[i]) {
+        let k = 1;
+        while (k < bins && !maxR[(i + k) % bins] && !maxR[(i - k + bins) % bins]) k += 1;
+        maxR[i] = maxR[(i + k) % bins] || maxR[(i - k + bins) % bins] || 0;
+      }
+    }
+    const sm = maxR.map((v, i) =>
+      Math.max(v, (maxR[(i + bins - 1) % bins] + v * 2 + maxR[(i + 1) % bins]) / 4));
+    return sm.map((r, i) => {
+      const a = ((i + 0.5) / bins) * Math.PI * 2 - Math.PI;
+      return [c[0] + Math.cos(a) * (r + d), c[1] + Math.sin(a) * (r + d)];
+    });
+  })();
   const band = extrudeBand(outer, inner, RELIEF.landLift);
   const r = rng(20261212);
   const roads = roadLines;
