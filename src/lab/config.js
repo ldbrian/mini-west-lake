@@ -368,6 +368,14 @@ export const PLACES = Object.freeze([
 export const BOATS = Object.freeze({
   speedMult: 10,
   hideSmallBelowScale: 0.5,
+  // 微缩地物的一致性：树有 20 px 的屏幕下限，船/车原先按真实米数走，
+  // 全湖时 12 m 的中船只 2.4 px，看着像水面噪点。给一个「投影放大」：
+  // 12 m 参照体在屏幕上不足 12 px 就按比例放大（所有船同倍率，相对大小不变），
+  // 最多 3 倍；近景 1.5 倍，比真实略夸张，和 38 m 的树同一套微缩语言。
+  sizeBoost: 1.8,
+  refLen: 12,
+  minPx: 13,
+  boostMax: 3.2,
 });
 
 /**
@@ -377,8 +385,13 @@ export const BOATS = Object.freeze({
  * 30 / 25 / 15 km/h 模拟，再乘这个倍率播放。验收时 __lab.setCarSpeed 可单独调。
  * hideBelowScale：全湖（0.20 px/m）时一辆 4.7 m 私家车只有 0.9 px、
  * 一辆公交也只有 2.4 px，纯粹是噪点，整层隐藏；湖岸档（0.34 起）才显示。
+ * 放大规则同船：以 5 m 参照体算屏幕下限 8 px，最多 4 倍；近景 1.6 倍。
  */
 export const CARS = Object.freeze({
   speedMult: BOATS.speedMult,
   hideBelowScale: 0.28,
+  sizeBoost: 2.4,
+  refLen: 5,
+  minPx: 8.5,
+  boostMax: 4.2,
 });

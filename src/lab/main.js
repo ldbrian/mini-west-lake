@@ -142,8 +142,17 @@ function goPlace(id) {
   placeNodes.forEach((n, i) => n.classList.toggle('active', i === idx));
 }
 
-// 相机一动就同步指针；这里才挂 onChange，保证尺子节点都已就绪
-camera.onChange = () => { renderer.render(); syncZoomUi(); };
+// 相机一动就同步指针。渲染合并到下一帧：拖拽时 pointermove 一帧可能来两次、
+// 滚轮更是连发十几个事件，逐个 render 会把 1800 个节点的改属性做十几遍。
+let renderPending = 0;
+camera.onChange = () => {
+  syncZoomUi();
+  if (renderPending) return;
+  renderPending = requestAnimationFrame(() => {
+    renderPending = 0;
+    renderer.render();
+  });
+};
 syncZoomUi();
 
 // ---- 新资产包 V1：异步加载，加载完成前 D 模式自动退回程序化素材 ----

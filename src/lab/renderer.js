@@ -37,6 +37,15 @@ const itemWake = (node, wake) => {
   node.style.setProperty('--wake', Math.max(0, Math.min(1, wake)).toFixed(2));
 };
 
+/**
+ * 动态物投影放大：同一队（船/车）共用一个倍率，所以彼此的相对大小永远是准的。
+ * 屏幕不足 minPx 就按比例补到 minPx，补到 boostMax 为止；近景收敛回 sizeBoost。
+ */
+const dynBoost = (conf, scale) => Math.min(
+  conf.boostMax,
+  Math.max(conf.sizeBoost, conf.minPx / (conf.refLen * Math.max(0.02, scale))),
+);
+
 
 /** 程序化树 kind → v1 资产家族 */
 const FAMILY_BY_KIND = {
@@ -69,15 +78,21 @@ export class MiniRenderer {
     svg.appendChild(this.layers.skeleton);
     this.boatFleet = null;
     this.boatItems = [];
+    this._boatBoost = 1;
     this.carFleet = null;
     this.carItems = [];
+    this._carBoost = 1;
     this.staticVisible = [];
     this._camKey = '';
+    this._layoutScale = null;
     this._statsAt = 0;
     this.stats = {
       actors: 0, domNodes: 0, mode, boats: 0, boatsTotal: 0,
       cars: 0, carsTotal: 0, carsMoving: 0,
     };
+    // 静态物按锚点 y 的先后次序与相机无关（不旋转、不换视角），只排一次；
+    // 之后拖拽/缩放只改可见性和 transform，绝不再 re-append 整层。
+    this._orderStatic();
     this.render();
   }
 
@@ -650,8 +665,10 @@ export class MiniRenderer {
   _rebuildContent() {
     this.actors.forEach((item) => {
       item.node.innerHTML = this._contentFor(item, item.spriteDef);
+      item._tf = undefined;
     });
-    // 内容变了要重算可见性（空节点 ↔ 有内容）
+    // 内容变了要重算可见性与 transform（模式切换可能换掉整套 sprite 尺寸）
+    this._layoutScale = null;
     this._camKey = '';
     this.render();
   }
@@ -712,11 +729,16 @@ export class MiniRenderer {
     this.render();
   }
 
-  /** 素材 8 px/m：整体缩小 1/8，再按锚点把船体中心水线对到世界坐标 */
+  /**
+   * 素材 8 px/m：整体缩小 1/8，再按锚点把船体中心水线对到世界坐标。
+   * ÷8 之上再乘一个投影放大系数（_boatBoost，见 config BOATS）：
+   * 远看保证 12 m 参照体不小于 12 px，近景收敛到 1.5 倍。
+   */
   _boatTransform(item) {
     const art = item.spriteDef;
+    const k = (0.125 * this._boatBoost).toFixed(4);
     return `translate(${item.x.toFixed(2)} ${item.y.toFixed(2)}) `
-      + `scale(0.125) translate(${(-art.ax).toFixed(2)} ${(-art.ay).toFixed(2)})`;
+      + `scale(${k}) translate(${(-art.ax).toFixed(2)} ${(-art.ay).toFixed(2)})`;
   }
 
   /** 动态物（船 + 车）共用一条刷新节拍：一帧最多一次整层重排 */
@@ -750,6 +772,7 @@ export class MiniRenderer {
     const v = cam.viewBox;
     const margin = 260 / cam.scale;
     const hideSmall = cam.scale < BOATS.hideSmallBelowScale;
+    this._boatBoost = dynBoost(BOATS, cam.scale);
     const shown = [];
     this.boatItems.forEach((item) => {
       const b = item.boat;
@@ -770,7 +793,11 @@ export class MiniRenderer {
         item.use.setAttribute('width', art.vb[0]);
         item.use.setAttribute('height', art.vb[1]);
       }
-      item.node.setAttribute('transform', this._boatTransform(item));
+      const tf = this._boatTransform(item);
+      if (tf !== item._tf) {
+        item._tf = tf;
+        item.node.setAttribute('transform', tf);
+      }
       const w = b.wake.toFixed(2);
       if (w !== item.wakeStr) {
         item.wakeStr = w;
@@ -801,11 +828,12 @@ export class MiniRenderer {
     this.stats.boats = shown.length;
   }
 
-  /** 车辆：素材 8 px/m，锚点是车身中心地面，逐图从 cars.json 读 */
+  /** 车辆：素材 8 px/m，锚点是车身中心地面，逐图从 cars.json 读；同样带投影放大 */
   _carTransform(item) {
     const art = item.spriteDef;
+    const k = (0.125 * this._carBoost).toFixed(4);
     return `translate(${item.x.toFixed(2)} ${item.y.toFixed(2)}) `
-      + `scale(0.125) translate(${(-art.ax).toFixed(2)} ${(-art.ay).toFixed(2)})`;
+      + `scale(${k}) translate(${(-art.ax).toFixed(2)} ${(-art.ay).toFixed(2)})`;
   }
 
   /** 每张车图只进 defs 一次；每辆车持有一个 <use> 引用当前航向 */
@@ -848,6 +876,7 @@ export class MiniRenderer {
     const margin = 200 / cam.scale;
     // 全湖时连公交都只有 2 px，整层隐藏；湖岸档起才显示
     const hideAll = cam.scale < CARS.hideBelowScale;
+    this._carBoost = dynBoost(CARS, cam.scale);
     const shown = [];
     let moving = 0;
     this.carItems.forEach((item) => {
@@ -869,7 +898,11 @@ export class MiniRenderer {
         item.use.setAttribute('width', art.vb[0]);
         item.use.setAttribute('height', art.vb[1]);
       }
-      item.node.setAttribute('transform', this._carTransform(item));
+      const tf = this._carTransform(item);
+      if (tf !== item._tf) {
+        item._tf = tf;
+        item.node.setAttribute('transform', tf);
+      }
       if (c.speed > 0.5) moving += 1;
       shown.push(item);
     });
@@ -897,42 +930,76 @@ export class MiniRenderer {
   }
 
   /** 相机变化才重排静态物；船每帧单独插队 */
+  /** 静态物排一次：算锚点 y、排序、按序塞进 actors 层（此后不再动顺序） */
+  _orderStatic() {
+    const items = this.actors.slice();
+    items.forEach((item) => {
+      item._anchorY = item.y - (item.baseLift || 0) + (item.zBias || 0);
+    });
+    items.sort((a, b) => a._anchorY - b._anchorY);
+    const frag = document.createDocumentFragment();
+    items.forEach((it) => {
+      it.node.parentNode?.removeChild(it.node);
+      frag.appendChild(it.node);
+    });
+    this.layers.actors.appendChild(frag);
+    this.staticVisible = items;
+    this._staticOrdered = true;
+  }
+
+  /**
+   * 相机变化时才走：可见性 + transform。
+   * 只写真正变化的属性——D 模式立牌/树的 transform 与相机倍率无关，
+   * 平移时一个属性都不该写；否则 1800 个 setAttribute 每帧 30 ms。
+   */
   _layoutStatic() {
     const cam = this.camera;
     const v = cam.viewBox;
     const margin = 260 / cam.scale;
-    const visible = [];
-    this.actors.forEach((item) => {
+    const inAssetMode = this.mode === 'D';
+    // 平移不改倍率：立牌的 transform 与倍率无关，程序化精灵只在倍率变时才变
+    const sameScale = this._layoutScale === cam.scale;
+    let count = 0;
+    const items = this.staticVisible;
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
       const offscreen = item.x < v.minX - margin || item.x > v.maxX + margin ||
         item.y < v.minY - margin || item.y > v.maxY + margin;
-      if (offscreen) {
-        item.node.style.display = 'none';
-        if (item.shadowNode) item.shadowNode.style.display = 'none';
-        return;
-      }
       // 只有 D 才出现的资产（湖石）在 C 模式里是空节点，别计入可见立体物
-      if (!item.node.firstChild) {
-        item.node.style.display = 'none';
-        if (item.shadowNode) item.shadowNode.style.display = 'none';
-        return;
+      const disp = (offscreen || !item.node.firstChild) ? 'none' : '';
+      if (item._disp !== disp) {
+        item._disp = disp;
+        item.node.style.display = disp;
       }
-      item.node.style.display = '';
-      item.node.setAttribute('transform', spriteTransform(item, cam.scale));
       if (item.shadowNode) {
-        const inAssetMode = this.mode === 'D';
-        item.shadowNode.style.display = inAssetMode ? '' : 'none';
-        if (inAssetMode) {
-          item.shadowNode.setAttribute('transform',
-            `translate(${r1(item.x)} ${r1(item.y - (item.baseLift || 0))})`);
+        const sd = (disp === 'none' || !inAssetMode) ? 'none' : '';
+        if (item._shDisp !== sd) {
+          item._shDisp = sd;
+          item.shadowNode.style.display = sd;
+        }
+        if (sd === '') {
+          const stf = `translate(${r1(item.x)} ${r1(item.y - (item.baseLift || 0))})`;
+          if (stf !== item._shTf) {
+            item._shTf = stf;
+            item.shadowNode.setAttribute('transform', stf);
+          }
         }
       }
-      item._anchorY = item.y - (item.baseLift || 0) + (item.zBias || 0);
-      visible.push(item);
-    });
-    visible.sort((a, b) => a._anchorY - b._anchorY);
-    visible.forEach((it) => this.layers.actors.appendChild(it.node));
-    this.staticVisible = visible;
-    this.stats.actors = visible.length;
+      if (disp === 'none') continue;
+      // 立牌/桥的 k 只由世界尺寸决定，和相机倍率无关 → 缩放动画时不重算；
+      // 但第一次必须算（否则节点留在默认位置/比例，会出现巨型建筑）
+      const scaleFree = !!(item.bridgeK || (item.assetActive && item.assetWorldH));
+      if (item._tf === undefined || (!sameScale && !scaleFree)) {
+        const tf = spriteTransform(item, cam.scale);
+        if (tf !== item._tf) {
+          item._tf = tf;
+          item.node.setAttribute('transform', tf);
+        }
+      }
+      count += 1;
+    }
+    this._layoutScale = cam.scale;
+    this.stats.actors = count;
   }
 
   /** 每帧：viewBox + 固定屏幕线宽 + 立体物按 y 重排 + 标签定位 */
@@ -959,9 +1026,13 @@ export class MiniRenderer {
     this._syncCars();
 
     const now = performance.now();
-    if (now - this._statsAt > 500) {
+    // 调试面板才统计 DOM：2.4 万节点 querySelectorAll('*') 一次十几毫秒，
+    // 出图/日常浏览时这个数没人看，白花。
+    if (now - this._statsAt > 1200) {
       this._statsAt = now;
-      this.stats.domNodes = this.svg.querySelectorAll('*').length;
+      if (document.body.classList.contains('is-dev')) {
+        this.stats.domNodes = this.svg.querySelectorAll('*').length;
+      }
     }
   }
 
