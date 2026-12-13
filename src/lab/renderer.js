@@ -1104,7 +1104,7 @@ export class MiniRenderer {
         });
       }
       // 三条环湖道路的标签跟着道路中线走，并沿路向旋转
-      (s.roads || []).forEach((rd) => items.push({
+      (s.roads || []).filter((rd) => !rd.noLabel).forEach((rd) => items.push({
         name: rd.name, at: [rd.label.x, rd.label.y], angle: rd.label.angle,
       }));
       items.forEach((it) => {

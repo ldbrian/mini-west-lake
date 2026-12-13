@@ -445,7 +445,9 @@ export function createCarFleet(carAssets, scene, opts = {}) {
   const seed = opts.seed || 20261214;
   const r = rng(seed);
   const speedMult = opts.speedMult ?? 10;
-  const roads = (scene.roads || []).filter((rd) => !opts.roadIds || opts.roadIds.includes(rd.id));
+  // noCars：孤山路连接段这种死胡同不进行车道（车开进去就出不来）
+  const roads = (scene.roads || []).filter((rd) => !rd.noCars
+    && (!opts.roadIds || opts.roadIds.includes(rd.id)));
   if (!roads.length) throw new Error('没有可通车道路');
   const graph = buildRoadGraph(roads, { laneOffset: LANE_OFFSET });
   const lanes = graph.lanes;

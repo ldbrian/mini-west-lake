@@ -277,7 +277,10 @@ function buildRoads(waterRing) {
       pts = smoothPoints(pts, false, 0.5, 4);
     }
     if (!calibrated) {
-      if (spec.levee) {
+      if (spec.raw) {
+        // raw：按给定折线原样走（孤山路连接段贴岸，修正会把它推离水边、与桥脱开）
+        pts = resamplePolyline(pts, 16);
+      } else if (spec.levee) {
         // 堤路（杨公堤）：OSM 中心线就在堤中间，两侧都是水。
         // 净空会把整条路推到一侧岸上，所以只做重采样，不做推离。
         pts = resamplePolyline(pts, 16);
@@ -309,6 +312,8 @@ function buildRoads(waterRing) {
       id: spec.id, name: spec.name, pts,
       path: pathOf(pts, false),
       width: spec.width, casing: spec.casing, levee: !!spec.levee,
+      // noCars：这条路不进车辆路网（孤山路连接段是死胡同）；noLabel：不画道路名
+      noCars: !!spec.noCars, noLabel: !!spec.noLabel,
       lengthM: total, calibrated, waterHits,
       label: {
         x: r1(lp.p[0] + (ox / ol) * 16),
@@ -1360,16 +1365,31 @@ function buildSudiBuildings(sudi) {
  * 杨公堤跨水桥 + 西泠桥：和苏堤六桥同一套 bridge actor（两端定标、不旋转）。
  * 杨公堤是连续机动车道，不能像苏堤那样切断路（会破坏车辆车道），
  * 所以桥只作 actor 叠在路面上，视觉上读成"路在水渠处变桥"。
+ *
+ * 排序锚点（zBias）按桥上/桥下谁该在上层分两种：
+ *   - 杨公堤三桥 rise=0，桥面全平压在路面上，车直接在路面坐标上开过去，
+ *     所以桥必须画在车之下 → 锚点压到桥的北端再往北 10 m。
+ *   - 西泠桥是驼峰拱桥，桥下 41 m 宽的水道照常通航，
+ *     船从桥洞里钻出来时要被桥身盖住 → 锚点抬到桥的南端再往南 10 m。
+ * 素材尺寸用 EXTRA_BRIDGES 里的 dims（与 assets.json 一致），D 模式实际
+ * 取源仍走 renderer._bridgePlanFor 的两端定标。
  */
 function buildExtraBridges() {
   return EXTRA_BRIDGES.map((b) => {
     const mid = [(b.ends[0][0] + b.ends[1][0]) / 2, (b.ends[0][1] + b.ends[1][1]) / 2];
+    const minY = Math.min(b.ends[0][1], b.ends[1][1]);
+    const maxY = Math.max(b.ends[0][1], b.ends[1][1]);
+    // overWater：桥下通航（船在桥之下）；否则桥面通车（车在桥之上）
+    const overWater = !!b.overWater;
+    const anchorY = overWater ? maxY + 10 : minY - 10;
     return {
       id: b.id, name: b.name, sprite: 'bridge', bridge: true, extraBridge: true,
       assetKind: b.assetKind, x: r1(mid[0]), y: r1(mid[1]),
       baseLift: 0, noShadow: true, seed: b.seed,
+      overWater,
+      zBias: r1(anchorY - mid[1]),
       bridgeEnds: b.ends.map((p) => [r1(p[0]), r1(p[1])]),
-      spriteDef: { w: 512, h: 256, ax: 256, ay: 236 },
+      spriteDef: { ...b.dims },
     };
   });
 }

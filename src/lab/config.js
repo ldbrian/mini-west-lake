@@ -177,19 +177,31 @@ export const SUDI = Object.freeze({
  */
 /**
  * 桥位：杨公堤跨水段 + 孤山西北连北山街（西泠桥）。
- * 杨公堤三处来自 OSM way[bridge=yes][name=杨公堤]（2026-12-12），每处双向两条
- * way 端点几乎重合，合并成一座；端点即桥面落岸的两点，按两点距离定标。
- * 西泠桥两端取孤山岛西北岸 (-1042,-880) 与北山街 (-1092,-956)，跨水 ~90 m。
+ *
+ * 端点不是手填的，都是按几何推出来的（`.tmp/bridge-final-params.mjs`）：
+ *   杨公堤三桥：沿杨公堤路面切向取一段，中心对到水渠中心，
+ *               跨度 = 水渠宽 + 两岸各 6 m 桥台；两端都在陆地上。
+ *   西泠桥：    OSM 孤山路 way 4326973 末端 ↔ way 28538249 起端的缺口
+ *               （跨 47.4 m、方位 137.15°、轴上水面 41.5 m），南端落在孤山岛环内。
+ *
+ * 素材按各自方位角用 gen/bridge5.py 单独生成（v5），所以这里的方位必须与
+ * 素材 bearing 一致——渲染器不旋转，只按「世界两端距离 / 素材 ends 距离」定标。
+ * 杨公堤三桥 rise=0（桥面全平），车直接在路面坐标上开过桥面；
+ * 西泠桥 rise=22 px 的驼峰是真实西泠桥的形制。
  */
 export const EXTRA_BRIDGES = Object.freeze([
   { id: 'yanggong-1', name: '杨公堤桥（北）', kind: 'bridge',
-    ends: [[-1709, 68], [-1699, 92]], assetKind: 'bridge', seed: 6101 },
+    ends: [[-1704.8, 78.7], [-1697.4, 104.4]], assetKind: 'ygNorth', seed: 6101,
+    dims: { w: 233, h: 266, ax: 116.1, ay: 147.8 } },
   { id: 'yanggong-2', name: '杨公堤桥（中）', kind: 'bridge',
-    ends: [[-1655, 262], [-1646, 280]], assetKind: 'bridge', seed: 6107 },
+    ends: [[-1653.2, 254], [-1646.3, 278.9]], assetKind: 'ygMid', seed: 6107,
+    dims: { w: 230, h: 258, ax: 114.6, ay: 143.9 } },
   { id: 'yanggong-3', name: '杨公堤桥（南）', kind: 'bridge',
-    ends: [[-1074, 1789], [-1061, 1811]], assetKind: 'bridge', seed: 6113 },
-  { id: 'xiling-qiao', name: '西泠桥', kind: 'bridge',
-    ends: [[-1042.5, -879.6], [-1091.7, -955.8]], assetKind: 'bridge', seed: 6121 },
+    ends: [[-1068.9, 1796.2], [-1057.5, 1814.4]], assetKind: 'ygSouth', seed: 6113,
+    dims: { w: 241, h: 258, ax: 120.3, ay: 143.9 } },
+  { id: 'xiling-qiao', name: '西泠桥', kind: 'bridge', overWater: true,
+    ends: [[-1078.9, -907.3], [-1046.6, -872.6]], assetKind: 'xilingqiao', seed: 6121,
+    dims: { w: 300, h: 350, ax: 149.7, ay: 197.3 } },
 ]);
 
 export const ROADS = Object.freeze([
@@ -212,6 +224,15 @@ export const ROADS = Object.freeze([
     id: 'hubin', name: '湖滨路', width: 12, casing: 17, labelAt: 0.5,
     // OSM 湖滨步行街：贴水一侧，北接北山街东端、南接南山路一公园
     points: ROADS_OSM['湖滨路'],
+  },
+  {
+    // 孤山路连接段：北山街 ↔ 西泠桥北端（OSM way 4326973 的 3 个点）。
+    // 只为把西泠桥接回北山街，不是机动车道：noCars 让车不进这条死胡同，
+    // noLabel 不出道路名，raw 跳过贴岸修正——这条线本来就贴着水边，
+    // nudgeOutOfWater / clearShoreEdge 会把它推离岸、与桥脱开。
+    id: 'gushan-link', name: '孤山路', width: 10, casing: 14, labelAt: 0.5,
+    points: [[-1112.2, -943.2], [-1092.2, -921.9], [-1078.9, -907.3]],
+    raw: true, noCars: true, noLabel: true,
   },
 ]);
 

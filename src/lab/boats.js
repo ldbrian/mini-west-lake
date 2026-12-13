@@ -253,6 +253,12 @@ export function buildNavGrid(scene) {
       if (b.worldEnds) fillCapsule(solid, b.worldEnds[0], b.worldEnds[1], 10, nx, ny, minX, minY, CELL, 1);
     });
   });
+  // 杨公堤三桥同理：桥面是平的机动车道，桥 actor 压在车之下，
+  // 船若从桥洞钻过去会被画到桥面上。overWater 的桥（西泠桥）桥下通航，不封。
+  (scene.buildings || []).filter((b) => b.extraBridge && !b.overWater && b.bridgeEnds?.length === 2)
+    .forEach((b) => {
+      fillCapsule(solid, b.bridgeEnds[0], b.bridgeEnds[1], 10, nx, ny, minX, minY, CELL, 1);
+    });
 
   const dist = chamferDistance(solid, nx, ny, CELL);
   return {

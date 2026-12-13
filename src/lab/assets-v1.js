@@ -114,6 +114,11 @@ const SINGLE_FILES = {
   xiling: 'landmark_xiling_huayan_01.svg',
   yuemiao: 'landmark_yuemiao_gate_01.svg',
   fishpond: 'landmark_huagang_fishpond_01.svg',
+  // v5 桥：按真实方位角生成（轴向与所在道路切向一致），见 gen/bridge5.py
+  ygNorth: 'bridge_yanggong_north_01.svg',
+  ygMid: 'bridge_yanggong_mid_01.svg',
+  ygSouth: 'bridge_yanggong_south_01.svg',
+  xilingqiao: 'bridge_xiling_01.svg',
 };
 
 /** assets.json 里的条目名（注册表按它取 scale_ref / anchor / size / ends） */
@@ -143,6 +148,10 @@ const ENTRY_NAMES = {
   xiling: 'landmark_xiling_huayan_01',
   yuemiao: 'landmark_yuemiao_gate_01',
   fishpond: 'landmark_huagang_fishpond_01',
+  ygNorth: 'bridge_yanggong_north_01',
+  ygMid: 'bridge_yanggong_mid_01',
+  ygSouth: 'bridge_yanggong_south_01',
+  xilingqiao: 'bridge_xiling_01',
 };
 
 /** 清单读不到时的兜底，数值与 baidi-d (v4 桥) assets.json 一致 */
@@ -189,6 +198,21 @@ const FALLBACK_META = {
   // 红鱼池不读 scale_ref：按 size_m 的 43 m 长边对素材 rim 外框（134.4 px）定标
   fishpond: { w: 147, h: 113, ax: 73.2, ay: 53.0, scaleRef: null,
     bearing: 0, sizeM: [43, 29], artW: 134.4, artH: 92.3 },
+  // v5 桥：按真实方位角生成（见 gen/bridge5.py），ends 取在桥面高度 z=hd 上。
+  // 杨公堤三桥 rise=0（桥面全平，车直接开在桥面上）；西泠桥 rise=22 驼峰、
+  // hd=40 px（=6 m，K=0.8 投影后 4.8 m，正好等于陆地裙边 landLift）。
+  ygNorth: { w: 233, h: 266, ax: 116.1, ay: 147.8, scaleRef: null,
+    ends: [[91.3, 43.7], [141.0, 216.7]], bearing: 163.95,
+    endWidthPx: 166, deckHeightPx: 22, version: 'v5' },
+  ygMid: { w: 230, h: 258, ax: 114.6, ay: 143.9, scaleRef: null,
+    ends: [[91.5, 43.0], [137.7, 209.7]], bearing: 164.5,
+    endWidthPx: 166, deckHeightPx: 22, version: 'v5' },
+  ygSouth: { w: 241, h: 258, ax: 120.3, ay: 143.9, scaleRef: null,
+    ends: [[81.8, 64.9], [158.8, 187.7]], bearing: 147.93,
+    endWidthPx: 166, deckHeightPx: 22, version: 'v5' },
+  xilingqiao: { w: 300, h: 350, ax: 149.7, ay: 197.3, scaleRef: null,
+    ends: [[41.2, 48.3], [258.1, 282.2]], bearing: 137.15,
+    endWidthPx: 81, deckHeightPx: 40, version: 'v5' },
 };
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
