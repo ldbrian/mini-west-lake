@@ -68,13 +68,14 @@ export class MiniCamera {
     this.onChange(this);
   }
 
-  panBy(dx, dy) {
+  panBy(dx, dy, silent = false) {
     this._stop();
     // 缩放后又平移过，则吸附不再围绕旧的滚轮焦点，保持当前中心
     if (this.gesture) this.gesture.focus = null;
     this.center.x -= dx / this.scale;
     this.center.y -= dy / this.scale;
-    this.onChange(this);
+    // silent：图层缓存期间同步逻辑中心，但不触发重绘（viewBox 仍冻结）
+    if (!silent) this.onChange(this);
   }
 
   /** 松手吸附：只把倍率收到最近的缩放档，中心保持当前画面 */

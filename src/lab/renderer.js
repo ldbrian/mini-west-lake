@@ -84,6 +84,9 @@ export class MiniRenderer {
     this._carBoost = 1;
     this.staticVisible = [];
     this._camKey = '';
+    // 图层缓存：冻结 viewBox 后相机的平移只靠 CSS transform 呈现，
+    // SVG 画布保持上一次光栅化的内容，浏览器整层纹理直接复用。
+    this.viewBoxFreeze = null;
     this._layoutScale = null;
     this._statsAt = 0;
     this.stats = {
@@ -1029,7 +1032,9 @@ export class MiniRenderer {
     // 会让整棵 SVG（含 defs 里一万多个节点）重新做样式解析，帧率直接掉到个位数。
     const camKey = `${v.minX.toFixed(1)},${v.minY.toFixed(1)},`
       + `${v.width.toFixed(1)},${v.height.toFixed(1)}`;
-    const camChanged = camKey !== this._camKey;
+    // 冻结期间不动 viewBox、不重排静态物：画布上已经是光栅化好的纹理，
+    // 相机位移全靠外层 CSS transform。船车仍同步（节点少，重绘代价小）。
+    const camChanged = !this.viewBoxFreeze && camKey !== this._camKey;
     if (camChanged) {
       this._camKey = camKey;
       this.svg.setAttribute('viewBox',

@@ -18,8 +18,14 @@ const svg = document.getElementById('labMap');
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
 
-// 与 lab.css 里 #labMap 的四边冗余一致：拖拽时 CSS transform 平移不会露底
-const OVERSCAN = 120;
+/*
+ * 与 lab.css 里 #labMap 的四边冗余一致。这 500 px 不只是「防露底」，
+ * 更是图层缓存的容量：viewBox 冻结时，画布上已经光栅化的内容覆盖
+ * 视口外 500 px，这段范围内的平移只动 CSS transform，不再重绘 SVG。
+ */
+const OVERSCAN = 500;
+// 累计位移达到冗余的 68% 就回写相机、重锚定一次，留出余量避免露底
+const REANCHOR_AT = OVERSCAN * 0.68;
 function size() {
   const r = app.getBoundingClientRect();
   return { w: (r.width || innerWidth) + OVERSCAN * 2,
@@ -148,6 +154,24 @@ function goPlace(id) {
 // 相机一动就同步指针。渲染合并到下一帧：拖拽时 pointermove 一帧可能来两次、
 // 滚轮更是连发十几个事件，逐个 render 会把 1800 个节点的改属性做十几遍。
 let renderPending = 0;
+
+/*
+ * 图层缓存：冻结 viewBox 后，平移只累计成 CSS transform，浏览器直接复用
+ * 已经光栅化的 SVG 纹理。只有位移接近画布冗余（OVERSCAN）或发生缩放、
+ * 飞行动画时，才把累计位移一次性写回 viewBox、重锚定并重绘一次。
+ */
+let cachePan = { x: 0, y: 0 };
+let cacheSettleTimer = 0;
+function reanchor() {
+  clearTimeout(cacheSettleTimer);
+  renderer.viewBoxFreeze = null;
+  cachePan = { x: 0, y: 0 };
+  svg.style.transform = '';
+  svg.style.willChange = '';
+  renderer.layers.labels.style.visibility = '';
+  // 同一步里清 transform + 写新 viewBox，浏览器不会在中间绘制，画面连续。
+  renderer.render();
+}
 /*
  * 飞到地标 / 吸附倍率这类相机动画：起始画面先定格成合成层纹理，
  * 动画期间只按相机插值做 CSS translate+scale，落位后再真正 render 一次。
@@ -156,6 +180,8 @@ let renderPending = 0;
 let animBase = null;
 camera.onAnimStart = () => {
   if (animBase) return;
+  // 动画前先把缓存的平移写回，避免 CSS transform 两套状态打架
+  if (renderer.viewBoxFreeze) reanchor();
   const v = camera.viewBox;
   animBase = { scale: camera.scale, minX: v.minX, minY: v.minY };
   svg.style.willChange = 'transform';
@@ -238,8 +264,8 @@ let lastBoatAt = performance.now();
 function boatLoop(now) {
   const dt = Math.min(0.05, Math.max(0, (now - lastBoatAt) / 1000));
   lastBoatAt = now;
-  // 手势/动画预览期间整张 SVG 是合成层纹理，不要中途 render 改 viewBox
-  renderer.tickDynamic(dt, !animBase && !wheelPreview && !drag);
+  // 手势/动画/图层缓存期间整张 SVG 是合成层纹理，不要中途 render 改 viewBox
+  renderer.tickDynamic(dt, !animBase && !wheelPreview && !drag && !renderer.viewBoxFreeze);
   requestAnimationFrame(boatLoop);
 }
 requestAnimationFrame(boatLoop);
@@ -269,12 +295,16 @@ const commitWheel = () => {
   svg.style.transform = '';
   svg.style.willChange = '';
   renderer.layers.labels.style.visibility = '';
+  // 缩放前把缓存的平移落回 viewBox：否则冻结的画布配新倍率会错位
+  if (renderer.viewBoxFreeze) reanchor();
   if (Math.abs(Math.log(factor)) > 1e-4) camera.zoomAt(fx, fy, factor);
   camera.snap();
 };
 svg.addEventListener('wheel', (e) => {
   e.preventDefault();
   if (!wheelPreview) {
+    // 缩放从当前真实取景开始：先把平移缓存落回 viewBox
+    if (renderer.viewBoxFreeze) reanchor();
     const rect = svg.getBoundingClientRect();
     wheelPreview = { fx: e.clientX - rect.left, fy: e.clientY - rect.top,
       factor: 1, base: camera.scale, timer: 0 };
@@ -306,6 +336,8 @@ svg.addEventListener('dblclick', (e) => {
 
 svg.addEventListener('pointerdown', (e) => {
   commitWheel();
+  // 新一轮手势接管：取消上一轮遗留的回写，避免拖到一半突然重绘
+  clearTimeout(cacheSettleTimer);
   if (e.pointerType === 'touch') {
     if (!pinch) pinch = new Map();
     pinch.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -318,7 +350,7 @@ svg.addEventListener('pointerdown', (e) => {
   }
   drag = { x: e.clientX, y: e.clientY, moved: 0, tx: 0, ty: 0 };
   // 拖动期间把整张 SVG 提成合成层：只移动纹理，不重绘 1700 个立体物。
-  // 松手时再把位移一次性写回相机（见 endPointer）。
+  // 位移累积在 CSS transform 里，相机同步走 silent（见 endPointer / reanchor）。
   svg.style.willChange = 'transform';
   try { svg.setPointerCapture(e.pointerId); } catch { /* 模拟环境可能不支持捕获 */ }
 });
@@ -337,17 +369,46 @@ svg.addEventListener('pointermove', (e) => {
   drag.moved += Math.abs(dx) + Math.abs(dy);
   if (drag.moved > 3) clearPlaceActive();
   drag.tx += dx; drag.ty += dy;
-  svg.style.transform = `translate3d(${drag.tx}px, ${drag.ty}px, 0)`;
+  // 首次位移先冻结画布：viewBox 停在移动前那一帧，位移全部交给 CSS 纹理。
+  // 若上一次手势留下了缓存，则沿用原锚点继续叠加。
+  if (!renderer.viewBoxFreeze && drag.moved > 3) {
+    renderer.viewBoxFreeze = { ...camera.viewBox };
+  }
+  cachePan.x += dx; cachePan.y += dy;
+  // 相机逻辑中心始终跟着手势走（silent 不触发 render），命中测试/缩放焦点才准
+  camera.panBy(dx, dy, true);
+  // 位移逼近画布冗余边界就回写一次，防止露出画布外的空白
+  if (renderer.viewBoxFreeze && (Math.abs(cachePan.x) > REANCHOR_AT || Math.abs(cachePan.y) > REANCHOR_AT)) {
+    reanchor();
+    // 重锚定后从新画布继续缓存，本次手势余下的位移仍保留在 transform
+    cachePan = { x: 0, y: 0 };
+    renderer.viewBoxFreeze = { ...camera.viewBox };
+    svg.style.transform = 'translate3d(0px, 0px, 0)';
+    svg.style.willChange = 'transform';
+  } else {
+    svg.style.transform = `translate3d(${cachePan.x}px, ${cachePan.y}px, 0)`;
+  }
   drag.x = e.clientX; drag.y = e.clientY;
 });
 function endPointer(e) {
   if (pinch) { pinch.delete(e.pointerId); if (pinch.size < 2 && drag?.pinchDist) { drag = null; camera.snap(); } }
   if (drag && !drag.pinchDist) {
-    const { tx, ty, moved } = drag;
-    svg.style.transform = '';
-    svg.style.willChange = '';
+    const { moved } = drag;
     drag = null;
-    if (moved > 3 && (tx || ty)) camera.panBy(tx, ty);
+    if (!renderer.viewBoxFreeze) {
+      // 没有净位移：恢复干净状态
+      svg.style.transform = '';
+      svg.style.willChange = '';
+    } else {
+      // 缓存生效：保留 transform 与冻结画布，浏览器继续复用纹理，不重绘。
+      // 位移已经逐帧 silent 写进相机中心，这里不能再 panBy。
+      svg.style.willChange = 'transform';
+      if (moved <= 3) { cachePan = { x: 0, y: 0 }; svg.style.transform = ''; }
+      // 停手一小会儿后回写一次：让船车动画恢复（冻结期它们也定格）。
+      // 用定时器错开松手那一帧，用户感觉不到这次重绘。
+      clearTimeout(cacheSettleTimer);
+      cacheSettleTimer = setTimeout(() => { if (renderer.viewBoxFreeze) reanchor(); }, 420);
+    }
   }
 }
 svg.addEventListener('pointerup', endPointer);

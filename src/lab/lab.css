@@ -14,13 +14,14 @@ body { background: #cfe4e3; color: var(--lab-ink); }
 
 .lab-app { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
 /*
- * 画布四周各多铺 120 px：拖拽时用 CSS transform 平移整张 SVG（合成层，
- * 不重绘 1700 个立体物），多出来的画布保证边缘不会露出页面底色。
- * 这 120 px 必须在 main.js 的 OVERSCAN 同步，相机视口按放大后的尺寸算。
+ * 画布四周各多铺 500 px：这是「图层缓存」的容量。拖拽结束时不再把位移
+ * 写回 viewBox（那会让浏览器重绘整张 SVG），而是保留 CSS transform，
+ * 直到累计位移接近 500 px 才回写一次。多铺的画布保证这期间不露底色。
+ * 这 500 px 必须与 main.js 的 OVERSCAN 同步，相机视口按放大后的尺寸算。
  */
 #labMap {
-  position: absolute; left: -120px; top: -120px;
-  width: calc(100% + 240px); height: calc(100% + 240px);
+  position: absolute; left: -500px; top: -500px;
+  width: calc(100% + 1000px); height: calc(100% + 1000px);
   cursor: grab; touch-action: none; user-select: none;
 }
 #labMap:active { cursor: grabbing; }
