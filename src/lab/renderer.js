@@ -770,11 +770,13 @@ export class MiniRenderer {
     if (this.carFleet && !this.carFleet.paused) { this.carFleet.update(dt); moved = true; }
     if (!moved) return null;
     this._dynSync = (this._dynSync || 0) + dt;
-    // 全湖一帧要重绘 1500 多棵树和整片地形（十几毫秒），而车这时只有一两像素，
-    // 4 Hz 足够；湖岸档 11 Hz；一隅以近贴 60 Hz。改成按缩放分档，不再一刀切。
+    // 全湖一帧要重绘 1500 多棵树和整片地形，而车这时只有一两像素，2 Hz 足够；
+    // 湖岸档 7 Hz；一隅以近贴 60 Hz。速度从 ×10 降到 ×3 后每帧位移只有原来的
+    // 1/3，节拍按「跳步不超过旧值」放宽（0.5/0.24/0.09 → 0.6/0.32/0.14），
+    // 重绘次数同步下降，既更顺也更省。
     const s = Math.max(0.05, this.camera.scale);
-    const interval = s < CARS.hideBelowScale ? 0.5
-      : s < 0.45 ? 0.24 : s < 1.1 ? 0.09 : 1 / 60;
+    const interval = s < CARS.hideBelowScale ? 0.6
+      : s < 0.45 ? 0.32 : s < 1.1 ? 0.14 : 1 / 60;
     if (this._dynSync >= interval) {
       this._dynSync = 0;
       if (doRender) this.render();

@@ -361,12 +361,14 @@ export const PLACES = Object.freeze([
 /**
  * 船只参数
  * ------------------------------------------------------------------
- * speedMult 是整场倍率：船速本身用真实值（大 8 / 中 5 / 小 3 km/h），
- * 微缩地图上按 ×10 播放才看得出在走；验收时可用 __lab.setBoatSpeed 调整。
+ * speedMult 是整场倍率：船速本身用真实值（大 8 / 中 5 / 小 3 km/h）。
+ * 早期演示用 ×10，大船跑到 80 km/h、车 300 km/h，近景像赛车；改 ×3 后
+ * 大船 24 km/h、车 90 km/h，仍看得出在走，但每帧位移只有原来的 1/3，
+ * 停靠占比也更自然。验收时可用 __lab.setBoatSpeed 调整。
  * hideSmallBelowScale：全湖/概览视角（< 0.5 px/m）隐藏 10 艘小船，只留大/中船。
  */
 export const BOATS = Object.freeze({
-  speedMult: 10,
+  speedMult: 3,
   hideSmallBelowScale: 0.5,
   // 微缩地物的一致性：树有 20 px 的屏幕下限，船/车原先按真实米数走，
   // 全湖时 12 m 的中船只 2.4 px，看着像水面噪点。给一个「投影放大」：
@@ -381,8 +383,9 @@ export const BOATS = Object.freeze({
 /**
  * 车辆参数
  * ------------------------------------------------------------------
- * speedMult 默认与船共用一个演示倍率（BOATS.speedMult）：车按真实车速
- * 30 / 25 / 15 km/h 模拟，再乘这个倍率播放。验收时 __lab.setCarSpeed 可单独调。
+ * speedMult 默认与船共用演示倍率（BOATS.speedMult）：车按真实车速
+ * 30 / 25 / 15 km/h 模拟，再乘倍率播放——×3 时私家车 90 km/h、公交 75、
+ * 观光车 45，慢逛的节奏。验收时 __lab.setCarSpeed 可单独调。
  * hideBelowScale：全湖（0.20 px/m）时一辆 4.7 m 私家车只有 0.9 px、
  * 一辆公交也只有 2.4 px，纯粹是噪点，整层隐藏；湖岸档（0.34 起）才显示。
  * 放大规则同船：以 5 m 参照体算屏幕下限 8 px，最多 4 倍；近景 1.6 倍。
