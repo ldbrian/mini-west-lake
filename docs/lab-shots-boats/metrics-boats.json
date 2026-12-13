@@ -1,0 +1,478 @@
+{
+  "url": "lab.html?view=0&mode=D",
+  "assetsOk": true,
+  "boatsOk": true,
+  "counts": {
+    "large": 1,
+    "medium": 3,
+    "small": 10
+  },
+  "total": 14,
+  "speedMult": 10,
+  "grid": {
+    "cell": 8,
+    "nx": 395,
+    "ny": 453,
+    "minX": -1885,
+    "minY": -1934
+  },
+  "components": {
+    "large": 0,
+    "medium": 0,
+    "smallOuter": 0,
+    "smallWest": 2,
+    "sizes8": [
+      71539,
+      3,
+      12942,
+      2,
+      1,
+      1,
+      1,
+      10,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "sizes15": [
+      68820,
+      11602,
+      1,
+      4,
+      1,
+      1,
+      7,
+      8,
+      1,
+      21
+    ],
+    "sizes30": [
+      61072,
+      4036,
+      1,
+      547,
+      6,
+      1,
+      1,
+      6,
+      9536,
+      1,
+      13
+    ]
+  },
+  "checks": {
+    "outside": [],
+    "clearance": [],
+    "pairs": [],
+    "art": [
+      {
+        "uid": "boat-large-0",
+        "heading": -128.29016319224309,
+        "deg": 225,
+        "artDeg": 90
+      },
+      {
+        "uid": "boat-medium-0",
+        "heading": -2.642545294064724,
+        "deg": 0,
+        "artDeg": 90
+      },
+      {
+        "uid": "boat-medium-1",
+        "heading": 177.35745470593528,
+        "deg": 180,
+        "artDeg": 90
+      },
+      {
+        "uid": "boat-medium-2",
+        "heading": 180,
+        "deg": 180,
+        "artDeg": 90
+      }
+    ]
+  },
+  "samples": {
+    "maxTurnDegPerSec": 30,
+    "maxFrameDeg": 1.5,
+    "artSwitches": {
+      "boat-medium-0": 2,
+      "boat-small-4": 1,
+      "boat-large-0": 1
+    },
+    "wakeBad": []
+  },
+  "fullLake": {
+    "scale": 0.34,
+    "boatsShown": 4,
+    "boatsTotal": 14,
+    "smallDisplay": [
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none"
+    ],
+    "domNodes": 19189,
+    "actors": 1577,
+    "fps": 39.3
+  },
+  "baidi": {
+    "scale": 0.85,
+    "boatsShown": 3,
+    "domNodes": 19605,
+    "fps": 60.4
+  },
+  "closeups": [
+    {
+      "key": "large",
+      "before": {
+        "uid": "boat-large-0",
+        "x": 801.3677238293408,
+        "y": -157.52872276699478,
+        "headingDeg": -128.3386983602298,
+        "artDeg": 225,
+        "phase": "move"
+      },
+      "after": {
+        "x": 793.2348071890739,
+        "y": -151.09680829985564,
+        "headingDeg": -128.3,
+        "artDeg": 225,
+        "wake": 1,
+        "phase": "move",
+        "scale": 5
+      }
+    },
+    {
+      "key": "medium",
+      "before": {
+        "uid": "boat-medium-0",
+        "x": -498.72829353607295,
+        "y": 760.1133756224286,
+        "headingDeg": -48.10438338539573,
+        "artDeg": 315,
+        "phase": "move"
+      },
+      "after": {
+        "x": -514.6037250936167,
+        "y": 745.8713577117487,
+        "headingDeg": -48.1,
+        "artDeg": 315,
+        "wake": 0.8989351624341244,
+        "phase": "move",
+        "scale": 5
+      }
+    },
+    {
+      "key": "small",
+      "before": {
+        "uid": "boat-small-0",
+        "x": -814.0484618521349,
+        "y": -370.64343974003583,
+        "headingDeg": 109.39857031838324,
+        "artDeg": 90,
+        "phase": "move"
+      },
+      "after": {
+        "x": -801.4720492394013,
+        "y": -366.2149384617148,
+        "headingDeg": 109.4,
+        "artDeg": 90,
+        "wake": 1,
+        "phase": "move",
+        "scale": 5
+      }
+    }
+  ],
+  "inspect": [
+    {
+      "key": "large",
+      "uid": "boat-large-0",
+      "artDeg": 225,
+      "headingDeg": -128.3,
+      "wake": 1,
+      "phase": "move",
+      "scale": 7,
+      "boatPx": 196
+    },
+    {
+      "key": "medium",
+      "uid": "boat-medium-0",
+      "artDeg": 315,
+      "headingDeg": -45,
+      "wake": 0.39159080624167036,
+      "phase": "move",
+      "scale": 17,
+      "boatPx": 204
+    },
+    {
+      "key": "small",
+      "uid": "boat-small-0",
+      "artDeg": 90,
+      "headingDeg": 109.4,
+      "wake": 1,
+      "phase": "move",
+      "scale": 33,
+      "boatPx": 198
+    }
+  ],
+  "parked": {
+    "uid": "boat-medium-2",
+    "key": "medium",
+    "phase": "dock",
+    "wake": 0,
+    "x": -474.1994862851316,
+    "y": -199.51848173639323,
+    "css": {
+      "wakeVar": "0.00",
+      "artDeg": 90,
+      "opacity": null
+    }
+  },
+  "sortCheck": {
+    "checked": 1581,
+    "boatsInQueue": 4,
+    "outOfOrder": 0,
+    "badPairs": []
+  },
+  "offscreen": {
+    "shown": 0,
+    "uids": []
+  },
+  "boats": [
+    {
+      "uid": "boat-large-0",
+      "type": "large",
+      "x": 478.6,
+      "y": 97.7,
+      "heading": -128.3,
+      "artDeg": 225,
+      "phase": "move",
+      "speedKmh": 80,
+      "realSpeedKmh": 8,
+      "wake": 1,
+      "routeLen": 4,
+      "routeIdx": 2,
+      "clearance": 30,
+      "len": 28
+    },
+    {
+      "uid": "boat-medium-0",
+      "type": "medium",
+      "x": -606.9,
+      "y": 592.4,
+      "heading": 6.1,
+      "artDeg": 0,
+      "phase": "move",
+      "speedKmh": 50,
+      "realSpeedKmh": 5,
+      "wake": 1,
+      "routeLen": 5,
+      "routeIdx": 4,
+      "clearance": 15,
+      "len": 12
+    },
+    {
+      "uid": "boat-medium-1",
+      "type": "medium",
+      "x": -776.1,
+      "y": -208.8,
+      "heading": -82,
+      "artDeg": 270,
+      "phase": "move",
+      "speedKmh": 40.65,
+      "realSpeedKmh": 4.06,
+      "wake": 0.81,
+      "routeLen": 3,
+      "routeIdx": 2,
+      "clearance": 15,
+      "len": 12
+    },
+    {
+      "uid": "boat-medium-2",
+      "type": "medium",
+      "x": -474.2,
+      "y": -199.5,
+      "heading": 95,
+      "artDeg": 90,
+      "phase": "dock",
+      "speedKmh": 0,
+      "realSpeedKmh": 0,
+      "wake": 0,
+      "routeLen": 3,
+      "routeIdx": 3,
+      "clearance": 15,
+      "len": 12
+    },
+    {
+      "uid": "boat-small-0",
+      "type": "small",
+      "x": -708.8,
+      "y": -326.5,
+      "heading": 117.1,
+      "artDeg": 135,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 5,
+      "routeIdx": 3,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-1",
+      "type": "small",
+      "x": -6.3,
+      "y": -1250.3,
+      "heading": -150.8,
+      "artDeg": 225,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 3,
+      "routeIdx": 2,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-2",
+      "type": "small",
+      "x": 691.5,
+      "y": -871,
+      "heading": -80.3,
+      "artDeg": 270,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 3,
+      "routeIdx": 2,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-3",
+      "type": "small",
+      "x": 478.1,
+      "y": -807.6,
+      "heading": -30.1,
+      "artDeg": 315,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 3,
+      "routeIdx": 2,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-4",
+      "type": "small",
+      "x": -607,
+      "y": -270.6,
+      "heading": 62,
+      "artDeg": 45,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 4,
+      "routeIdx": 2,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-5",
+      "type": "small",
+      "x": -899.8,
+      "y": 57.7,
+      "heading": 70.7,
+      "artDeg": 90,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 3,
+      "routeIdx": 2,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-6",
+      "type": "small",
+      "x": -1638.8,
+      "y": -753.2,
+      "heading": 98.3,
+      "artDeg": 90,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 11,
+      "routeIdx": 5,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-7",
+      "type": "small",
+      "x": -1394.5,
+      "y": -574.9,
+      "heading": 163.1,
+      "artDeg": 180,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 6,
+      "routeIdx": 2,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-8",
+      "type": "small",
+      "x": -1281.9,
+      "y": 376.2,
+      "heading": 130.9,
+      "artDeg": 135,
+      "phase": "move",
+      "speedKmh": 28.91,
+      "realSpeedKmh": 2.89,
+      "wake": 0.96,
+      "routeLen": 7,
+      "routeIdx": 3,
+      "clearance": 8,
+      "len": 6
+    },
+    {
+      "uid": "boat-small-9",
+      "type": "small",
+      "x": -1252.7,
+      "y": 426.6,
+      "heading": 152.3,
+      "artDeg": 135,
+      "phase": "move",
+      "speedKmh": 30,
+      "realSpeedKmh": 3,
+      "wake": 1,
+      "routeLen": 5,
+      "routeIdx": 2,
+      "clearance": 8,
+      "len": 6
+    }
+  ],
+  "errors": []
+}

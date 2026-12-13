@@ -1,0 +1,329 @@
+[
+ {
+  "name": "boat_small_01",
+  "category": "点缀/船",
+  "cn": "手划船",
+  "version": 2,
+  "size_m": [
+   6,
+   1.6
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "speed_hint": "约 3 km/h",
+  "headings": {
+   "0": {
+    "file": "boat_small_01_h000.svg",
+    "viewBox": [
+     29,
+     87
+    ],
+    "anchor": [
+     13.9,
+     25.5
+    ]
+   },
+   "45": {
+    "file": "boat_small_01_h045.svg",
+    "viewBox": [
+     64,
+     74
+    ],
+    "anchor": [
+     42.9,
+     18.5
+    ]
+   },
+   "90": {
+    "file": "boat_small_01_h090.svg",
+    "viewBox": [
+     77,
+     37
+    ],
+    "anchor": [
+     48.6,
+     10.0
+    ]
+   },
+   "135": {
+    "file": "boat_small_01_h135.svg",
+    "viewBox": [
+     64,
+     70
+    ],
+    "anchor": [
+     42.9,
+     36.9
+    ]
+   },
+   "180": {
+    "file": "boat_small_01_h180.svg",
+    "viewBox": [
+     29,
+     83
+    ],
+    "anchor": [
+     14.6,
+     42.6
+    ]
+   },
+   "225": {
+    "file": "boat_small_01_h225.svg",
+    "viewBox": [
+     64,
+     70
+    ],
+    "anchor": [
+     20.8,
+     36.9
+    ]
+   },
+   "270": {
+    "file": "boat_small_01_h270.svg",
+    "viewBox": [
+     77,
+     41
+    ],
+    "anchor": [
+     28.2,
+     15.0
+    ]
+   },
+   "315": {
+    "file": "boat_small_01_h315.svg",
+    "viewBox": [
+     64,
+     74
+    ],
+    "anchor": [
+     20.8,
+     18.5
+    ]
+   }
+  },
+  "layers": {
+   "wake": "尾迹与吃水阴影，停船时隐藏或淡出",
+   "boat": "船体"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型按通用知识概括，未对照照片"
+ },
+ {
+  "name": "boat_medium_01",
+  "category": "点缀/船",
+  "cn": "摇橹小画舫",
+  "version": 2,
+  "size_m": [
+   12,
+   3
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "speed_hint": "约 5 km/h",
+  "headings": {
+   "0": {
+    "file": "boat_medium_01_h000.svg",
+    "viewBox": [
+     47,
+     159
+    ],
+    "anchor": [
+     23.4,
+     52.4
+    ]
+   },
+   "45": {
+    "file": "boat_medium_01_h045.svg",
+    "viewBox": [
+     121,
+     138
+    ],
+    "anchor": [
+     81.9,
+     43.3
+    ]
+   },
+   "90": {
+    "file": "boat_medium_01_h090.svg",
+    "viewBox": [
+     148,
+     65
+    ],
+    "anchor": [
+     94.2,
+     29.5
+    ]
+   },
+   "135": {
+    "file": "boat_medium_01_h135.svg",
+    "viewBox": [
+     121,
+     127
+    ],
+    "anchor": [
+     81.9,
+     75.9
+    ]
+   },
+   "180": {
+    "file": "boat_medium_01_h180.svg",
+    "viewBox": [
+     47,
+     154
+    ],
+    "anchor": [
+     23.4,
+     88.2
+    ]
+   },
+   "225": {
+    "file": "boat_medium_01_h225.svg",
+    "viewBox": [
+     121,
+     127
+    ],
+    "anchor": [
+     38.6,
+     75.9
+    ]
+   },
+   "270": {
+    "file": "boat_medium_01_h270.svg",
+    "viewBox": [
+     148,
+     65
+    ],
+    "anchor": [
+     53.4,
+     29.5
+    ]
+   },
+   "315": {
+    "file": "boat_medium_01_h315.svg",
+    "viewBox": [
+     121,
+     138
+    ],
+    "anchor": [
+     38.6,
+     43.3
+    ]
+   }
+  },
+  "layers": {
+   "wake": "尾迹与吃水阴影，停船时隐藏或淡出",
+   "boat": "船体"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型按通用知识概括，未对照照片"
+ },
+ {
+  "name": "boat_large_01",
+  "category": "点缀/船",
+  "cn": "双层大画舫",
+  "version": 2,
+  "size_m": [
+   28,
+   7
+  ],
+  "draw_px_per_m": 8,
+  "K": 0.8,
+  "speed_hint": "约 8 km/h",
+  "headings": {
+   "0": {
+    "file": "boat_large_01_h000.svg",
+    "viewBox": [
+     102,
+     351
+    ],
+    "anchor": [
+     50.6,
+     122.8
+    ]
+   },
+   "45": {
+    "file": "boat_large_01_h045.svg",
+    "viewBox": [
+     274,
+     299
+    ],
+    "anchor": [
+     187.1,
+     99.1
+    ]
+   },
+   "90": {
+    "file": "boat_large_01_h090.svg",
+    "viewBox": [
+     337,
+     128
+    ],
+    "anchor": [
+     215.8,
+     65.0
+    ]
+   },
+   "135": {
+    "file": "boat_large_01_h135.svg",
+    "viewBox": [
+     274,
+     280
+    ],
+    "anchor": [
+     187.1,
+     181.1
+    ]
+   },
+   "180": {
+    "file": "boat_large_01_h180.svg",
+    "viewBox": [
+     102,
+     343
+    ],
+    "anchor": [
+     50.6,
+     209.8
+    ]
+   },
+   "225": {
+    "file": "boat_large_01_h225.svg",
+    "viewBox": [
+     274,
+     280
+    ],
+    "anchor": [
+     86.2,
+     181.1
+    ]
+   },
+   "270": {
+    "file": "boat_large_01_h270.svg",
+    "viewBox": [
+     337,
+     128
+    ],
+    "anchor": [
+     120.6,
+     65.0
+    ]
+   },
+   "315": {
+    "file": "boat_large_01_h315.svg",
+    "viewBox": [
+     274,
+     299
+    ],
+    "anchor": [
+     86.2,
+     99.1
+    ]
+   }
+  },
+  "layers": {
+   "wake": "尾迹与吃水阴影，停船时隐藏或淡出",
+   "boat": "船体"
+  },
+  "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+  "note": "造型按通用知识概括，未对照照片"
+ }
+]

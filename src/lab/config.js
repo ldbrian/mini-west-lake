@@ -357,3 +357,15 @@ export const PLACES = Object.freeze([
   { id: 'liulang', name: '柳浪闻莺', hint: '东南岸', at: [LIULANG.x, LIULANG.y], scale: 1.7, aim: 0 },
   { id: 'santan', name: '三潭印月', hint: '湖心 · 小瀛洲', at: [-435, 538], scale: 1.7, aim: 0 },
 ]);
+
+/**
+ * 船只参数
+ * ------------------------------------------------------------------
+ * speedMult 是整场倍率：船速本身用真实值（大 8 / 中 5 / 小 3 km/h），
+ * 微缩地图上按 ×10 播放才看得出在走；验收时可用 __lab.setBoatSpeed 调整。
+ * hideSmallBelowScale：全湖/概览视角（< 0.5 px/m）隐藏 10 艘小船，只留大/中船。
+ */
+export const BOATS = Object.freeze({
+  speedMult: 10,
+  hideSmallBelowScale: 0.5,
+});

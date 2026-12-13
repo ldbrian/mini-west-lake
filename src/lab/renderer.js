@@ -10,7 +10,7 @@
  *
  * 素材策略 A/B/C 只影响 actors 的取源方式；地形/水面/投影三种模式共用。
  */
-import { PALETTE, RELIEF } from './config.js';
+import { PALETTE, RELIEF, BOATS } from './config.js';
 import { buildScene, spriteTransform, inRing, r1 } from './scene.js';
 import * as proc from './sprites.js';
 import { TREE_UNIT_M, tintStyle } from './assets-v1.js';
@@ -31,6 +31,12 @@ const EXTERNAL = {
   pavilionTower: 'assets/lab/pavilionTower.svg',
   stoneLantern: 'assets/lab/stoneLantern.svg',
 };
+
+/** 尾迹泡沫透明度：全速 1，停船 0；深色吃水阴影留在符号里不受影响 */
+const itemWake = (node, wake) => {
+  node.style.setProperty('--wake', Math.max(0, Math.min(1, wake)).toFixed(2));
+};
+
 
 /** 程序化树 kind → v1 资产家族 */
 const FAMILY_BY_KIND = {
@@ -61,7 +67,12 @@ export class MiniRenderer {
     this._buildActors();
     // 骨架对照必须压在最上层，否则会被卡通地形盖住、失去核对意义
     svg.appendChild(this.layers.skeleton);
-    this.stats = { actors: 0, domNodes: 0, mode };
+    this.boatFleet = null;
+    this.boatItems = [];
+    this.staticVisible = [];
+    this._camKey = '';
+    this._statsAt = 0;
+    this.stats = { actors: 0, domNodes: 0, mode, boats: 0, boatsTotal: 0 };
     this.render();
   }
 
@@ -635,6 +646,8 @@ export class MiniRenderer {
     this.actors.forEach((item) => {
       item.node.innerHTML = this._contentFor(item, item.spriteDef);
     });
+    // 内容变了要重算可见性（空节点 ↔ 有内容）
+    this._camKey = '';
     this.render();
   }
 
@@ -657,19 +670,128 @@ export class MiniRenderer {
     this.layers.skeleton.style.display = on ? '' : 'none';
   }
 
-  /** 每帧：viewBox + 固定屏幕线宽 + 立体物按 y 重排 + 标签定位 */
-  render() {
+  // ------------------------------------------------------------------
+  // 船只：独立于静态 actors，按锚点 y 与树/桥/地标一起排序
+  // ------------------------------------------------------------------
+
+  /** 每张船图只进 defs 一次；每艘船只持有一个 <use> 引用当前航向 */
+  setBoatFleet(fleet) {
+    this.boatFleet = fleet;
+    (fleet.symbols || []).forEach((symbol) => {
+      this.defs.appendChild(document.adoptNode(symbol));
+    });
+    const g = this.layers.actors;
+    this.boatItems = fleet.boats.map((b) => {
+      const node = el('g', {
+        class: `ml-actor ml-actor-boat ml-boat-${b.key}`,
+        'data-uid': b.uid,
+      });
+      const use = el('use', {
+        href: `#${b.art.id}`,
+        width: b.art.vb[0],
+        height: b.art.vb[1],
+      });
+      node.appendChild(use);
+      itemWake(node, b.wake);
+      const item = {
+        uid: b.uid, kind: 'boat', boat: b,
+        x: b.x, y: b.y, spriteDef: b.art,
+        node, use, artId: b.art.id, wakeStr: b.wake.toFixed(2),
+      };
+      node.setAttribute('transform', this._boatTransform(item));
+      g.appendChild(node);
+      return item;
+    });
+    this.stats.boatsTotal = this.boatItems.length;
+    this._syncBoats();
+    this.render();
+  }
+
+  /** 素材 8 px/m：整体缩小 1/8，再按锚点把船体中心水线对到世界坐标 */
+  _boatTransform(item) {
+    const art = item.spriteDef;
+    return `translate(${item.x.toFixed(2)} ${item.y.toFixed(2)}) `
+      + `scale(0.125) translate(${(-art.ax).toFixed(2)} ${(-art.ay).toFixed(2)})`;
+  }
+
+  /** 模拟一帧：船一直走；贴图/位置按缩放决定刷新率，远处不必每帧重排 */
+  tickBoats(dt) {
+    if (!this.boatFleet) return null;
+    this.boatFleet.update(dt);
+    this._boatSync = (this._boatSync || 0) + dt;
+    // 目标：单帧最多挪 1.5 屏幕像素。全湖时船只有几个像素、屏幕位移约 3 px/s，
+    // 5 Hz 完全看不出跳；近景自动回到 60 Hz。中途不重排，避免 SVG 反复整层重绘。
+    const s = Math.max(0.05, this.camera.scale);
+    const interval = Math.min(0.25, Math.max(1 / 60, 1.5 / (22.2 * s)));
+    if (this._boatSync >= interval) {
+      this._boatSync = 0;
+      this.render();
+    }
+    return this.boatFleet;
+  }
+
+  /** 每帧只动船：换图、变换、--wake、按锚点 y 插进静态队列 */
+  _syncBoats() {
+    if (!this.boatItems.length) return;
     const cam = this.camera;
     const v = cam.viewBox;
-    this.svg.setAttribute('viewBox',
-      `${v.minX.toFixed(1)} ${v.minY.toFixed(1)} ${v.width.toFixed(1)} ${v.height.toFixed(1)}`);
-    const px = 1 / cam.scale; // 1 世界单位对应的屏幕像素→用于固定像素标注
-    this.svg.style.setProperty('--ml-px', px);
+    const margin = 260 / cam.scale;
+    const hideSmall = cam.scale < BOATS.hideSmallBelowScale;
+    const shown = [];
+    this.boatItems.forEach((item) => {
+      const b = item.boat;
+      const off = b.x < v.minX - margin || b.x > v.maxX + margin
+        || b.y < v.minY - margin || b.y > v.maxY + margin;
+      if (off || (b.key === 'small' && hideSmall)) {
+        item.node.style.display = 'none';
+        return;
+      }
+      item.node.style.display = '';
+      item.x = b.x;
+      item.y = b.y;
+      const art = b.art;
+      if (item.artId !== art.id) {
+        item.artId = art.id;
+        item.spriteDef = art;
+        item.use.setAttribute('href', `#${art.id}`);
+        item.use.setAttribute('width', art.vb[0]);
+        item.use.setAttribute('height', art.vb[1]);
+      }
+      item.node.setAttribute('transform', this._boatTransform(item));
+      const w = b.wake.toFixed(2);
+      if (w !== item.wakeStr) {
+        item.wakeStr = w;
+        itemWake(item.node, b.wake);
+      }
+      shown.push(item);
+    });
+    shown.sort((a, b) => a.y - b.y);
 
-    // 堤岸/水面细节的线宽按屏幕像素恒定（远看不糊、近看不粗）
-    this.layers.waterDetail.style.opacity = cam.scale < 0.5 ? '0.5' : '1';
+    // 静态队列已按锚点 y 排好；每艘船只插到它该在的那一格
+    const sv = this.staticVisible;
+    const g = this.layers.actors;
+    shown.forEach((item) => {
+      let lo = 0;
+      let hi = sv.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (sv[mid]._anchorY <= item.y) lo = mid + 1;
+        else hi = mid;
+      }
+      const ref = sv[lo] ? sv[lo].node : null;
+      if (ref) {
+        if (item.node.nextSibling !== ref) g.insertBefore(item.node, ref);
+      } else if (g.lastChild !== item.node) {
+        g.appendChild(item.node);
+      }
+    });
+    this.stats.boats = shown.length;
+  }
 
-    // 立体物：先更新变换，再按「锚点屏幕 y」升序重排（靠下的盖住靠上的）
+  /** 相机变化才重排静态物；船每帧单独插队 */
+  _layoutStatic() {
+    const cam = this.camera;
+    const v = cam.viewBox;
     const margin = 260 / cam.scale;
     const visible = [];
     this.actors.forEach((item) => {
@@ -696,21 +818,42 @@ export class MiniRenderer {
             `translate(${r1(item.x)} ${r1(item.y - (item.baseLift || 0))})`);
         }
       }
+      item._anchorY = item.y - (item.baseLift || 0) + (item.zBias || 0);
       visible.push(item);
     });
-    const anchorY = (it) => it.y - (it.baseLift || 0) + (it.zBias || 0);
-    visible.sort((a, b) => anchorY(a) - anchorY(b));
-    const order = visible.map((it) => it.uid).join(',');
-    if (order !== this.actorOrder) {
-      const g = this.layers.actors;
-      visible.forEach((it) => g.appendChild(it.node));
-      this.actorOrder = order;
-    }
-
-    this._syncLabels();
-    this._syncPlaceholders();
+    visible.sort((a, b) => a._anchorY - b._anchorY);
+    visible.forEach((it) => this.layers.actors.appendChild(it.node));
+    this.staticVisible = visible;
     this.stats.actors = visible.length;
-    this.stats.domNodes = this.svg.querySelectorAll('*').length;
+  }
+
+  /** 每帧：viewBox + 固定屏幕线宽 + 立体物按 y 重排 + 标签定位 */
+  render() {
+    const cam = this.camera;
+    const v = cam.viewBox;
+    // 相机没动就跳过整层属性/标签写入：否则每帧重设 viewBox 与 --ml-px
+    // 会让整棵 SVG（含 defs 里一万多个节点）重新做样式解析，帧率直接掉到个位数。
+    const camKey = `${v.minX.toFixed(1)},${v.minY.toFixed(1)},`
+      + `${v.width.toFixed(1)},${v.height.toFixed(1)}`;
+    const camChanged = camKey !== this._camKey;
+    if (camChanged) {
+      this._camKey = camKey;
+      this.svg.setAttribute('viewBox',
+        `${v.minX.toFixed(1)} ${v.minY.toFixed(1)} ${v.width.toFixed(1)} ${v.height.toFixed(1)}`);
+      this.svg.style.setProperty('--ml-px', 1 / cam.scale);
+      // 堤岸/水面细节的线宽按屏幕像素恒定（远看不糊、近看不粗）
+      this.layers.waterDetail.style.opacity = cam.scale < 0.5 ? '0.5' : '1';
+      this._layoutStatic();
+      this._syncLabels();
+      this._syncPlaceholders();
+    }
+    this._syncBoats();
+
+    const now = performance.now();
+    if (now - this._statsAt > 500) {
+      this._statsAt = now;
+      this.stats.domNodes = this.svg.querySelectorAll('*').length;
+    }
   }
 
   _syncPlaceholders() {

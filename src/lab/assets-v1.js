@@ -263,7 +263,7 @@ function metaFromManifest(manifest, key) {
  * 把一个 SVG 文本变成 <symbol>：fill / stroke → var(--class, fallback)，
  * 保留原始 class / opacity / transform，只替换颜色入口。
  */
-function buildSymbol(file, text) {
+export function buildSymbol(file, text) {
   const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
   const root = doc.documentElement;
   if (root.nodeName.toLowerCase() !== 'svg') {
