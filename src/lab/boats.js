@@ -217,7 +217,8 @@ function chamferDistance(solid, nx, ny, cell) {
 
 /** 主湖水面网格：陆地=1，水面=0，再挖进岛/堤/桥/水上地标 */
 export function buildNavGrid(scene) {
-  const water = GEO.waters[0].world;
+  // 与渲染水面共用同一条平滑岸线，避免船贴着旧数据的岸擦到草地上。
+  const water = scene.waterRingSmooth || GEO.waters[0].world;
   let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity;
   water.forEach(([x, y]) => {
     if (x < minX) minX = x; if (x > maxX) maxX = x;

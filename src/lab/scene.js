@@ -623,7 +623,8 @@ function extrudeBand(outer, inner, lift) {
       });
     }
   };
-  collect(outer, false);
+  // 台地外缘落在陆地内部，不需要裙边；只有水岸（inner）才有 4.8 m 落差。
+  // 给外环也生成裙边会在深凹湾的跨湾弦上画出一条横穿草地的棕色土墙。
   collect(inner, true);
   const shifted = (pts) => pts.map(([x, y]) => [x + RELIEF.shadowDx, y + RELIEF.shadowDy]);
   return {
@@ -694,8 +695,15 @@ function sampleRing(ring, step) {
 }
 
 /** 全湖岸带与六分区植被。道路/桥台/地标框都作为净空约束。 */
-function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
-  const inner = smoothPoints(waterRing, true, 0.35, 4);
+function buildShore(placeholders, bridgeEnds, waterRing, roadLines = [], renderRing = null) {
+  // 岸带内环必须和渲染水面用同一条平滑曲线：否则 evenodd 挖洞与水面路径
+  // 差几米，裁剪后露出的底色就是岸边那条断续的色块台阶。
+  const inner = renderRing || smoothPoints(waterRing, true, 0.35, 4);
+  // 净空要覆盖**全部**水面。旧版只查主湖，西岸金沙港/茅家埠那 46 条小水面
+  // 没参与检查，垂柳/乔木就长进了池塘中央（近景可见树干泡在水里）。
+  const waterRings = WATER.waters.map((w) => w.world);
+  const waterClear = (pt, minWater = 0) => waterRings.some((r) =>
+    inRing(pt, r) || distToRing(pt, r) < minWater);
   const c = centroid(inner);
   /*
    * 台地外缘不能直接「质心径向外扩」：西岸金沙港/茅家埠是深凹湾，
@@ -735,8 +743,7 @@ function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
   const plaza = lonlat(120.1610, 30.2470);
 
   const landOK = (pt, { minWater = 8 } = {}) => {
-    if (!pt || inRing(pt, waterRing)) return false;
-    if (distToRing(pt, waterRing) < minWater) return false;
+    if (!pt || waterClear(pt, minWater)) return false;
     if (roads.some((rd) => distToPolyline(pt, rd) < 18)) return false;
     if (excludes.some((e) => Math.hypot(pt[0] - e[0], pt[1] - e[1]) < e[2])) return false;
     if (Math.hypot(pt[0] - plaza[0], pt[1] - plaza[1]) < 150) return false;
@@ -799,7 +806,7 @@ function buildShore(placeholders, bridgeEnds, waterRing, roadLines = []) {
       if (r() < 0.18 + row * 0.12) return;
       const pt = landward(p, off + (r() - 0.5) * 4, (r() - 0.5) * 7);
       const edge = distToRing(pt, waterRing);
-      if (edge > 15 || inRing(pt, waterRing)) return;
+      if (edge > 15 || waterClear(pt, 3)) return;
       if (roads.some((rd) => distToPolyline(pt, rd) < 6)) return;
       if (excludes.some((e) => Math.hypot(pt[0] - e[0], pt[1] - e[1]) < Math.min(e[2], 14))) return;
       if (putTree(pt, 'willow', {
@@ -1508,7 +1515,10 @@ export function buildScene(manifest = null) {
   const bridgeEnds = Object.values(causeways.baidi.bridgeInfo)
     .concat(Object.values(causeways.sudi.bridgeInfo))
     .flatMap((b) => b.worldEnds);
-  const shore = buildShore(placeholders, bridgeEnds, water.world, roadLines);
+  // 渲染水面曲线只算一次：岸带内环与 path 必须共用，见 buildShore 注释。
+  const smoothWaters = WATER.waters.map((w) =>
+    smoothPoints(w.world, true, 0.4, w === water ? 3 : 2));
+  const shore = buildShore(placeholders, bridgeEnds, water.world, roadLines, smoothWaters[0]);
   // 堤上树也遵守地标预留位净空（岛/岸已在各自生成器里排除）
   causeways.list.forEach((cw) => {
     cw.trees = cw.trees.filter((t) => placeholders.every((p) =>
@@ -1522,9 +1532,10 @@ export function buildScene(manifest = null) {
     islands, causeway, causeways: causeways.list, northBank, shore, placeholders, buildings, roads,
     // 水面 = 主湖 + 所有小水面（茅家埠/乌龟潭/浴鹄湾/金沙港…）。
     // 旧版只画 waters[0]，其余水面数据存在但从未渲染，西侧因此看起来是干的。
-    waterPath: WATER.waters
-      .map((w) => pathOf(smoothPoints(w.world, true, 0.4, w === water ? 3 : 2)))
-      .join(' '),
+    waterPath: smoothWaters.map((w) => pathOf(w)).join(' '),
+    // 船导航网格必须用同一条曲线：旧版用 GEO_EXTRACTED 的旧湖岸，
+    // 与渲染的 OSM 湖岸差几十米，小船会擦着渲染岸线开到草地上。
+    waterRingSmooth: smoothWaters[0],
     // 小水面单独一条：ml-water 是按整条 path 的 bbox 做线性渐变，
     // 小水面落在边缘会取到最浅色，看起来发白。这里用纯色补一层。
     waterSmallPath: WATER.waters.slice(1)

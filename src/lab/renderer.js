@@ -186,8 +186,8 @@ export class MiniRenderer {
     if (s.shore) {
       const sh = s.shore;
       const dry = 'url(#ml-land-clip)';
-      ground.appendChild(el('path', { d: sh.shadow, class: 'ml-shadow', 'fill-rule': 'evenodd',
-        fill: PALETTE.shadow, opacity: 0.2, filter: 'url(#ml-blur)', 'clip-path': dry }));
+      // 岸带阴影已删除：星形化外环在深凹湾会跨湾成弦，阴影在草地上
+      // 留下一条无来源的淡弧；陆地渐变本身已提供足够的高差暗示。
       ground.appendChild(el('path', { d: sh.skirtDark, class: 'ml-skirt',
         fill: PALETTE.islandSideDark, 'clip-path': dry }));
       ground.appendChild(el('path', { d: sh.skirtLight, class: 'ml-skirt',
