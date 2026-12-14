@@ -14,28 +14,25 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
  * 点得到的刻度滚轮一定停得住。VIEWS 是「取景预设」（名称 + 构图倍率 + 中心），
  * 它的 scale 是构图需要（白堤要 0.85 才收得进两端），不必等于尺上的档；
  * 滚轮/双指只改倍率、保留当前画面焦点，绝不把中心拉回某个预设（比如小瀛洲）。
+ *
+ * 唯一例外是最小档「全湖」：它按屏幕宽高自适应（手机窄屏要缩到 0.13 才装得下
+ * 整湖，写死 0.20 看上去就像默认聚焦湖心三潭印月），且落回这一档要把中心
+ * 挪回湖心。所以 ZOOM_STOPS[0] / minScale 是实例字段，不是模块常量。
  */
-const ZOOM_STOPS = SCALE_TICKS.map((t) => t.scale).sort((a, b) => a - b);
-const MIN_SCALE = ZOOM_STOPS[0];
-const MAX_SCALE = ZOOM_STOPS[ZOOM_STOPS.length - 1];
+const BASE_STOPS = SCALE_TICKS.map((t) => t.scale).sort((a, b) => a - b);
+const MAX_SCALE = BASE_STOPS[BASE_STOPS.length - 1];
 const GESTURE_EPS = 0.04;
-const nearestZoomStop = (s) => ZOOM_STOPS.reduce((best, v) =>
-  Math.abs(Math.log(s / v)) < Math.abs(Math.log(s / best)) ? v : best, ZOOM_STOPS[0]);
 
-/**
- * 最小档 = 「全湖」，它的中心固定取 full 取景的中心。
- * 局部放大后一路缩小回来，若还保留着断桥那种焦点，整湖会偏在画面一角、
- * 得再拖一下才看得全；所以落到最小档要顺带把中心挪回湖心（唯一的例外）。
- * 其余档位仍只改倍率、保留当前焦点（想看全湖哪里就点哪里）。
- */
 const HOME_VIEW = VIEWS.find((v) => v.id === 'full') || VIEWS[0];
 const HOME_CENTER = HOME_VIEW.center;
-const isHomeScale = (s) => Math.abs(s - MIN_SCALE) < 1e-9;
 
 export class MiniCamera {
-  constructor({ width = 1280, height = 800, onChange = () => {} } = {}) {
+  constructor({ width = 1280, height = 800, fullScale = BASE_STOPS[0], onChange = () => {} } = {}) {
     this.width = width;
     this.height = height;
+    // 最小档随屏幕自适应；其余四档固定。宽屏时 fullScale = 0.20，与尺面一致。
+    this.minScale = fullScale;
+    this.zoomStops = [this.minScale, ...BASE_STOPS.slice(1)];
     this.view = 0;
     this.scale = VIEWS[0].scale;
     this.center = { x: VIEWS[0].center[0], y: VIEWS[0].center[1] };
@@ -49,6 +46,25 @@ export class MiniCamera {
 
   resize(w, h) {
     this.width = w; this.height = h; this.onChange(this);
+  }
+
+  /** 屏幕宽高变了：重算最小档；若正停在全湖，也跟着新倍率重新装一次整湖 */
+  setFullScale(scale) {
+    const wasHome = this._isHome(this.scale);
+    this.minScale = scale;
+    this.zoomStops = [scale, ...BASE_STOPS.slice(1)];
+    if (wasHome) {
+      this.scale = scale;
+      this.center = { x: HOME_CENTER[0], y: HOME_CENTER[1] };
+    }
+    this.onChange(this);
+  }
+
+  _isHome(s) { return Math.abs(s - this.minScale) < 1e-9; }
+
+  _nearest(s) {
+    return this.zoomStops.reduce((best, v) =>
+      Math.abs(Math.log(s / v)) < Math.abs(Math.log(s / best)) ? v : best, this.minScale);
   }
 
   get viewBox() {
@@ -72,7 +88,7 @@ export class MiniCamera {
     }
     this._stop();
     const before = this.screenToWorld(sx, sy);
-    this.scale = clamp(this.scale * factor, MIN_SCALE, MAX_SCALE);
+    this.scale = clamp(this.scale * factor, this.minScale, MAX_SCALE);
     const after = this.screenToWorld(sx, sy);
     this.center.x += before.x - after.x;
     this.center.y += before.y - after.y;
@@ -98,8 +114,8 @@ export class MiniCamera {
     const { startScale, focus } = this.gesture;
     this.gesture = null;
     const delta = Math.log(this.scale / startScale);
-    const toScale = Math.abs(delta) < GESTURE_EPS ? startScale : nearestZoomStop(this.scale);
-    if (isHomeScale(toScale)) return this._animate(toScale, HOME_CENTER, -1);
+    const toScale = Math.abs(delta) < GESTURE_EPS ? startScale : this._nearest(this.scale);
+    if (this._isHome(toScale)) return this._animate(toScale, HOME_CENTER, -1);
     return this._animateZoom(toScale, focus);
   }
 
@@ -107,10 +123,10 @@ export class MiniCamera {
   stepZoom(dir, focus = null) {
     this._stop();
     this.gesture = null;
-    const current = nearestZoomStop(this.scale);
-    const i = clamp(ZOOM_STOPS.indexOf(current) + Math.sign(dir), 0, ZOOM_STOPS.length - 1);
-    const to = ZOOM_STOPS[i];
-    if (isHomeScale(to)) return this._animate(to, HOME_CENTER, -1);
+    const current = this._nearest(this.scale);
+    const i = clamp(this.zoomStops.indexOf(current) + Math.sign(dir), 0, this.zoomStops.length - 1);
+    const to = this.zoomStops[i];
+    if (this._isHome(to)) return this._animate(to, HOME_CENTER, -1);
     return this._animateZoom(to, focus);
   }
 
@@ -121,8 +137,8 @@ export class MiniCamera {
   zoomTo(scale) {
     this.gesture = null;
     this.view = -1;
-    const to = clamp(scale, MIN_SCALE, MAX_SCALE);
-    if (isHomeScale(to)) return this._animate(to, HOME_CENTER, -1);
+    const to = clamp(scale, this.minScale, MAX_SCALE);
+    if (this._isHome(to)) return this._animate(to, HOME_CENTER, -1);
     return this._animateZoom(to, null);
   }
 
@@ -134,21 +150,25 @@ export class MiniCamera {
     this.gesture = null;
     this.view = -1;
     const to = Array.isArray(center) ? center : [center.x, center.y];
-    return this._animate(clamp(scale, MIN_SCALE, MAX_SCALE), to, -1);
+    return this._animate(clamp(scale, this.minScale, MAX_SCALE), to, -1);
   }
 
   goToView(index, instant = false) {
     const i = clamp(Math.round(index), 0, VIEWS.length - 1);
     const v = VIEWS[i];
+    // 全湖预设也走自适应倍率 + 湖心，不能写死 0.20（窄屏会装不下整湖）
+    const isFull = v.id === 'full';
+    const toScale = isFull ? this.minScale : v.scale;
+    const toCenter = isFull ? HOME_CENTER : v.center;
     this.gesture = null;
     this._stop();
     if (instant) {
-      this.view = i; this.scale = v.scale;
-      this.center = { x: v.center[0], y: v.center[1] };
+      this.view = i; this.scale = toScale;
+      this.center = { x: toCenter[0], y: toCenter[1] };
       this.onChange(this);
       return Promise.resolve();
     }
-    return this._animate(v.scale, v.center, i);
+    return this._animate(toScale, toCenter, i);
   }
 
   _animate(toScale, toCenter, toView) {

@@ -6,7 +6,7 @@
  * 素材策略（A/B/C/D）、骨架对照、统计面板都收进 ?dev=1 的调试面板，
  * 截图默认不出现——这一版是要拿去给读者看的。
  */
-import { VIEWS, MODES, SCALE_TICKS, PLACES, BOATS, CARS, MOTION } from './config.js';
+import { VIEWS, MODES, SCALE_TICKS, PLACES, BOATS, CARS, MOTION, fitFullScale } from './config.js';
 import { MiniCamera } from './camera.js';
 import { MiniRenderer } from './renderer.js';
 import { setSceneOverrides } from './scene.js';
@@ -46,7 +46,11 @@ function size() {
     h: (r.height || innerHeight) + OVERSCAN * 2 };
 }
 const s0 = size();
-const camera = new MiniCamera({ width: s0.w, height: s0.h });
+// 全湖档按屏幕（不是含 500 px overscan 的画布）宽高算，窄屏也要一次看全整湖
+const camera = new MiniCamera({
+  width: s0.w, height: s0.h,
+  fullScale: fitFullScale(innerWidth, innerHeight),
+});
 
 /** 打开页面默认停在「全湖」，整片湖和所有地标名一次看全 */
 const FULL_VIEW = Math.max(0, VIEWS.findIndex((v) => v.id === 'full'));
@@ -106,11 +110,13 @@ const tickNodes = SCALE_TICKS.map((t, i) => {
   b.type = 'button';
   b.className = 'lab-tick';
   b.style.left = `${(i / (SCALE_TICKS.length - 1)) * 100}%`;
-  b.title = `${t.scale.toFixed(2)} px/m · ${t.name}${t.hint ? ` · ${t.hint}` : ''}`;
-  // 名字 + 该档的放大倍数（px/m）：尺上既能读「这是哪一段」，也能读到具体倍率
-  b.innerHTML = `<i></i><span>${t.name}</span><em>${t.scale.toFixed(2)}</em>`;
+  // 第一格（全湖）的倍率按屏幕自适应，例如手机上是 0.13 而不是 0.20
+  const scale = i === 0 ? camera.minScale : t.scale;
+  b.title = `${scale.toFixed(2)} px/m · ${t.name}${t.hint ? ` · ${t.hint}` : ''}`;
+  b.innerHTML = `<i></i><span>${t.name}</span><em>${scale.toFixed(2)}</em>`;
   b.addEventListener('click', () => {
-    camera.zoomTo(t.scale);
+    // resize 后最小档会变，这里现取，不用闭包里初始化时的旧值
+    camera.zoomTo(i === 0 ? camera.minScale : t.scale);
     clearPlaceActive();
   });
   rulerEl.appendChild(b);
@@ -127,8 +133,11 @@ let lastReadout = '';
 let lastTick = -2;
 function syncZoomUi() {
   needleEl.style.left = `${(scalePct(camera.scale) * 100).toFixed(2)}%`;
-  // 一屏多少米 = 视口宽度 / (px/m)，比「1:2000」这种缩尺比更好读
-  const meters = camera.width / camera.scale;
+  // 一屏多少米 = 屏幕可见宽度 ÷ (px/m)。不能用 camera.width：它含 500 px
+  // 的左右 overscan，读出来会比真实屏幕大 1000 px（宽屏曾显示 12.2 km，
+  // 实际 1440 px 屏只看到 7.2 km）。
+  const screenW = app.getBoundingClientRect().width || innerWidth;
+  const meters = screenW / camera.scale;
   const txt = meters >= 950 ? `一屏 ${(meters / 1000).toFixed(2)} km` : `一屏 ${Math.round(meters)} m`;
   if (txt !== lastReadout) { readoutEl.textContent = txt; lastReadout = txt; }
   let best = 0;
@@ -364,7 +373,7 @@ svg.addEventListener('wheel', (e) => {
     // 手势预览期间先收起来，提交后 renderer 会按新倍率重排。
     renderer.layers.labels.style.visibility = 'hidden';
   }
-  const lo = SCALE_TICKS[0].scale / wheelPreview.base;
+  const lo = camera.minScale / wheelPreview.base;   // 全湖档按屏幕自适应，不用写死的 0.20
   const hi = SCALE_TICKS[SCALE_TICKS.length - 1].scale / wheelPreview.base;
   wheelPreview.factor = Math.max(lo, Math.min(hi,
     wheelPreview.factor * Math.exp(-e.deltaY * 0.0016)));
@@ -482,7 +491,15 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-window.addEventListener('resize', () => { const n = size(); camera.resize(n.w, n.h); sizeMotion(); });
+window.addEventListener('resize', () => {
+  const n = size();
+  camera.resize(n.w, n.h);
+  camera.setFullScale(fitFullScale(innerWidth, innerHeight));
+  sizeMotion();
+  // 尺上第一格的数字跟着最小档变（宽屏 0.20、手机约 0.13）
+  const homeEm = tickNodes[0]?.querySelector('em');
+  if (homeEm) homeEm.textContent = camera.minScale.toFixed(2);
+});
 
 // ---- 统计 ----
 const statsEl = document.getElementById('labStats');

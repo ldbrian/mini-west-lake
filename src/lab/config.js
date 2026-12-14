@@ -378,6 +378,33 @@ export const SCALE_TICKS = Object.freeze([
 ]);
 
 /**
+ * 「全湖」档要一次装进屏幕的世界范围（米）——含岸外一点余量。
+ * 0.20 px/m 按 1440 px 宽屏定的；手机 390 px 宽时 0.20 只能看到 1950 m，
+ * 整湖会被裁掉，看上去就成了「默认聚焦湖心三潭印月」。
+ * 所以最小档按屏幕宽高自适应缩小，中心始终是 VIEWS.full.center（湖心）。
+ */
+export const LAKE_FIT = Object.freeze({
+  width: 2800,
+  height: 3400,
+  marginW: 0.92,
+  marginH: 0.90,
+  maxScale: 0.20,
+  minScale: 0.08,
+});
+
+/** 传入屏幕的 CSS 像素宽高（不是含 500 px overscan 的画布宽） */
+export function fitFullScale(screenW, screenH) {
+  const w = Math.max(320, Number(screenW) || 1440);
+  const h = Math.max(320, Number(screenH) || 900);
+  const s = Math.min(
+    LAKE_FIT.maxScale,
+    (w * LAKE_FIT.marginW) / LAKE_FIT.width,
+    (h * LAKE_FIT.marginH) / LAKE_FIT.height,
+  );
+  return Math.max(LAKE_FIT.minScale, s);
+}
+
+/**
  * 地标目录（页面左侧地标列表）。
  * ------------------------------------------------------------------
  * 顺序是一条环湖的走法：北岸断桥起步 → 孤山 → 栖霞岭 → 宝石山 →
