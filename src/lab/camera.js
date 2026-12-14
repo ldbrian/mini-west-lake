@@ -22,6 +22,16 @@ const GESTURE_EPS = 0.04;
 const nearestZoomStop = (s) => ZOOM_STOPS.reduce((best, v) =>
   Math.abs(Math.log(s / v)) < Math.abs(Math.log(s / best)) ? v : best, ZOOM_STOPS[0]);
 
+/**
+ * 最小档 = 「全湖」，它的中心固定取 full 取景的中心。
+ * 局部放大后一路缩小回来，若还保留着断桥那种焦点，整湖会偏在画面一角、
+ * 得再拖一下才看得全；所以落到最小档要顺带把中心挪回湖心（唯一的例外）。
+ * 其余档位仍只改倍率、保留当前焦点（想看全湖哪里就点哪里）。
+ */
+const HOME_VIEW = VIEWS.find((v) => v.id === 'full') || VIEWS[0];
+const HOME_CENTER = HOME_VIEW.center;
+const isHomeScale = (s) => Math.abs(s - MIN_SCALE) < 1e-9;
+
 export class MiniCamera {
   constructor({ width = 1280, height = 800, onChange = () => {} } = {}) {
     this.width = width;
@@ -79,30 +89,41 @@ export class MiniCamera {
     if (!silent) this.onChange(this);
   }
 
-  /** 松手吸附：只把倍率收到最近的缩放档，中心保持当前画面 */
+  /**
+   * 松手吸附：把倍率收到最近的缩放档，中心保持当前画面；
+   * 只有收到最小档「全湖」时顺带回中——那一档的意思就是看整湖。
+   */
   snap() {
     if (!this.gesture) return Promise.resolve();
     const { startScale, focus } = this.gesture;
     this.gesture = null;
     const delta = Math.log(this.scale / startScale);
     const toScale = Math.abs(delta) < GESTURE_EPS ? startScale : nearestZoomStop(this.scale);
+    if (isHomeScale(toScale)) return this._animate(toScale, HOME_CENTER, -1);
     return this._animateZoom(toScale, focus);
   }
 
-  /** 双击缩放：沿缩放档位走一档，同样不跳预设中心 */
+  /** 双击缩放：沿缩放档位走一档；缩到最小档时同样回中看整湖 */
   stepZoom(dir, focus = null) {
     this._stop();
     this.gesture = null;
     const current = nearestZoomStop(this.scale);
     const i = clamp(ZOOM_STOPS.indexOf(current) + Math.sign(dir), 0, ZOOM_STOPS.length - 1);
-    return this._animateZoom(ZOOM_STOPS[i], focus);
+    const to = ZOOM_STOPS[i];
+    if (isHomeScale(to)) return this._animate(to, HOME_CENTER, -1);
+    return this._animateZoom(to, focus);
   }
 
-  /** 只改倍率、不挪中心：缩放尺上的刻度按钮用这个 */
+  /**
+   * 只改倍率、不挪中心：缩放尺上的刻度按钮用这个。
+   * 例外是最小档「全湖」——点了它就是要看整湖，所以顺手把中心挪回湖心。
+   */
   zoomTo(scale) {
     this.gesture = null;
     this.view = -1;
-    return this._animateZoom(clamp(scale, MIN_SCALE, MAX_SCALE), null);
+    const to = clamp(scale, MIN_SCALE, MAX_SCALE);
+    if (isHomeScale(to)) return this._animate(to, HOME_CENTER, -1);
+    return this._animateZoom(to, null);
   }
 
   /**
