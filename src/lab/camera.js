@@ -3,18 +3,19 @@
  * 一次手势最多跨一档），但档位表换成实验区自己的 VIEWS。
  * 这样正式版 camera.js 一行不动，实验可独立调倍率与构图。
  */
-import { VIEWS } from './config.js';
+import { VIEWS, SCALE_TICKS } from './config.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
- * VIEWS 是「取景预设」（名称 + 倍率 + 中心），顺序不等于缩放顺序；
- * 缩放档位只取其中出现过的倍率，去重后排序。滚轮/双指缩放吸附只改倍率、
- * 保留当前画面焦点，绝不把中心拉回某个预设（比如小瀛洲）。
+ * 缩放档位只认 SCALE_TICKS（页面左侧那把尺）——尺上有几档，滚轮就吸几档，
+ * 点得到的刻度滚轮一定停得住。VIEWS 是「取景预设」（名称 + 构图倍率 + 中心），
+ * 它的 scale 是构图需要（白堤要 0.85 才收得进两端），不必等于尺上的档；
+ * 滚轮/双指只改倍率、保留当前画面焦点，绝不把中心拉回某个预设（比如小瀛洲）。
  */
-const ZOOM_STOPS = [...new Set(VIEWS.map((v) => v.scale))].sort((a, b) => a - b);
+const ZOOM_STOPS = SCALE_TICKS.map((t) => t.scale).sort((a, b) => a - b);
 const MIN_SCALE = ZOOM_STOPS[0];
 const MAX_SCALE = ZOOM_STOPS[ZOOM_STOPS.length - 1];
 const GESTURE_EPS = 0.04;

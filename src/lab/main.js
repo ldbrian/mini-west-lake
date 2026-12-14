@@ -86,7 +86,7 @@ function sizeMotion() {
 sizeMotion();
 
 // ------------------------------------------------------------------
-// 缩放尺：0.20 → 5.00 px/m 对数均分七档，轨道上还有一个跟手的指针
+// 缩放尺：0.20 → 5.00 px/m 对数均分五档，轨道上还有一个跟手的指针
 // ------------------------------------------------------------------
 const rulerEl = document.getElementById('zoomRuler');
 const readoutEl = document.getElementById('zoomReadout');
@@ -106,8 +106,9 @@ const tickNodes = SCALE_TICKS.map((t, i) => {
   b.type = 'button';
   b.className = 'lab-tick';
   b.style.left = `${(i / (SCALE_TICKS.length - 1)) * 100}%`;
-  b.title = `缩放到「${t.name}」`;
-  b.innerHTML = `<i></i><span>${t.name}</span>`;
+  b.title = `${t.scale.toFixed(2)} px/m · ${t.name}${t.hint ? ` · ${t.hint}` : ''}`;
+  // 名字 + 该档的放大倍数（px/m）：尺上既能读「这是哪一段」，也能读到具体倍率
+  b.innerHTML = `<i></i><span>${t.name}</span><em>${t.scale.toFixed(2)}</em>`;
   b.addEventListener('click', () => {
     camera.zoomTo(t.scale);
     clearPlaceActive();

@@ -84,13 +84,13 @@ body { background: #cfe4e3; color: var(--lab-ink); }
   white-space: nowrap;
 }
 
-/* 缩放尺：轨道 + 细刻度 + 7 个可点档位 + 指针 */
-.lab-ruler { position: relative; height: 38px; margin: 6px 11px 0; }
+/* 缩放尺：轨道 + 细刻度 + 5 个可点档位（名字 + 倍率）+ 指针 */
+.lab-ruler { position: relative; height: 46px; margin: 6px 11px 0; }
 .lab-ruler-track {
   position: absolute; left: 0; right: 0; top: 9px; height: 2px; border-radius: 2px;
   background: linear-gradient(90deg, rgba(53,107,107,.22), rgba(53,107,107,.5));
 }
-/* 细刻度：每 5.66px 一根，凑成尺子的感觉 */
+/* 细刻度：固定 5.66px 一根，纯凑尺子的视觉密度，与档位数量无关 */
 .lab-ruler-fine {
   position: absolute; left: 0; right: 0; top: 11px; height: 7px;
   background: repeating-linear-gradient(90deg, rgba(53,107,107,.26) 0 1px, transparent 1px 5.66px);
@@ -98,25 +98,44 @@ body { background: #cfe4e3; color: var(--lab-ink); }
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   pointer-events: none;
 }
+/* 每格三段绝对定位（竖线 / 名字 / 倍率）：各格基线严格对齐，不随字数抖动 */
 .lab-tick {
   position: absolute; top: 0; transform: translateX(-50%);
-  width: 34px; height: 38px; padding: 0;
-  display: flex; flex-direction: column; align-items: center;
+  width: 34px; height: 46px; padding: 0;
   border: 0; background: none; cursor: pointer;
   color: var(--lab-ink); font-family: inherit;
 }
+/* 首末刻度向内对齐：竖线仍压在轨道的 0% / 100%，标签不会被卡片边缘裁掉 */
+.lab-tick:first-of-type { transform: none; }
+.lab-tick:last-of-type { transform: translateX(-100%); }
 .lab-tick i {
-  display: block; width: 1.5px; height: 6px; margin-top: 5px;
+  position: absolute; top: 5px; left: 50%; width: 1.5px; height: 6px;
+  transform: translateX(-50%);
   background: var(--lab-teal); opacity: .45; border-radius: 1px;
-  transition: height .16s, margin-top .16s, opacity .16s;
+  transition: height .16s, top .16s, opacity .16s;
 }
+.lab-tick:first-of-type i { left: 0; transform: none; }
+.lab-tick:last-of-type i { left: 100%; transform: translateX(-100%); }
 .lab-tick span {
-  margin-top: 3px; font-size: 9px; letter-spacing: .02em;
+  position: absolute; top: 20px; left: 0; right: 0;
+  font-size: 9px; line-height: 11px; letter-spacing: .02em; text-align: center;
   opacity: .52; white-space: nowrap;
 }
-.lab-tick:hover i { opacity: .95; height: 10px; margin-top: 2px; }
-.lab-tick.active i { opacity: 1; background: var(--lab-accent); height: 10px; margin-top: 2px; }
+/* 该档的放大倍数（px/m）——和名字一起读，尺上就能看到 0.20 → 5.00 */
+.lab-tick em {
+  position: absolute; top: 32px; left: 0; right: 0;
+  font-style: normal; font-size: 8px; line-height: 10px; text-align: center;
+  font-variant-numeric: tabular-nums; letter-spacing: .04em;
+  opacity: .3; white-space: nowrap;
+}
+.lab-tick:first-of-type span, .lab-tick:first-of-type em { text-align: left; }
+.lab-tick:last-of-type span, .lab-tick:last-of-type em { text-align: right; }
+.lab-tick:hover i { opacity: .95; height: 10px; top: 2px; }
+.lab-tick.active i {
+  opacity: 1; background: var(--lab-accent); height: 10px; top: 2px;
+}
 .lab-tick.active span { opacity: 1; font-weight: 700; color: var(--lab-accent); }
+.lab-tick.active em { opacity: .62; color: var(--lab-accent); }
 .lab-ruler-needle {
   position: absolute; top: 1px; width: 0; height: 0;
   border-left: 4.5px solid transparent; border-right: 4.5px solid transparent;
@@ -220,6 +239,7 @@ body:not(.is-dev) .lab-topright { display: none; }
   .lab-brand h1 { font-size: 18px; }
   .lab-sub { font-size: 10.5px; letter-spacing: .06em; }
   .lab-tick span { font-size: 8.5px; }
+  .lab-tick em { font-size: 7.5px; }
   .lab-caption { display: none; }
   .lab-panel { top: auto; bottom: 220px; right: 10px; width: 190px; }
 }
