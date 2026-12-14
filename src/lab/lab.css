@@ -26,6 +26,16 @@ body { background: #cfe4e3; color: var(--lab-ink); }
 }
 #labMap:active { cursor: grabbing; }
 
+/*
+ * 运动层 canvas：船/车/人/鸟都画在这里，和 #labMap 一样铺满视口。
+ * z-index 夹在 SVG（auto）与 HUD（4/5）之间：能盖住树和地标，
+ * 又不会挡住缩放尺、目录和底部提示。
+ */
+#labMotion {
+  position: absolute; left: 0; top: 0;
+  pointer-events: none; z-index: 1;
+}
+
 /* ---- 顶部条 ---- */
 .lab-topbar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 5;

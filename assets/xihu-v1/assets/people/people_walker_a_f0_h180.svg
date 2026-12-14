@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 35" width="16" height="35">
+<!-- people_walker_a · 散步游客（男） · v1 · frame 0 · heading 180° · 锚点 (7.9, 27.0) · 16 px/m -->
+<g id="wake">
+<path fill="#1E2A2A" opacity="0.25" d="M6.6 31.5 L4.8 30.9 L3.5 29.3 L3.0 27.0 L3.5 24.8 L4.8 23.1 L6.6 22.5 L8.4 23.1 L9.7 24.8 L10.2 27.0 L9.7 29.3 L8.4 30.9 Z"/>
+</g><g id="boat">
+<path fill="#292929" stroke="#292929" stroke-width="0.35" stroke-linejoin="round" d="M5.1 22.6 L5.1 25.8 L7.7 25.8 L7.7 22.6 Z"/>
+<path fill="#161616" stroke="#161616" stroke-width="0.35" stroke-linejoin="round" d="M7.7 26.7 L7.7 25.8 L5.1 25.8 L5.1 26.7 Z"/>
+<path fill="#292929" stroke="#292929" stroke-width="0.35" stroke-linejoin="round" d="M8.0 27.1 L8.0 30.3 L10.6 30.3 L10.6 27.1 Z"/>
+<path fill="#161616" stroke="#161616" stroke-width="0.35" stroke-linejoin="round" d="M10.6 31.2 L10.6 30.3 L8.0 30.3 L8.0 31.2 Z"/>
+<path fill="#20242A" stroke="#20242A" stroke-width="0.35" stroke-linejoin="round" d="M7.5 25.9 L7.5 15.7 L5.3 15.7 L5.3 25.9 Z"/>
+<path fill="#20242A" stroke="#20242A" stroke-width="0.35" stroke-linejoin="round" d="M10.4 30.4 L10.4 20.1 L8.2 20.1 L8.2 30.4 Z"/>
+<path fill="#3B444E" stroke="#3B444E" stroke-width="0.35" stroke-linejoin="round" d="M5.3 13.4 L5.3 15.7 L7.5 15.7 L7.5 13.4 Z"/>
+<path fill="#3B444E" stroke="#3B444E" stroke-width="0.35" stroke-linejoin="round" d="M8.2 17.9 L8.2 20.1 L10.4 20.1 L10.4 17.9 Z"/>
+<path fill="#2F4258" stroke="#2F4258" stroke-width="0.35" stroke-linejoin="round" d="M5.0 15.0 L5.0 8.5 L3.4 8.5 L3.4 15.0 Z"/>
+<path fill="#2F4258" stroke="#2F4258" stroke-width="0.35" stroke-linejoin="round" d="M10.6 18.5 L10.6 11.1 L5.1 11.1 L5.1 18.5 Z"/>
+<path fill="#2F4258" stroke="#2F4258" stroke-width="0.35" stroke-linejoin="round" d="M12.3 18.9 L12.3 12.3 L10.7 12.3 L10.7 18.9 Z"/>
+<path fill="#577CA4" stroke="#577CA4" stroke-width="0.35" stroke-linejoin="round" d="M3.4 6.9 L3.4 8.5 L5.0 8.5 L5.0 6.9 Z"/>
+<path fill="#577CA4" stroke="#577CA4" stroke-width="0.35" stroke-linejoin="round" d="M5.1 7.6 L5.1 11.1 L10.6 11.1 L10.6 7.6 Z"/>
+<path fill="#775E4B" stroke="#775E4B" stroke-width="0.35" stroke-linejoin="round" d="M8.5 10.0 L8.5 9.1 L7.2 9.1 L7.2 10.0 Z"/>
+<path fill="#DCAF8B" stroke="#DCAF8B" stroke-width="0.35" stroke-linejoin="round" d="M7.2 7.8 L7.2 9.1 L8.5 9.1 L8.5 7.8 Z"/>
+<path fill="#577CA4" stroke="#577CA4" stroke-width="0.35" stroke-linejoin="round" d="M10.7 10.7 L10.7 12.3 L12.3 12.3 L12.3 10.7 Z"/>
+<circle fill="#E2B48F" cx="7.9" cy="6.8" r="2.6"/>
+<circle fill="#2B2522" cx="7.9" cy="5.6" r="2.3"/>
+</g>
+</svg>

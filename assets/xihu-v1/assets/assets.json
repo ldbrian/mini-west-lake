@@ -500,120 +500,304 @@
    "note": "池形与尺寸为假设未核实，如 OSM 有红鱼池轮廓按真实轮廓重出；九曲桥形状为示意"
   },
   {
-   "name": "bridge_yanggong_north_01",
-   "area": "杨公堤",
-   "category": "环境模块/杨公堤桥/北桥",
-   "format": "svg",
-   "version": "v5",
-   "size": "viewBox 233x266",
-   "anchor": [
-    116.1,
-    147.8
+   "name": "boat_small_01",
+   "category": "点缀/船",
+   "cn": "手划船",
+   "format": "svg×8航向",
+   "dir": "boats/",
+   "meta": "boats.json",
+   "size_m": [
+    6,
+    1.6
    ],
-   "ends": [
-    [
-     91.3,
-     43.7
-    ],
-    [
-     141.0,
-     216.7
-    ]
-   ],
-   "bearing": 163.95,
-   "end_width_px": 166.0,
-   "deck_height_px": 22.0,
-   "rise_px": 0.0,
-   "arch_px": 15.0,
-   "generator": "gen/bridge5.py out name 163.95 180 166 0 22 56 15 0.8",
-   "note": "按杨公堤在该处的路面切向 163.95° 生成；桥面宽 166 px = 24.6 m，盖住路缘 19 m + 堤肩 24 m；rise=0 桥面全平，ends 取在桥面高度上、渲染器把它对到路面端点，所以车直接开在桥面上；拱洞半跨 56 px = 8.3 m，跨过 14.8 m 宽的水渠"
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型按通用知识概括，未对照照片"
   },
   {
-   "name": "bridge_yanggong_mid_01",
-   "area": "杨公堤",
-   "category": "环境模块/杨公堤桥/中桥",
-   "format": "svg",
-   "version": "v5",
-   "size": "viewBox 230x258",
-   "anchor": [
-    114.6,
-    143.9
+   "name": "boat_medium_01",
+   "category": "点缀/船",
+   "cn": "摇橹小画舫",
+   "format": "svg×8航向",
+   "dir": "boats/",
+   "meta": "boats.json",
+   "size_m": [
+    12,
+    3
    ],
-   "ends": [
-    [
-     91.5,
-     43.0
-    ],
-    [
-     137.7,
-     209.7
-    ]
-   ],
-   "bearing": 164.5,
-   "end_width_px": 166.0,
-   "deck_height_px": 22.0,
-   "rise_px": 0.0,
-   "arch_px": 15.0,
-   "generator": "gen/bridge5.py out name 164.5 173 166 0 22 53 15 0.8",
-   "note": "按杨公堤在该处的路面切向 164.5° 生成；桥面宽 24.6 m 盖住路缘 + 堤肩；rise=0 桥面全平；拱洞半跨 53 px = 7.9 m，跨过 13.8 m 宽的水渠"
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型按通用知识概括，未对照照片"
   },
   {
-   "name": "bridge_yanggong_south_01",
-   "area": "杨公堤",
-   "category": "环境模块/杨公堤桥/南桥",
-   "format": "svg",
-   "version": "v5",
-   "size": "viewBox 241x258",
-   "anchor": [
-    120.3,
-    143.9
+   "name": "boat_large_01",
+   "category": "点缀/船",
+   "cn": "双层大画舫",
+   "format": "svg×8航向",
+   "dir": "boats/",
+   "meta": "boats.json",
+   "size_m": [
+    28,
+    7
    ],
-   "ends": [
-    [
-     81.8,
-     64.9
-    ],
-    [
-     158.8,
-     187.7
-    ]
-   ],
-   "bearing": 147.93,
-   "end_width_px": 166.0,
-   "deck_height_px": 22.0,
-   "rise_px": 0.0,
-   "arch_px": 15.0,
-   "generator": "gen/bridge5.py out name 147.93 145 166 0 22 39 15 0.8",
-   "note": "按杨公堤南段在该处的路面切向 147.93° 生成；桥面宽 24.6 m 盖住路缘 + 堤肩；rise=0 桥面全平；拱洞半跨 39 px = 5.8 m，跨过 9.5 m 宽的水湾口"
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型按通用知识概括，未对照照片"
   },
   {
-   "name": "bridge_xiling_01",
-   "area": "孤山 · 北山街",
-   "category": "环境模块/西泠桥",
-   "format": "svg",
-   "version": "v5",
-   "size": "viewBox 300x350",
-   "anchor": [
-    149.7,
-    197.3
+   "name": "car_sedan_white_01",
+   "category": "点缀/车",
+   "cn": "私家车·白",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    4.7,
+    1.8
    ],
-   "ends": [
-    [
-     41.2,
-     48.3
-    ],
-    [
-     258.1,
-     282.2
-    ]
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "car_sedan_silver_01",
+   "category": "点缀/车",
+   "cn": "私家车·银",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    4.7,
+    1.8
    ],
-   "bearing": 137.15,
-   "end_width_px": 81.0,
-   "deck_height_px": 40.0,
-   "rise_px": 22.0,
-   "arch_px": 52.0,
-   "generator": "gen/bridge5.py out name 137.15 319 81 22 40 145 52 0.8",
-   "note": "桥位取 OSM 孤山路 way 4326973 末端 ↔ way 28538249 起端的缺口（跨 47.4 m、方位 137.15°、轴上水面 41.3 m）；桥面宽 81 px = 12 m；hd=40 px = 6 m 真实高度，K=0.8 投影后 4.8 m，正好等于陆地裙边 landLift；rise=22 px 的拱起是真实西泠桥的驼峰；北端接孤山路（见 ROADS.gushan）"
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "car_sedan_red_01",
+   "category": "点缀/车",
+   "cn": "私家车·红",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    4.7,
+    1.8
+   ],
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "car_sedan_blue_01",
+   "category": "点缀/车",
+   "cn": "私家车·蓝",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    4.7,
+    1.8
+   ],
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "car_suv_black_01",
+   "category": "点缀/车",
+   "cn": "SUV·黑",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    4.8,
+    1.9
+   ],
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "car_suv_grey_01",
+   "category": "点缀/车",
+   "cn": "SUV·灰",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    4.8,
+    1.9
+   ],
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "car_taxi_01",
+   "category": "点缀/车",
+   "cn": "出租车",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    4.7,
+    1.8
+   ],
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "bus_city_01",
+   "category": "点缀/车",
+   "cn": "公交车",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    12,
+    2.5
+   ],
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "cart_sightseeing_01",
+   "category": "点缀/车",
+   "cn": "景区观光车",
+   "format": "svg×8航向",
+   "dir": "cars/",
+   "meta": "cars.json",
+   "size_m": [
+    5.4,
+    1.6
+   ],
+   "draw_px_per_m": 8,
+   "orientation": "按航向取 8 向中最近的一张，不旋转图片",
+   "note": "造型为通用概括，未对照照片；出租车、公交、观光车配色为假设"
+  },
+  {
+   "name": "people_walker_a",
+   "category": "点缀/人与动物",
+   "cn": "散步游客（男）",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 4,
+   "moving": true,
+   "note": "走动用，速度约 4 km/h；造型为通用概括"
+  },
+  {
+   "name": "people_walker_b",
+   "category": "点缀/人与动物",
+   "cn": "散步游客（女，遮阳帽）",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 4,
+   "moving": true,
+   "note": "走动用，速度约 4 km/h；造型为通用概括"
+  },
+  {
+   "name": "people_cyclist",
+   "category": "点缀/人与动物",
+   "cn": "骑车的人",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 4,
+   "moving": true,
+   "note": "走动用，速度约 12 km/h；造型为通用概括"
+  },
+  {
+   "name": "bird_egret_fly",
+   "category": "点缀/人与动物",
+   "cn": "飞行的白鹭",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 3,
+   "moving": true,
+   "note": "锚点为鸟身中心，无地面投影；飞行高度由程序把屏幕 y 上移约 6 米 × K × px/m，速度约 25 km/h；造型为通用概括"
+  },
+  {
+   "name": "bird_egret_stand",
+   "category": "点缀/人与动物",
+   "cn": "浅水里的白鹭",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 0.7,
+   "moving": false,
+   "note": "放在近岸浅水，f1 为低头觅食；造型为通用概括"
+  },
+  {
+   "name": "people_fisher",
+   "category": "点缀/人与动物",
+   "cn": "钓鱼的老人",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 0.5,
+   "moving": false,
+   "note": "放在岸边，航向朝向水面；造型为通用概括"
+  },
+  {
+   "name": "scene_photo_pair",
+   "category": "点缀/人与动物",
+   "cn": "拍照的游客",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 0.8,
+   "moving": false,
+   "note": "一人举手机给另一人拍照，适合断桥、三潭等点位；f1 被拍者比耶；造型为通用概括"
+  },
+  {
+   "name": "scene_kite_kid",
+   "category": "点缀/人与动物",
+   "cn": "放风筝的小孩",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 1,
+   "moving": false,
+   "note": "放在开阔草地（太子湾、柳浪闻莺草坪等）；家长在旁；造型为通用概括"
+  },
+  {
+   "name": "scene_bench_couple",
+   "category": "点缀/人与动物",
+   "cn": "长椅上的情侣",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 0.4,
+   "moving": false,
+   "note": "长椅东西向，人面朝南；放在湖边步道旁；造型为通用概括"
+  },
+  {
+   "name": "scene_tour_group",
+   "category": "点缀/人与动物",
+   "cn": "举旗的旅行团",
+   "format": "svg×2帧×航向",
+   "dir": "people/",
+   "meta": "people.json",
+   "draw_px_per_m": 16,
+   "fps": 1,
+   "moving": false,
+   "note": "导游举小红旗带 6 人；放在景点入口、断桥东端等；造型为通用概括"
   }
  ],
  "scale_note": "scale_ref 指整幅 viewBox 高度对应的单位数（256px 高 = scale_ref × TREE_UNIT）"

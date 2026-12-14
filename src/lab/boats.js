@@ -103,6 +103,7 @@ export async function loadBoats() {
       headings[d] = {
         deg: d,
         id,
+        base: BASE,
         file: h.file,
         vb: [Number(h.viewBox[0]), Number(h.viewBox[1])],
         ax: Number(h.anchor[0]), ay: Number(h.anchor[1]),
@@ -647,11 +648,30 @@ export function createBoatFleet(boatAssets, scene, opts = {}) {
       });
     },
     setPaused(p) { this.paused = !!p; },
-    update(dt) {
+    /**
+     * view 有值时，视口（外扩 10%）外的船只按 1 Hz 推进位置：
+     * 回到画面时位置是对的，但不需要每帧算 8 向贴图与尾迹。
+     * _avoid 仍然全局跑一遍——避让要靠两船的相对位置，拆开会出现穿模。
+     */
+    update(dt, view) {
       if (this.paused) return;
       this.time += dt;
       this._avoid(dt);
-      this.boats.forEach((b) => this._step(b, dt));
+      this.boats.forEach((b) => {
+        const inside = !view || (b.x >= view.minX && b.x <= view.maxX
+          && b.y >= view.minY && b.y <= view.maxY);
+        if (inside) {
+          b._offAcc = 0;
+          this._step(b, dt);
+          return;
+        }
+        b._offAcc = (b._offAcc || 0) + dt;
+        if (b._offAcc >= 1) {
+          const step = Math.min(4, b._offAcc);
+          b._offAcc = 0;
+          this._step(b, step);
+        }
+      });
     },
     _avoid() {
       const bs = this.boats;

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 36" width="15" height="36">
+<!-- people_walker_b · 散步游客（女，遮阳帽） · v1 · frame 0 · heading 45° · 锚点 (7.0, 27.4) · 16 px/m -->
+<g id="wake">
+<path fill="#1E2A2A" opacity="0.25" d="M10.9 25.3 L11.7 26.9 L11.4 28.9 L10.3 30.7 L8.4 31.9 L6.5 32.1 L4.8 31.3 L4.0 29.7 L4.3 27.7 L5.4 25.9 L7.3 24.7 L9.3 24.5 Z"/>
+</g><g id="boat">
+<path fill="#292929" stroke="#292929" stroke-width="0.35" stroke-linejoin="round" d="M7.5 25.8 L9.6 23.6 L7.9 21.9 L5.8 24.1 Z"/>
+<path fill="#131313" stroke="#131313" stroke-width="0.35" stroke-linejoin="round" d="M7.5 26.6 L9.6 24.5 L9.6 23.6 L7.5 25.8 Z"/>
+<path fill="#1C1C1C" stroke="#1C1C1C" stroke-width="0.35" stroke-linejoin="round" d="M7.5 26.6 L7.5 25.8 L5.8 24.1 L5.8 24.9 Z"/>
+<path fill="#292929" stroke="#292929" stroke-width="0.35" stroke-linejoin="round" d="M6.4 30.7 L8.6 28.6 L6.8 26.9 L4.7 29.0 Z"/>
+<path fill="#131313" stroke="#131313" stroke-width="0.35" stroke-linejoin="round" d="M6.4 31.6 L8.6 29.4 L8.6 28.6 L6.4 30.7 Z"/>
+<path fill="#1C1C1C" stroke="#1C1C1C" stroke-width="0.35" stroke-linejoin="round" d="M6.4 31.6 L6.4 30.7 L4.7 29.0 L4.7 29.9 Z"/>
+<path fill="#6D6962" stroke="#6D6962" stroke-width="0.35" stroke-linejoin="round" d="M7.5 26.4 L9.0 24.9 L9.0 15.2 L7.5 16.7 Z"/>
+<path fill="#9E9A8F" stroke="#9E9A8F" stroke-width="0.35" stroke-linejoin="round" d="M7.5 26.4 L7.5 16.7 L6.0 15.2 L6.0 24.9 Z"/>
+<path fill="#6D6962" stroke="#6D6962" stroke-width="0.35" stroke-linejoin="round" d="M6.4 31.4 L7.9 29.9 L7.9 20.1 L6.4 21.6 Z"/>
+<path fill="#9E9A8F" stroke="#9E9A8F" stroke-width="0.35" stroke-linejoin="round" d="M6.4 31.4 L6.4 21.6 L4.9 20.1 L4.9 29.9 Z"/>
+<path fill="#E2DBCD" stroke="#E2DBCD" stroke-width="0.35" stroke-linejoin="round" d="M7.5 16.7 L9.0 15.2 L7.5 13.7 L6.0 15.2 Z"/>
+<path fill="#E2DBCD" stroke="#E2DBCD" stroke-width="0.35" stroke-linejoin="round" d="M6.4 21.6 L7.9 20.1 L6.4 18.6 L4.9 20.1 Z"/>
+<path fill="#694039" stroke="#694039" stroke-width="0.35" stroke-linejoin="round" d="M5.8 14.4 L6.8 13.3 L6.8 7.1 L5.8 8.2 Z"/>
+<path fill="#995E53" stroke="#995E53" stroke-width="0.35" stroke-linejoin="round" d="M5.8 14.4 L5.8 8.2 L4.7 7.1 L4.7 13.3 Z"/>
+<path fill="#995E53" stroke="#995E53" stroke-width="0.35" stroke-linejoin="round" d="M7.6 20.7 L7.6 13.6 L3.9 10.0 L3.9 17.0 Z"/>
+<path fill="#DA8677" stroke="#DA8677" stroke-width="0.35" stroke-linejoin="round" d="M5.8 8.2 L6.8 7.1 L5.8 6.0 L4.7 7.1 Z"/>
+<path fill="#694039" stroke="#694039" stroke-width="0.35" stroke-linejoin="round" d="M7.6 20.7 L10.0 18.3 L10.0 11.2 L7.6 13.6 Z"/>
+<path fill="#694039" stroke="#694039" stroke-width="0.35" stroke-linejoin="round" d="M8.1 21.9 L9.2 20.8 L9.2 14.6 L8.1 15.7 Z"/>
+<path fill="#995E53" stroke="#995E53" stroke-width="0.35" stroke-linejoin="round" d="M8.1 21.9 L8.1 15.7 L7.1 14.6 L7.1 20.8 Z"/>
+<path fill="#DA8677" stroke="#DA8677" stroke-width="0.35" stroke-linejoin="round" d="M7.6 13.6 L10.0 11.2 L6.3 7.6 L3.9 10.0 Z"/>
+<path fill="#6A5443" stroke="#6A5443" stroke-width="0.35" stroke-linejoin="round" d="M7.0 11.5 L7.8 10.6 L7.8 9.7 L7.0 10.6 Z"/>
+<path fill="#9A7B61" stroke="#9A7B61" stroke-width="0.35" stroke-linejoin="round" d="M7.0 11.5 L7.0 10.6 L6.1 9.7 L6.1 10.6 Z"/>
+<path fill="#DCAF8B" stroke="#DCAF8B" stroke-width="0.35" stroke-linejoin="round" d="M7.0 10.6 L7.8 9.7 L7.0 8.9 L6.1 9.7 Z"/>
+<path fill="#DA8677" stroke="#DA8677" stroke-width="0.35" stroke-linejoin="round" d="M8.1 15.7 L9.2 14.6 L8.1 13.5 L7.1 14.6 Z"/>
+<circle fill="#E2B48F" cx="7.0" cy="8.2" r="2.5"/>
+<circle fill="#E8D9A8" cx="7.0" cy="6.6" r="1.4"/>
+<path fill="#E2D4A4" stroke="#E2D4A4" stroke-width="0.35" stroke-linejoin="round" d="M9.7 4.2 L10.9 7.0 L9.7 9.7 L7.0 10.9 L4.2 9.7 L3.0 7.0 L4.2 4.2 L7.0 3.0 Z"/>
+</g>
+</svg>

@@ -57,6 +57,16 @@ export const VIEWS = Object.freeze([
     id: 'sudi', name: '苏堤', scale: 1.4, center: [-1040, 260],
     hint: '苏堤六桥 · 一柳一桃 · OSM 断口',
   },
+  {
+    // 街景近观：断桥东端。人物/白鹭只在 s ≥ 6 出现。
+    // 16 px/m 正好等于人物素材的原生分辨率（people.json draw_px_per_m=16）：
+    // 1.7 m 的人在这一档是 27 px 高、位图 1:1 不发虚；8 px/m 只有 14 px，
+    // 站远一点就退化成一个色点。同时这也是相机的最大缩放档。
+    // 取景中心压在断桥东端的旅行团/拍照游客之间：原本 [240,-1700] 会让
+    // 站在 y=-1735 的旅行团贴到画面上边缘、被裁掉半个身子。
+    id: 'closeup', name: '街景', scale: 16, center: [250, -1732],
+    hint: '断桥东端 · 游人 · 白鹭',
+  },
 ]);
 
 /**
@@ -370,6 +380,7 @@ export const SCALE_TICKS = Object.freeze([
   { scale: 1.71, name: '院落' },
   { scale: 2.93, name: '细节' },
   { scale: 5.00, name: '近观' },
+  { scale: 8.00, name: '街景' },
 ]);
 
 /**
@@ -435,4 +446,55 @@ export const CARS = Object.freeze({
   refLen: 5,
   minPx: 8.5,
   boostMax: 4.2,
+});
+
+/**
+ * 运动层（船 / 车 / 人 / 鸟，统一画在一张 canvas 上）
+ * ------------------------------------------------------------------
+ * lod：按当前 s（CSS px/m）决定每一类运动物是否出现。门槛集中在这里，
+ * 改档不用翻渲染器；出现/消失都走 300 ms 淡入淡出，避免整层跳变。
+ *   s ≥ 0.18  大画舫（Brief 写 0.40；实测默认视角 s=0.34、全湖取景 s=0.20，
+ *             按 0.40 或 0.30 全湖都是一条船都没有，画面空掉。调到 0.18，
+ *             让「全湖 0.20」这一档也能留住大画舫）
+ *   s ≥ 1.50  中船 / 小船 / 公交 / 观光车
+ *   s ≥ 2.50  私家车 / SUV / 出租车
+ *   s ≥ 6.00  人物 / 白鹭 / 定点场景
+ * viewMargin：视口外扩 10% 仍算「在画面里」，这圈内正常更新动画；
+ * 之外的物体只按 1 Hz 推进路线位置（不换帧、不栅格化），回到视口时再淡入。
+ */
+export const MOTION = Object.freeze({
+  lod: Object.freeze({
+    // Brief 给的是 0.4，实测默认视角 s=0.34、全湖取景 s=0.20：
+    // 0.4 / 0.3 都会让全湖一条船都没有。大画舫压到 0.18，
+    // 其余档严格按 Brief 的 1.5 / 2.5 / 6。
+    large: 0.18, medium: 1.5, small: 1.5,
+    bus: 1.5, cart: 1.5,
+    sedan: 2.5, suv: 2.5, taxi: 2.5,
+    people: 6, egret: 6,
+  }),
+  fadeMs: 300,
+  viewMargin: 0.10,
+  offscreenStep: 1,     // 视口外每次推进 1 s
+  dprCap: 2,
+  bandMax: 3,           // 位图缓存最高 3× 素材原始像素
+});
+
+/**
+ * 人物 / 小动物参数
+ * ------------------------------------------------------------------
+ * 素材 16 px/m，缩放 = 世界 px/m ÷ 16；每人每素材 2 帧，按 people.json 的
+ * fps 循环；8 向贴图取最近一张、不旋转。锚点逐图读，脚底中心贴地。
+ * speedMult 与船车共用演示倍率：4 km/h 走路在 0.34 px/m 只有 0.4 px/s，
+ * 不乘倍率几乎看不出在动。
+ */
+export const PEOPLE = Object.freeze({
+  speedMult: BOATS.speedMult,
+  walkers: 12,
+  cyclists: 4,
+  egrets: 3,
+  walkKmh: 4,
+  cycleKmh: 12,
+  egretKmh: 25,
+  egretLiftM: 4.8,     // 屏幕 y 上移 6 m × 0.8 × s ≈ 世界 4.8 m
+  pathMarginM: 34,     // 步道两端留出的折返余量
 });

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" width="31" height="31">
+<!-- bird_egret_fly · 飞行的白鹭 · v1 · frame 1 · heading 225° · 锚点 (14.3, 12.2) · 16 px/m -->
+<g id="wake">
+</g><g id="boat">
+<path fill="#FCFCF8" stroke="#FCFCF8" stroke-width="0.35" stroke-linejoin="round" d="M12.6 13.9 L16.0 10.5 L7.0 3.0 L3.0 5.8 Z"/>
+<path fill="#2A2A2A" stroke="#2A2A2A" stroke-width="0.35" stroke-linejoin="round" d="M15.6 11.2 L20.1 6.9 L19.8 6.6 L15.3 10.9 Z"/>
+<path fill="#2A2A2A" stroke="#2A2A2A" stroke-width="0.35" stroke-linejoin="round" d="M15.4 11.2 L20.0 6.9 L20.0 6.6 L15.4 10.9 Z"/>
+<path fill="#DADAD6" stroke="#DADAD6" stroke-width="0.35" stroke-linejoin="round" d="M12.6 13.9 L16.0 10.5 L27.3 23.4 L24.5 27.3 Z"/>
+<circle fill="#F4F4F0" cx="14.3" cy="12.2" r="1.9"/>
+<circle fill="#F4F4F0" cx="11.5" cy="14.7" r="1.0"/>
+<path fill="#E0B43A" stroke="#E0B43A" stroke-width="0.35" stroke-linejoin="round" d="M11.1 15.4 L9.4 17.4 L9.1 17.1 L10.8 15.2 Z"/>
+<path fill="#E0B43A" stroke="#E0B43A" stroke-width="0.35" stroke-linejoin="round" d="M10.9 15.5 L9.2 17.4 L9.2 17.1 L10.9 15.2 Z"/>
+</g>
+</svg>

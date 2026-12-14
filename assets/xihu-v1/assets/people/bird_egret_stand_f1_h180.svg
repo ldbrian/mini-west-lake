@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 23" width="16" height="23">
+<!-- bird_egret_stand · 浅水里的白鹭 · v1 · frame 1 · heading 180° · 锚点 (7.8, 13.7) · 16 px/m -->
+<g id="wake">
+<path fill="#D9EEF0" opacity="0.5" d="M7.8 19.3 L5.4 18.6 L3.6 16.5 L3.0 13.7 L3.6 10.9 L5.4 8.9 L7.8 8.1 L10.2 8.9 L12.0 10.9 L12.6 13.7 L12.0 16.5 L10.2 18.6 Z"/>
+</g><g id="boat">
+<path fill="#2A2A2A" stroke="#2A2A2A" stroke-width="0.35" stroke-linejoin="round" d="M8.6 13.7 L8.6 8.9 L8.2 8.9 L8.2 13.7 Z"/>
+<path fill="#2A2A2A" stroke="#2A2A2A" stroke-width="0.35" stroke-linejoin="round" d="M8.4 13.9 L8.4 9.0 L8.4 8.7 L8.4 13.6 Z"/>
+<path fill="#2A2A2A" stroke="#2A2A2A" stroke-width="0.35" stroke-linejoin="round" d="M7.4 13.7 L7.4 8.9 L7.0 8.9 L7.0 13.7 Z"/>
+<path fill="#2A2A2A" stroke="#2A2A2A" stroke-width="0.35" stroke-linejoin="round" d="M7.2 13.9 L7.2 9.0 L7.2 8.7 L7.2 13.6 Z"/>
+<circle fill="#949492" cx="7.8" cy="4.9" r="1.8"/>
+<circle fill="#F4F4F0" cx="7.8" cy="7.3" r="2.6"/>
+<circle fill="#F4F4F0" cx="7.8" cy="14.0" r="0.9"/>
+<path fill="#F4F4F0" stroke="#F4F4F0" stroke-width="0.35" stroke-linejoin="round" d="M8.2 8.0 L8.2 13.4 L7.4 13.4 L7.4 8.0 Z"/>
+<path fill="#F4F4F0" stroke="#F4F4F0" stroke-width="0.35" stroke-linejoin="round" d="M7.8 8.3 L7.8 13.7 L7.8 13.1 L7.8 7.7 Z"/>
+<path fill="#E0B43A" stroke="#E0B43A" stroke-width="0.35" stroke-linejoin="round" d="M8.0 14.6 L8.0 19.0 L7.6 19.0 L7.6 14.6 Z"/>
+<path fill="#E0B43A" stroke="#E0B43A" stroke-width="0.35" stroke-linejoin="round" d="M7.8 14.8 L7.8 19.2 L7.8 18.9 L7.8 14.4 Z"/>
+</g>
+</svg>

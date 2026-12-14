@@ -1,0 +1,108 @@
+{
+  "url": "lab.html?view=0&mode=D",
+  "chrome": "headless=new --disable-gpu 1440x900",
+  "at": "2026-12-14T01:43:47.929Z",
+  "defaultScale": 0.34,
+  "fullLake": {
+    "frames": 600,
+    "elapsedMs": 10002,
+    "avgFps": 60,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "TaskDuration": 552,
+    "ScriptDuration": 131,
+    "RecalcStyleDuration": 0,
+    "LayoutDuration": 0,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "perFrame": {
+      "taskMs": 0.92,
+      "scriptMs": 0.22,
+      "styleMs": 0,
+      "layoutMs": 0
+    }
+  },
+  "duanqiaoScale": 5,
+  "duanqiao": {
+    "frames": 601,
+    "elapsedMs": 10016,
+    "avgFps": 60,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "TaskDuration": 136,
+    "ScriptDuration": 66,
+    "RecalcStyleDuration": 0,
+    "LayoutDuration": 0,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "perFrame": {
+      "taskMs": 0.23,
+      "scriptMs": 0.11,
+      "styleMs": 0,
+      "layoutMs": 0
+    }
+  },
+  "closeupScale": 8,
+  "closeup": {
+    "frames": 600,
+    "elapsedMs": 10007,
+    "avgFps": 60,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "TaskDuration": 584,
+    "ScriptDuration": 149,
+    "RecalcStyleDuration": 0,
+    "LayoutDuration": 0,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "perFrame": {
+      "taskMs": 0.97,
+      "scriptMs": 0.25,
+      "styleMs": 0,
+      "layoutMs": 0
+    }
+  },
+  "closeupMotion": "{\"drawn\":3,\"boats\":0,\"cars\":1,\"people\":2,\"bmp\":10,\"band\":3}",
+  "domNodes": 9138,
+  "dynamic": {
+    "boats": 14,
+    "cars": 18,
+    "people": 35,
+    "hasMotionCanvas": true,
+    "motion": {
+      "canvas": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "stats": {
+        "drawn": 3,
+        "boats": 0,
+        "cars": 1,
+        "people": 2,
+        "bmp": 10,
+        "band": 3
+      },
+      "bitmap": 10,
+      "loading": 0,
+      "s": 8,
+      "lodThresholds": {
+        "large": 0.3,
+        "medium": 1.5,
+        "small": 1.5,
+        "bus": 1.5,
+        "cart": 1.5,
+        "sedan": 2.5,
+        "suv": 2.5,
+        "taxi": 2.5,
+        "people": 6,
+        "egret": 6
+      },
+      "fadeMs": 300,
+      "margin": 0.1
+    }
+  }
+}

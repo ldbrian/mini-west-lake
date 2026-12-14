@@ -1,0 +1,53 @@
+{
+  "url": "lab.html?view=0&mode=D",
+  "chrome": "headless=new --disable-gpu 1440x900",
+  "at": "2026-12-14T01:13:21.403Z",
+  "defaultScale": 0.34,
+  "fullLake": {
+    "frames": 579,
+    "elapsedMs": 10031,
+    "avgFps": 57.7,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 50,
+    "TaskDuration": 1470,
+    "ScriptDuration": 126,
+    "RecalcStyleDuration": 323,
+    "LayoutDuration": 39,
+    "LayoutCount": 31,
+    "RecalcStyleCount": 31,
+    "perFrame": {
+      "taskMs": 2.54,
+      "scriptMs": 0.22,
+      "styleMs": 0.56,
+      "layoutMs": 0.07
+    }
+  },
+  "duanqiaoScale": 5,
+  "duanqiao": {
+    "frames": 600,
+    "elapsedMs": 10010,
+    "avgFps": 59.9,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "TaskDuration": 1183,
+    "ScriptDuration": 104,
+    "RecalcStyleDuration": 107,
+    "LayoutDuration": 90,
+    "LayoutCount": 391,
+    "RecalcStyleCount": 391,
+    "perFrame": {
+      "taskMs": 1.97,
+      "scriptMs": 0.17,
+      "styleMs": 0.18,
+      "layoutMs": 0.15
+    }
+  },
+  "domNodes": 23165,
+  "dynamic": {
+    "boats": 14,
+    "cars": 41,
+    "hasMotionCanvas": false
+  }
+}

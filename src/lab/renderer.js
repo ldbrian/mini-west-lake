@@ -10,7 +10,7 @@
  *
  * 素材策略 A/B/C 只影响 actors 的取源方式；地形/水面/投影三种模式共用。
  */
-import { PALETTE, RELIEF, BOATS, CARS } from './config.js';
+import { PALETTE, RELIEF, MOTION } from './config.js';
 import { buildScene, spriteTransform, inRing, r1 } from './scene.js';
 import * as proc from './sprites.js';
 import { TREE_UNIT_M, tintStyle } from './assets-v1.js';
@@ -31,21 +31,6 @@ const EXTERNAL = {
   pavilionTower: 'assets/lab/pavilionTower.svg',
   stoneLantern: 'assets/lab/stoneLantern.svg',
 };
-
-/** 尾迹泡沫透明度：全速 1，停船 0；深色吃水阴影留在符号里不受影响 */
-const itemWake = (node, wake) => {
-  node.style.setProperty('--wake', Math.max(0, Math.min(1, wake)).toFixed(2));
-};
-
-/**
- * 动态物投影放大：同一队（船/车）共用一个倍率，所以彼此的相对大小永远是准的。
- * 屏幕不足 minPx 就按比例补到 minPx，补到 boostMax 为止；近景收敛回 sizeBoost。
- */
-const dynBoost = (conf, scale) => Math.min(
-  conf.boostMax,
-  Math.max(conf.sizeBoost, conf.minPx / (conf.refLen * Math.max(0.02, scale))),
-);
-
 
 /** 程序化树 kind → v1 资产家族 */
 const FAMILY_BY_KIND = {
@@ -82,6 +67,8 @@ export class MiniRenderer {
     this.carFleet = null;
     this.carItems = [];
     this._carBoost = 1;
+    this.peopleFleet = null;
+    this.motion = null;
     this.staticVisible = [];
     this._camKey = '';
     // 图层缓存：冻结 viewBox 后相机的平移只靠 CSS transform 呈现，
@@ -715,71 +702,80 @@ export class MiniRenderer {
   }
 
   // ------------------------------------------------------------------
-  // 船只：独立于静态 actors，按锚点 y 与树/桥/地标一起排序
+  // 动态物（船 / 车 / 人 / 鸟）全部交给 canvas 运动层
   // ------------------------------------------------------------------
+  // DOM 里不再有船/车的 <use> 节点：每帧改 transform 会让浏览器重算整棵
+  // SVG 的样式（见 docs/LAYER_CACHE.md），canvas 只重画几十个 drawImage。
 
-  /** 每张船图只进 defs 一次；每艘船只持有一个 <use> 引用当前航向 */
   setBoatFleet(fleet) {
     this.boatFleet = fleet;
-    (fleet.symbols || []).forEach((symbol) => {
-      this.defs.appendChild(document.adoptNode(symbol));
-    });
-    const g = this.layers.actors;
-    this.boatItems = fleet.boats.map((b) => {
-      const node = el('g', {
-        class: `ml-actor ml-actor-boat ml-boat-${b.key}`,
-        'data-uid': b.uid,
-      });
-      const use = el('use', {
-        href: `#${b.art.id}`,
-        width: b.art.vb[0],
-        height: b.art.vb[1],
-      });
-      node.appendChild(use);
-      itemWake(node, b.wake);
-      const item = {
-        uid: b.uid, kind: 'boat', boat: b,
-        x: b.x, y: b.y, spriteDef: b.art,
-        node, use, artId: b.art.id, wakeStr: b.wake.toFixed(2),
-      };
-      node.setAttribute('transform', this._boatTransform(item));
-      g.appendChild(node);
-      return item;
-    });
-    this.stats.boatsTotal = this.boatItems.length;
-    this._syncBoats();
-    this.render();
+    this.boatItems = [];
+    this.stats.boatsTotal = fleet.boats.length;
+    this.stats.boats = fleet.boats.length;
+    this._syncMotionFleets();
   }
 
-  /**
-   * 素材 8 px/m：整体缩小 1/8，再按锚点把船体中心水线对到世界坐标。
-   * ÷8 之上再乘一个投影放大系数（_boatBoost，见 config BOATS）：
-   * 远看保证 12 m 参照体不小于 12 px，近景收敛到 1.5 倍。
-   */
-  _boatTransform(item) {
-    const art = item.spriteDef;
-    const k = (0.125 * this._boatBoost).toFixed(4);
-    return `translate(${item.x.toFixed(2)} ${item.y.toFixed(2)}) `
-      + `scale(${k}) translate(${(-art.ax).toFixed(2)} ${(-art.ay).toFixed(2)})`;
+  setCarFleet(fleet) {
+    this.carFleet = fleet;
+    this.carItems = [];
+    this.stats.carsTotal = fleet.cars.length;
+    this.stats.cars = fleet.cars.length;
+    this._syncMotionFleets();
   }
 
-  /** 动态物（船 + 车）共用一条刷新节拍：一帧最多一次整层重排 */
-  tickDynamic(dt, doRender = true) {
-    let moved = false;
-    if (this.boatFleet && !this.boatFleet.paused) { this.boatFleet.update(dt); moved = true; }
-    if (this.carFleet && !this.carFleet.paused) { this.carFleet.update(dt); moved = true; }
-    if (!moved) return null;
-    this._dynSync = (this._dynSync || 0) + dt;
-    // 全湖一帧要重绘 1500 多棵树和整片地形，而车这时只有一两像素，2 Hz 足够；
-    // 湖岸档 7 Hz；一隅以近贴 60 Hz。速度从 ×10 降到 ×3 后每帧位移只有原来的
-    // 1/3，节拍按「跳步不超过旧值」放宽（0.5/0.24/0.09 → 0.6/0.32/0.14），
-    // 重绘次数同步下降，既更顺也更省。
-    const s = Math.max(0.05, this.camera.scale);
-    const interval = s < CARS.hideBelowScale ? 0.6
-      : s < 0.45 ? 0.32 : s < 1.1 ? 0.14 : 1 / 60;
-    if (this._dynSync >= interval) {
-      this._dynSync = 0;
-      if (doRender) this.render();
+  setPeopleFleet(fleet) {
+    this.peopleFleet = fleet;
+    this.stats.people = fleet ? fleet.actors.length : 0;
+    this._syncMotionFleets();
+  }
+
+  attachMotion(motion) {
+    this.motion = motion;
+    motion.setOccluders((x, y) => this.occludersAt(x, y));
+    this._syncMotionFleets();
+  }
+
+  _syncMotionFleets() {
+    if (!this.motion) return;
+    this.motion.attach({
+      boats: this.boatFleet,
+      cars: this.carFleet,
+      people: this.peopleFleet,
+    });
+  }
+
+  /** 一帧：推进所有运动物；doDraw 为 false 时只推进不重画（飞行动画帧） */
+  tickDynamic(dt, doDraw = true) {
+    const motion = this.motion;
+    if (!motion) return null;
+    const vb = this.viewBoxFreeze || this.camera.viewBox;
+    const mx = vb.width * MOTION.viewMargin;
+    const my = vb.height * MOTION.viewMargin;
+    const view = {
+      minX: vb.minX - mx, maxX: vb.maxX + mx,
+      minY: vb.minY - my, maxY: vb.maxY + my,
+    };
+    motion.update(dt, view);
+    if (doDraw) {
+      // 世界→视口矩阵直接问 SVG：图层缓存期间它把 CSS 平移/缩放都算进去了，
+      // canvas 因此和地图严丝合缝，不用第二套相机状态。
+      const m = this.screenCTM ? this.screenCTM() : null;
+      const screen = m && m.a
+        ? { s: m.a, ox: m.e, oy: m.f, dt }
+        : {
+          s: Math.max(0.02, this.camera.scale),
+          ox: -500 + (0 - vb.minX) * this.camera.scale,
+          oy: -500 + (0 - vb.minY) * this.camera.scale,
+          dt,
+        };
+      motion.draw(screen);
+      const st = motion.stats;
+      this.stats.motion = { ...st };
+      this.stats.boats = st.boats;
+      this.stats.cars = st.cars;
+      this.stats.carsMoving = st.cars;
+      this.stats.people = st.people;
+      this.stats.motionDrawn = st.drawn;
     }
     return this.boatFleet || this.carFleet;
   }
@@ -789,169 +785,53 @@ export class MiniRenderer {
     return this.tickDynamic(dt);
   }
 
-  /** 每帧只动船：换图、变换、--wake、按锚点 y 插进静态队列 */
-  _syncBoats() {
-    if (!this.boatItems.length) return;
-    const cam = this.camera;
-    const v = cam.viewBox;
-    const margin = 260 / cam.scale;
-    const hideSmall = cam.scale < BOATS.hideSmallBelowScale;
-    this._boatBoost = dynBoost(BOATS, cam.scale);
-    const shown = [];
-    this.boatItems.forEach((item) => {
-      const b = item.boat;
-      const off = b.x < v.minX - margin || b.x > v.maxX + margin
-        || b.y < v.minY - margin || b.y > v.maxY + margin;
-      if (off || (b.key === 'small' && hideSmall)) {
-        item.node.style.display = 'none';
-        return;
-      }
-      item.node.style.display = '';
-      item.x = b.x;
-      item.y = b.y;
-      const art = b.art;
-      if (item.artId !== art.id) {
-        item.artId = art.id;
-        item.spriteDef = art;
-        item.use.setAttribute('href', `#${art.id}`);
-        item.use.setAttribute('width', art.vb[0]);
-        item.use.setAttribute('height', art.vb[1]);
-      }
-      const tf = this._boatTransform(item);
-      if (tf !== item._tf) {
-        item._tf = tf;
-        item.node.setAttribute('transform', tf);
-      }
-      const w = b.wake.toFixed(2);
-      if (w !== item.wakeStr) {
-        item.wakeStr = w;
-        itemWake(item.node, b.wake);
-      }
-      shown.push(item);
+  /**
+   * 遮挡网格：乔木（阔叶/柳/松/桃），格 64 m，只存树干。
+   *
+   * canvas 整体压在静态层上方，所以「树在物体前面」时只能挖洞。实测按
+   * assetWorldH 拟合的树冠椭圆比实际绘制范围大不少：白堤上一名走在空路
+   * 中间的行人会被整块擦掉。宁可保留「人从树冠前掠过」这个瑕疵，也不
+   * 能把空地上的人裁没，因此这里只挖树干那条贴地窄带。
+   * 树冠遮挡的观感差异记录在 docs/MOTION_LAYER.md「已知限制」。
+   */
+  _buildOccluderGrid() {
+    const cell = 64;
+    const grid = new Map();
+    (this.staticVisible || []).forEach((it) => {
+      if (!['broadleaf', 'willow', 'pine', 'peach'].includes(it.kind)) return;
+      const H = Math.max(0, it.assetWorldH || it.worldH || 38);
+      if (H < 8) return;
+      const y = it._anchorY ?? it.y;
+      const key = `${Math.floor(it.x / cell)},${Math.floor(y / cell)}`;
+      let list = grid.get(key);
+      if (!list) { list = []; grid.set(key, list); }
+      list.push({ x: it.x, y, w: Math.max(0.7, H * 0.055), h: Math.max(4, H * 0.42) });
     });
-    shown.sort((a, b) => a.y - b.y);
-
-    // 静态队列已按锚点 y 排好；每艘船只插到它该在的那一格
-    const sv = this.staticVisible;
-    const g = this.layers.actors;
-    shown.forEach((item) => {
-      let lo = 0;
-      let hi = sv.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (sv[mid]._anchorY <= item.y) lo = mid + 1;
-        else hi = mid;
-      }
-      const ref = sv[lo] ? sv[lo].node : null;
-      if (ref) {
-        if (item.node.nextSibling !== ref) g.insertBefore(item.node, ref);
-      } else if (g.lastChild !== item.node) {
-        g.appendChild(item.node);
-      }
-    });
-    this.stats.boats = shown.length;
+    this._ocGrid = { cell, grid };
   }
 
-  /** 车辆：素材 8 px/m，锚点是车身中心地面，逐图从 cars.json 读；同样带投影放大 */
-  _carTransform(item) {
-    const art = item.spriteDef;
-    const k = (0.125 * this._carBoost).toFixed(4);
-    return `translate(${item.x.toFixed(2)} ${item.y.toFixed(2)}) `
-      + `scale(${k}) translate(${(-art.ax).toFixed(2)} ${(-art.ay).toFixed(2)})`;
+  occludersAt(x, y, pad = 1.3) {
+    const g = this._ocGrid;
+    if (!g) return null;
+    const cx = Math.floor(x / g.cell);
+    const cy = Math.floor(y / g.cell);
+    let out = null;
+    for (let i = cx - 2; i <= cx + 2; i += 1) {
+      for (let j = cy - 2; j <= cy + 2; j += 1) {
+        const list = g.grid.get(`${i},${j}`);
+        if (!list) continue;
+        list.forEach((o) => {
+          if (o.y <= y + 0.6) return;                  // 树在物体后面，不用挡
+          if (o.y - y > 22) return;                    // 太远的树不当前景
+          if (Math.abs(o.x - x) > o.w * 0.5 + pad) return;
+          if (!out) out = [];
+          out.push(o);
+        });
+      }
+    }
+    return out;
   }
 
-  /** 每张车图只进 defs 一次；每辆车持有一个 <use> 引用当前航向 */
-  setCarFleet(fleet) {
-    this.carFleet = fleet;
-    (fleet.symbols || []).forEach((symbol) => {
-      this.defs.appendChild(document.adoptNode(symbol));
-    });
-    const g = this.layers.actors;
-    this.carItems = fleet.cars.map((c) => {
-      const node = el('g', {
-        class: `ml-actor ml-actor-car ml-car-${c.key}`,
-        'data-uid': c.uid,
-      });
-      const use = el('use', {
-        href: `#${c.art.id}`,
-        width: c.art.vb[0],
-        height: c.art.vb[1],
-      });
-      node.appendChild(use);
-      const item = {
-        uid: c.uid, kind: 'car', car: c,
-        x: c.x, y: c.y, spriteDef: c.art,
-        node, use, artId: c.art.id,
-      };
-      node.setAttribute('transform', this._carTransform(item));
-      g.appendChild(node);
-      return item;
-    });
-    this.stats.carsTotal = this.carItems.length;
-    this._syncCars();
-    this.render();
-  }
-
-  /** 车辆可见性 / 换图 / 按锚点 y 插进静态队列（与船共用同一套排序） */
-  _syncCars() {
-    if (!this.carItems?.length) return;
-    const cam = this.camera;
-    const v = cam.viewBox;
-    const margin = 200 / cam.scale;
-    // 全湖时连公交都只有 2 px，整层隐藏；湖岸档起才显示
-    const hideAll = cam.scale < CARS.hideBelowScale;
-    this._carBoost = dynBoost(CARS, cam.scale);
-    const shown = [];
-    let moving = 0;
-    this.carItems.forEach((item) => {
-      const c = item.car;
-      const off = c.x < v.minX - margin || c.x > v.maxX + margin
-        || c.y < v.minY - margin || c.y > v.maxY + margin;
-      if (off || hideAll) {
-        if (item.node.style.display !== 'none') item.node.style.display = 'none';
-        return;
-      }
-      item.node.style.display = '';
-      item.x = c.x;
-      item.y = c.y;
-      const art = c.art;
-      if (item.artId !== art.id) {
-        item.artId = art.id;
-        item.spriteDef = art;
-        item.use.setAttribute('href', `#${art.id}`);
-        item.use.setAttribute('width', art.vb[0]);
-        item.use.setAttribute('height', art.vb[1]);
-      }
-      const tf = this._carTransform(item);
-      if (tf !== item._tf) {
-        item._tf = tf;
-        item.node.setAttribute('transform', tf);
-      }
-      if (c.speed > 0.5) moving += 1;
-      shown.push(item);
-    });
-    shown.sort((a, b) => a.y - b.y);
-
-    const sv = this.staticVisible;
-    const g = this.layers.actors;
-    shown.forEach((item) => {
-      let lo = 0;
-      let hi = sv.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (sv[mid]._anchorY <= item.y) lo = mid + 1;
-        else hi = mid;
-      }
-      const ref = sv[lo] ? sv[lo].node : null;
-      if (ref) {
-        if (item.node.nextSibling !== ref) g.insertBefore(item.node, ref);
-      } else if (g.lastChild !== item.node) {
-        g.appendChild(item.node);
-      }
-    });
-    this.stats.cars = shown.length;
-    this.stats.carsMoving = moving;
-  }
 
   /** 相机变化才重排静态物；船每帧单独插队 */
   /** 静态物排一次：算锚点 y、排序、按序塞进 actors 层（此后不再动顺序） */
@@ -969,6 +849,7 @@ export class MiniRenderer {
     this.layers.actors.appendChild(frag);
     this.staticVisible = items;
     this._staticOrdered = true;
+    this._buildOccluderGrid();
   }
 
   /**
@@ -1048,8 +929,6 @@ export class MiniRenderer {
       this._syncLabels();
       this._syncPlaceholders();
     }
-    this._syncBoats();
-    this._syncCars();
 
     const now = performance.now();
     // 调试面板才统计 DOM：2.4 万节点 querySelectorAll('*') 一次十几毫秒，

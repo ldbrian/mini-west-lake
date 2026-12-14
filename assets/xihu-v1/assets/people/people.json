@@ -1,0 +1,1178 @@
+[
+ {
+  "name": "people_walker_a",
+  "category": "点缀/人与动物",
+  "cn": "散步游客（男）",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 4,
+  "headings": {
+   "0": [
+    {
+     "file": "people_walker_a_f0_h000.svg",
+     "viewBox": [
+      16,
+      34
+     ],
+     "anchor": [
+      7.5,
+      26.1
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h000.svg",
+     "viewBox": [
+      16,
+      34
+     ],
+     "anchor": [
+      7.5,
+      26.1
+     ]
+    }
+   ],
+   "45": [
+    {
+     "file": "people_walker_a_f0_h045.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      6.2,
+      26.2
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h045.svg",
+     "viewBox": [
+      17,
+      35
+     ],
+     "anchor": [
+      8.1,
+      26.2
+     ]
+    }
+   ],
+   "90": [
+    {
+     "file": "people_walker_a_f0_h090.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.5,
+      26.5
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h090.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.5,
+      26.5
+     ]
+    }
+   ],
+   "135": [
+    {
+     "file": "people_walker_a_f0_h135.svg",
+     "viewBox": [
+      17,
+      35
+     ],
+     "anchor": [
+      8.1,
+      26.9
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h135.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.9,
+      26.9
+     ]
+    }
+   ],
+   "180": [
+    {
+     "file": "people_walker_a_f0_h180.svg",
+     "viewBox": [
+      16,
+      35
+     ],
+     "anchor": [
+      7.9,
+      27.0
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h180.svg",
+     "viewBox": [
+      16,
+      35
+     ],
+     "anchor": [
+      7.9,
+      27.0
+     ]
+    }
+   ],
+   "225": [
+    {
+     "file": "people_walker_a_f0_h225.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.9,
+      26.9
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h225.svg",
+     "viewBox": [
+      17,
+      33
+     ],
+     "anchor": [
+      8.1,
+      26.9
+     ]
+    }
+   ],
+   "270": [
+    {
+     "file": "people_walker_a_f0_h270.svg",
+     "viewBox": [
+      15,
+      33
+     ],
+     "anchor": [
+      7.5,
+      26.5
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h270.svg",
+     "viewBox": [
+      15,
+      33
+     ],
+     "anchor": [
+      7.5,
+      26.5
+     ]
+    }
+   ],
+   "315": [
+    {
+     "file": "people_walker_a_f0_h315.svg",
+     "viewBox": [
+      17,
+      33
+     ],
+     "anchor": [
+      8.1,
+      26.2
+     ]
+    },
+    {
+     "file": "people_walker_a_f1_h315.svg",
+     "viewBox": [
+      15,
+      34
+     ],
+     "anchor": [
+      6.2,
+      26.2
+     ]
+    }
+   ]
+  },
+  "moving": true,
+  "note": "走动用，速度约 4 km/h；造型为通用概括"
+ },
+ {
+  "name": "people_walker_b",
+  "category": "点缀/人与动物",
+  "cn": "散步游客（女，遮阳帽）",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 4,
+  "headings": {
+   "0": [
+    {
+     "file": "people_walker_b_f0_h000.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.3,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h000.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.3,
+      27.4
+     ]
+    }
+   ],
+   "45": [
+    {
+     "file": "people_walker_b_f0_h045.svg",
+     "viewBox": [
+      15,
+      36
+     ],
+     "anchor": [
+      7.0,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h045.svg",
+     "viewBox": [
+      16,
+      36
+     ],
+     "anchor": [
+      7.8,
+      27.4
+     ]
+    }
+   ],
+   "90": [
+    {
+     "file": "people_walker_b_f0_h090.svg",
+     "viewBox": [
+      15,
+      36
+     ],
+     "anchor": [
+      7.3,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h090.svg",
+     "viewBox": [
+      15,
+      36
+     ],
+     "anchor": [
+      7.3,
+      27.4
+     ]
+    }
+   ],
+   "135": [
+    {
+     "file": "people_walker_b_f0_h135.svg",
+     "viewBox": [
+      16,
+      36
+     ],
+     "anchor": [
+      7.8,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h135.svg",
+     "viewBox": [
+      15,
+      36
+     ],
+     "anchor": [
+      7.7,
+      27.4
+     ]
+    }
+   ],
+   "180": [
+    {
+     "file": "people_walker_b_f0_h180.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.7,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h180.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.7,
+      27.4
+     ]
+    }
+   ],
+   "225": [
+    {
+     "file": "people_walker_b_f0_h225.svg",
+     "viewBox": [
+      15,
+      36
+     ],
+     "anchor": [
+      7.7,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h225.svg",
+     "viewBox": [
+      16,
+      34
+     ],
+     "anchor": [
+      7.8,
+      27.4
+     ]
+    }
+   ],
+   "270": [
+    {
+     "file": "people_walker_b_f0_h270.svg",
+     "viewBox": [
+      15,
+      33
+     ],
+     "anchor": [
+      7.3,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h270.svg",
+     "viewBox": [
+      15,
+      33
+     ],
+     "anchor": [
+      7.3,
+      27.4
+     ]
+    }
+   ],
+   "315": [
+    {
+     "file": "people_walker_b_f0_h315.svg",
+     "viewBox": [
+      16,
+      34
+     ],
+     "anchor": [
+      7.8,
+      27.4
+     ]
+    },
+    {
+     "file": "people_walker_b_f1_h315.svg",
+     "viewBox": [
+      15,
+      35
+     ],
+     "anchor": [
+      7.0,
+      27.4
+     ]
+    }
+   ]
+  },
+  "moving": true,
+  "note": "走动用，速度约 4 km/h；造型为通用概括"
+ },
+ {
+  "name": "people_cyclist",
+  "category": "点缀/人与动物",
+  "cn": "骑车的人",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 4,
+  "headings": {
+   "0": [
+    {
+     "file": "people_cyclist_f0_h000.svg",
+     "viewBox": [
+      17,
+      46
+     ],
+     "anchor": [
+      7.0,
+      27.4
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h000.svg",
+     "viewBox": [
+      17,
+      46
+     ],
+     "anchor": [
+      7.0,
+      27.4
+     ]
+    }
+   ],
+   "45": [
+    {
+     "file": "people_cyclist_f0_h045.svg",
+     "viewBox": [
+      29,
+      43
+     ],
+     "anchor": [
+      13.1,
+      27.9
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h045.svg",
+     "viewBox": [
+      29,
+      43
+     ],
+     "anchor": [
+      13.1,
+      27.9
+     ]
+    }
+   ],
+   "90": [
+    {
+     "file": "people_cyclist_f0_h090.svg",
+     "viewBox": [
+      37,
+      36
+     ],
+     "anchor": [
+      18.2,
+      26.9
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h090.svg",
+     "viewBox": [
+      37,
+      36
+     ],
+     "anchor": [
+      18.2,
+      26.9
+     ]
+    }
+   ],
+   "135": [
+    {
+     "file": "people_cyclist_f0_h135.svg",
+     "viewBox": [
+      29,
+      43
+     ],
+     "anchor": [
+      14.9,
+      27.2
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h135.svg",
+     "viewBox": [
+      29,
+      43
+     ],
+     "anchor": [
+      14.9,
+      27.2
+     ]
+    }
+   ],
+   "180": [
+    {
+     "file": "people_cyclist_f0_h180.svg",
+     "viewBox": [
+      17,
+      46
+     ],
+     "anchor": [
+      9.1,
+      27.4
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h180.svg",
+     "viewBox": [
+      17,
+      46
+     ],
+     "anchor": [
+      9.1,
+      27.4
+     ]
+    }
+   ],
+   "225": [
+    {
+     "file": "people_cyclist_f0_h225.svg",
+     "viewBox": [
+      29,
+      41
+     ],
+     "anchor": [
+      14.9,
+      27.2
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h225.svg",
+     "viewBox": [
+      29,
+      41
+     ],
+     "anchor": [
+      14.9,
+      27.2
+     ]
+    }
+   ],
+   "270": [
+    {
+     "file": "people_cyclist_f0_h270.svg",
+     "viewBox": [
+      37,
+      34
+     ],
+     "anchor": [
+      18.2,
+      26.9
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h270.svg",
+     "viewBox": [
+      37,
+      34
+     ],
+     "anchor": [
+      18.2,
+      26.9
+     ]
+    }
+   ],
+   "315": [
+    {
+     "file": "people_cyclist_f0_h315.svg",
+     "viewBox": [
+      29,
+      42
+     ],
+     "anchor": [
+      13.1,
+      27.9
+     ]
+    },
+    {
+     "file": "people_cyclist_f1_h315.svg",
+     "viewBox": [
+      29,
+      42
+     ],
+     "anchor": [
+      13.1,
+      27.9
+     ]
+    }
+   ]
+  },
+  "moving": true,
+  "note": "走动用，速度约 12 km/h；造型为通用概括"
+ },
+ {
+  "name": "bird_egret_fly",
+  "category": "点缀/人与动物",
+  "cn": "飞行的白鹭",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 3,
+  "headings": {
+   "0": [
+    {
+     "file": "bird_egret_fly_f0_h000.svg",
+     "viewBox": [
+      37,
+      22
+     ],
+     "anchor": [
+      18.2,
+      10.4
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h000.svg",
+     "viewBox": [
+      37,
+      22
+     ],
+     "anchor": [
+      18.2,
+      10.4
+     ]
+    }
+   ],
+   "45": [
+    {
+     "file": "bird_egret_fly_f0_h045.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      16.0,
+      18.8
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h045.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      16.0,
+      10.5
+     ]
+    }
+   ],
+   "90": [
+    {
+     "file": "bird_egret_fly_f0_h090.svg",
+     "viewBox": [
+      22,
+      37
+     ],
+     "anchor": [
+      11.0,
+      22.7
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h090.svg",
+     "viewBox": [
+      22,
+      37
+     ],
+     "anchor": [
+      11.0,
+      14.4
+     ]
+    }
+   ],
+   "135": [
+    {
+     "file": "bird_egret_fly_f0_h135.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      16.0,
+      20.5
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h135.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      16.0,
+      12.2
+     ]
+    }
+   ],
+   "180": [
+    {
+     "file": "bird_egret_fly_f0_h180.svg",
+     "viewBox": [
+      37,
+      22
+     ],
+     "anchor": [
+      18.2,
+      11.5
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h180.svg",
+     "viewBox": [
+      37,
+      22
+     ],
+     "anchor": [
+      18.2,
+      10.9
+     ]
+    }
+   ],
+   "225": [
+    {
+     "file": "bird_egret_fly_f0_h225.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      14.3,
+      20.5
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h225.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      14.3,
+      12.2
+     ]
+    }
+   ],
+   "270": [
+    {
+     "file": "bird_egret_fly_f0_h270.svg",
+     "viewBox": [
+      22,
+      37
+     ],
+     "anchor": [
+      10.2,
+      22.7
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h270.svg",
+     "viewBox": [
+      22,
+      37
+     ],
+     "anchor": [
+      10.2,
+      14.4
+     ]
+    }
+   ],
+   "315": [
+    {
+     "file": "bird_egret_fly_f0_h315.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      14.3,
+      18.8
+     ]
+    },
+    {
+     "file": "bird_egret_fly_f1_h315.svg",
+     "viewBox": [
+      31,
+      31
+     ],
+     "anchor": [
+      14.3,
+      10.5
+     ]
+    }
+   ]
+  },
+  "moving": true,
+  "note": "锚点为鸟身中心，无地面投影；飞行高度由程序把屏幕 y 上移约 6 米 × K × px/m，速度约 25 km/h；造型为通用概括"
+ },
+ {
+  "name": "bird_egret_stand",
+  "category": "点缀/人与动物",
+  "cn": "浅水里的白鹭",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 0.7,
+  "headings": {
+   "0": [
+    {
+     "file": "bird_egret_stand_f0_h000.svg",
+     "viewBox": [
+      16,
+      28
+     ],
+     "anchor": [
+      7.8,
+      19.3
+     ]
+    },
+    {
+     "file": "bird_egret_stand_f1_h000.svg",
+     "viewBox": [
+      16,
+      23
+     ],
+     "anchor": [
+      7.8,
+      14.0
+     ]
+    }
+   ],
+   "90": [
+    {
+     "file": "bird_egret_stand_f0_h090.svg",
+     "viewBox": [
+      18,
+      24
+     ],
+     "anchor": [
+      8.6,
+      15.2
+     ]
+    },
+    {
+     "file": "bird_egret_stand_f1_h090.svg",
+     "viewBox": [
+      19,
+      21
+     ],
+     "anchor": [
+      8.6,
+      12.2
+     ]
+    }
+   ],
+   "180": [
+    {
+     "file": "bird_egret_stand_f0_h180.svg",
+     "viewBox": [
+      16,
+      23
+     ],
+     "anchor": [
+      7.8,
+      13.7
+     ]
+    },
+    {
+     "file": "bird_egret_stand_f1_h180.svg",
+     "viewBox": [
+      16,
+      23
+     ],
+     "anchor": [
+      7.8,
+      13.7
+     ]
+    }
+   ],
+   "270": [
+    {
+     "file": "bird_egret_stand_f0_h270.svg",
+     "viewBox": [
+      18,
+      24
+     ],
+     "anchor": [
+      8.6,
+      15.2
+     ]
+    },
+    {
+     "file": "bird_egret_stand_f1_h270.svg",
+     "viewBox": [
+      19,
+      21
+     ],
+     "anchor": [
+      10.2,
+      12.2
+     ]
+    }
+   ]
+  },
+  "moving": false,
+  "note": "放在近岸浅水，f1 为低头觅食；造型为通用概括"
+ },
+ {
+  "name": "people_fisher",
+  "category": "点缀/人与动物",
+  "cn": "钓鱼的老人",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 0.5,
+  "headings": {
+   "0": [
+    {
+     "file": "people_fisher_f0_h000.svg",
+     "viewBox": [
+      17,
+      81
+     ],
+     "anchor": [
+      7.2,
+      69.2
+     ]
+    },
+    {
+     "file": "people_fisher_f1_h000.svg",
+     "viewBox": [
+      17,
+      78
+     ],
+     "anchor": [
+      7.2,
+      66.0
+     ]
+    }
+   ],
+   "90": [
+    {
+     "file": "people_fisher_f0_h090.svg",
+     "viewBox": [
+      57,
+      38
+     ],
+     "anchor": [
+      11.0,
+      27.7
+     ]
+    },
+    {
+     "file": "people_fisher_f1_h090.svg",
+     "viewBox": [
+      57,
+      34
+     ],
+     "anchor": [
+      11.0,
+      24.5
+     ]
+    }
+   ],
+   "180": [
+    {
+     "file": "people_fisher_f0_h180.svg",
+     "viewBox": [
+      17,
+      71
+     ],
+     "anchor": [
+      9.4,
+      25.0
+     ]
+    },
+    {
+     "file": "people_fisher_f1_h180.svg",
+     "viewBox": [
+      17,
+      71
+     ],
+     "anchor": [
+      9.4,
+      25.0
+     ]
+    }
+   ],
+   "270": [
+    {
+     "file": "people_fisher_f0_h270.svg",
+     "viewBox": [
+      57,
+      34
+     ],
+     "anchor": [
+      45.4,
+      27.7
+     ]
+    },
+    {
+     "file": "people_fisher_f1_h270.svg",
+     "viewBox": [
+      57,
+      31
+     ],
+     "anchor": [
+      45.4,
+      24.5
+     ]
+    }
+   ]
+  },
+  "moving": false,
+  "note": "放在岸边，航向朝向水面；造型为通用概括"
+ },
+ {
+  "name": "scene_photo_pair",
+  "category": "点缀/人与动物",
+  "cn": "拍照的游客",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 0.8,
+  "headings": {
+   "180": [
+    {
+     "file": "scene_photo_pair_f0_h180.svg",
+     "viewBox": [
+      16,
+      67
+     ],
+     "anchor": [
+      7.9,
+      46.2
+     ]
+    },
+    {
+     "file": "scene_photo_pair_f1_h180.svg",
+     "viewBox": [
+      16,
+      67
+     ],
+     "anchor": [
+      7.9,
+      46.2
+     ]
+    }
+   ]
+  },
+  "moving": false,
+  "note": "一人举手机给另一人拍照，适合断桥、三潭等点位；f1 被拍者比耶；造型为通用概括"
+ },
+ {
+  "name": "scene_kite_kid",
+  "category": "点缀/人与动物",
+  "cn": "放风筝的小孩",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 1,
+  "headings": {
+   "180": [
+    {
+     "file": "scene_kite_kid_f0_h180.svg",
+     "viewBox": [
+      47,
+      49
+     ],
+     "anchor": [
+      27.8,
+      42.4
+     ]
+    },
+    {
+     "file": "scene_kite_kid_f1_h180.svg",
+     "viewBox": [
+      53,
+      49
+     ],
+     "anchor": [
+      34.2,
+      42.4
+     ]
+    }
+   ]
+  },
+  "moving": false,
+  "note": "放在开阔草地（太子湾、柳浪闻莺草坪等）；家长在旁；造型为通用概括"
+ },
+ {
+  "name": "scene_bench_couple",
+  "category": "点缀/人与动物",
+  "cn": "长椅上的情侣",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 0.4,
+  "headings": {
+   "180": [
+    {
+     "file": "scene_bench_couple_f0_h180.svg",
+     "viewBox": [
+      35,
+      33
+     ],
+     "anchor": [
+      17.4,
+      24.9
+     ]
+    },
+    {
+     "file": "scene_bench_couple_f1_h180.svg",
+     "viewBox": [
+      35,
+      33
+     ],
+     "anchor": [
+      17.4,
+      24.9
+     ]
+    }
+   ]
+  },
+  "moving": false,
+  "note": "长椅东西向，人面朝南；放在湖边步道旁；造型为通用概括"
+ },
+ {
+  "name": "scene_tour_group",
+  "category": "点缀/人与动物",
+  "cn": "举旗的旅行团",
+  "version": 1,
+  "draw_px_per_m": 16,
+  "fps": 1,
+  "headings": {
+   "180": [
+    {
+     "file": "scene_tour_group_f0_h180.svg",
+     "viewBox": [
+      37,
+      75
+     ],
+     "anchor": [
+      19.9,
+      53.0
+     ]
+    },
+    {
+     "file": "scene_tour_group_f1_h180.svg",
+     "viewBox": [
+      37,
+      75
+     ],
+     "anchor": [
+      19.9,
+      53.0
+     ]
+    }
+   ]
+  },
+  "moving": false,
+  "note": "导游举小红旗带 6 人；放在景点入口、断桥东端等；造型为通用概括"
+ }
+]

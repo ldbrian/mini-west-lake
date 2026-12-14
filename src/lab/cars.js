@@ -22,11 +22,14 @@ const KMH = 1 / 3.6;
 
 /** 车辆分组：数量、可选车型、真实航速 */
 const FLEET_SPEC = [
-  { group: 'sedan', count: 20, models: ['sedan_white', 'sedan_silver', 'sedan_red', 'sedan_blue'], kmh: 30 },
-  { group: 'suv', count: 8, models: ['suv_black', 'suv_grey'], kmh: 30 },
-  { group: 'taxi', count: 6, models: ['taxi'], kmh: 30 },
-  { group: 'bus', count: 3, models: ['bus_city'], kmh: 25 },
-  { group: 'cart', count: 4, models: ['cart_sightseeing'], kmh: 15 },
+  // 18 辆：私家车四色随机 8、SUV 3、出租 3、公交 2、观光车 2。
+  // 全湖档（0.20 px/m）一辆私家车只有 0.9 px，原本 41 辆也只是噪点，
+  // 减量后每个分档里同屏车辆数更接近真实路况，动态层也更轻。
+  { group: 'sedan', count: 8, models: ['sedan_white', 'sedan_silver', 'sedan_red', 'sedan_blue'], kmh: 30 },
+  { group: 'suv', count: 3, models: ['suv_black', 'suv_grey'], kmh: 30 },
+  { group: 'taxi', count: 3, models: ['taxi'], kmh: 30 },
+  { group: 'bus', count: 2, models: ['bus_city'], kmh: 25 },
+  { group: 'cart', count: 2, models: ['cart_sightseeing'], kmh: 15 },
 ];
 
 const CRUISE_KMH = Object.fromEntries(FLEET_SPEC.map((s) => [s.group, s.kmh]));
@@ -80,6 +83,7 @@ export async function loadCars() {
       headings[d] = {
         deg: d,
         id,
+        base: BASE,
         file: h.file,
         vb: [Number(h.viewBox[0]), Number(h.viewBox[1])],
         ax: Number(h.anchor[0]), ay: Number(h.anchor[1]),
@@ -624,6 +628,11 @@ export function createCarFleet(carAssets, scene, opts = {}) {
     },
     setPaused(p) { this.paused = !!p; },
 
+    /**
+     * 车辆不做视口裁剪：跟车和路口入口净空必须看到整条车道上的车，
+     * 拆开会出现穿模。18 辆车的模拟只有几百次比较，代价远小于一次重绘；
+     * 省下来的是绘制——canvas 运动层只画视口内的车。
+     */
     update(dt) {
       if (this.paused) return;
       this.time += dt;
@@ -640,22 +649,26 @@ export function createCarFleet(carAssets, scene, opts = {}) {
           return;
         }
 
-        // 2) 跟车：同一车道上，前车太近就减速，绝不超车
+        // 2) 跟车：同一车道上，前车太近就减速，绝不超车。
+        //    制动距离随速度平方增长：×10 演示时车速 69 m/s，只看「1.8 倍车距」
+        //    会直接追尾（实测净距 -8.4 m）。所以触发距离里加上 brake。
         const list = groups.get(car.lane.id) || [];
         const idx = list.indexOf(car);
         const lead = idx >= 0 ? list[idx + 1] : null;
+        const accel = 5 * car.speedMult;
         let target = car.cruise;
+        let need = 0;
         if (lead) {
           const gap = lead.s - car.s;
-          const need = (car.len + lead.len) / 2 + FOLLOW_GAP;
-          if (gap < need * 1.8) {
-            const ratio = clamp((gap - need * 0.6) / (need * 1.2), 0, 1);
+          need = (car.len + lead.len) / 2 + FOLLOW_GAP;
+          const brake = (car.speed * car.speed) / (2 * accel) * 1.25;
+          if (gap < need * 1.8 + brake) {
+            const ratio = clamp((gap - need * 0.6) / (need * 1.2 + brake), 0, 1);
             target = Math.min(target, car.cruise * ratio);
-            if (gap < need) target = 0;
+            if (gap < need + brake) target = 0;
           }
         }
 
-        const accel = 5 * car.speedMult;
         if (car.speed < target) car.speed = Math.min(target, car.speed + accel * dt);
         else car.speed = Math.max(target, car.speed - accel * 2 * dt);
 
@@ -677,6 +690,14 @@ export function createCarFleet(carAssets, scene, opts = {}) {
               move = 0;
               break;
             }
+            // 路口汇入净空：目标车道入口 follow 距离内还有车就停在车道末端等，
+            // 否则两车会在路口叠成一团（初测最近 -11.8 m）。
+            if (!this._entryClear(car, next)) {
+              car.s = car.lane.len;
+              car.speed = 0;
+              move = 0;
+              break;
+            }
             car.lane = next;
             car.s = 0;
             if (car.route) {
@@ -686,6 +707,13 @@ export function createCarFleet(carAssets, scene, opts = {}) {
             car.lastStop = -1;
           }
         }
+        // 硬约束：同一车道（没在循环里换道）就绝不越过前车车尾。
+        // 上一帧的取整/大 dt 可能留下一点重叠，这里顺手把它压回合法间距。
+        if (lead && car.lane === lead.lane && car.s > lead.s - need) {
+          car.s = Math.max(0, lead.s - need);
+          car.speed = Math.min(car.speed, lead.speed);
+        }
+
         if (car.route && car.speed > 0) this._maybeStop(car);
 
         // 4) 位置 / 航向 / 贴图
@@ -710,6 +738,12 @@ export function createCarFleet(carAssets, scene, opts = {}) {
       return next;
     },
 
+    /** 入口净空：目标车道从入口起 need 米内不能有车，避免汇入时重叠 */
+    _entryClear(car, next) {
+      const need = car.len + FOLLOW_GAP + 2;
+      return cars.every((o) => o === car || o.lane !== next || o.s >= need);
+    },
+
     _maybeStop(car) {
       const stops = car.stops || [];
       for (let i = 0; i < stops.length; i += 1) {
@@ -728,15 +762,36 @@ export function createCarFleet(carAssets, scene, opts = {}) {
       }
     },
 
+    /**
+     * 掉头/断头路重投：不能直接丢在随机位置——实测会正好砸在停站公交身上
+     * （净距 -8.4 m）。这里按「同车道前后 len/2 + 跟车间距」检查空位。
+     */
     _respawn(car) {
       const roadsOnly = this.lanes.filter((l) => !l.link && l.len > 30);
-      const lane = roadsOnly[Math.floor(this.rng() * roadsOnly.length) % roadsOnly.length];
-      car.lane = lane;
-      car.s = lane.len * (0.05 + this.rng() * 0.9);
-      car.route = null;
-      car.routeIdx = 0;
-      car.heading = laneStartHeading(lane);
-      car.speed = car.cruise * 0.6;
+      const room = (lane, s) => cars.every((o) => o === car || o.lane !== lane
+        || Math.abs(o.s - s) >= (o.len + car.len) / 2 + FOLLOW_GAP + 2);
+      const place = (lane, s) => {
+        car.lane = lane;
+        car.s = s;
+        car.route = null;
+        car.routeIdx = 0;
+        car.heading = laneStartHeading(lane);
+        car.speed = car.cruise * 0.6;
+      };
+      for (let attempt = 0; attempt < 60; attempt += 1) {
+        const lane = roadsOnly[Math.floor(this.rng() * roadsOnly.length) % roadsOnly.length];
+        const s = lane.len * (0.05 + this.rng() * 0.9);
+        if (!room(lane, s)) continue;
+        place(lane, s);
+        return;
+      }
+      // 兜底：从车道入口往里找第一个能放下的位置，车道全满就贴在入口
+      for (const lane of roadsOnly) {
+        for (let s = lane.len * 0.05; s < lane.len * 0.95; s += (car.len + FOLLOW_GAP) * 1.5) {
+          if (room(lane, s)) { place(lane, s); return; }
+        }
+      }
+      place(roadsOnly[0], roadsOnly[0].len * 0.05);
     },
 
     report() {

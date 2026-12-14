@@ -6,17 +6,31 @@
  * 素材策略（A/B/C/D）、骨架对照、统计面板都收进 ?dev=1 的调试面板，
  * 截图默认不出现——这一版是要拿去给读者看的。
  */
-import { VIEWS, MODES, SCALE_TICKS, PLACES, BOATS, CARS } from './config.js';
+import { VIEWS, MODES, SCALE_TICKS, PLACES, BOATS, CARS, MOTION } from './config.js';
 import { MiniCamera } from './camera.js';
 import { MiniRenderer } from './renderer.js';
 import { setSceneOverrides } from './scene.js';
 import { loadXihuAssets, TREE_UNIT_M } from './assets-v1.js';
 import { loadBoats, createBoatFleet } from './boats.js';
 import { loadCars, createCarFleet } from './cars.js';
+import { loadPeople, createPeopleFleet } from './people.js';
+import { PEOPLE_POSITIONS } from './people-positions.js';
+import { MotionLayer } from './motion-layer.js';
 
 const svg = document.getElementById('labMap');
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
+
+/*
+ * 运动层：船 / 车 / 人 / 鸟全部画在这张 canvas 上。
+ * 它覆盖整个视口、压在 SVG 上面（HUD 的 z-index 更高）、不接收指针事件。
+ * 绘制矩阵每帧从 svg.getScreenCTM() 取，所以图层缓存的平移/缩放动画、
+ * 滚轮预览都被精确镜像，不需要再维护第二套相机状态。
+ */
+const motionCanvas = document.createElement('canvas');
+motionCanvas.id = 'labMotion';
+app.appendChild(motionCanvas);
+const motion = new MotionLayer(motionCanvas);
 
 /*
  * 与 lab.css 里 #labMap 的四边冗余一致。这 500 px 不只是「防露底」，
@@ -61,6 +75,15 @@ const renderer = new MiniRenderer(svg, camera, {
   showSkeleton: ['1', 'true'].includes(params.get('skeleton')),
   manifest,
 });
+
+// ---- 运动层接线 ----
+renderer.attachMotion(motion);
+renderer.screenCTM = () => svg.getScreenCTM();
+function sizeMotion() {
+  const r = app.getBoundingClientRect();
+  motion.resize(r.width || innerWidth, r.height || innerHeight, window.devicePixelRatio || 1);
+}
+sizeMotion();
 
 // ------------------------------------------------------------------
 // 缩放尺：0.20 → 5.00 px/m 对数均分七档，轨道上还有一个跟手的指针
@@ -243,7 +266,7 @@ const boatsReady = loadBoats()
     return null;
   });
 
-// ---- 车辆：72 张 8 向车图 + 41 辆车的路网行驶 ----
+// ---- 车辆：72 张 8 向车图 + 18 辆车的路网行驶 ----
 const carsReady = loadCars()
   .then((carAssets) => {
     const fleet = createCarFleet(carAssets, renderer.scene, {
@@ -259,16 +282,42 @@ const carsReady = loadCars()
     return null;
   });
 
-// 船和车共用一条动画节拍；静态物只在相机变化时重排，动态物按缩放决定刷新率。
+// ---- 人物 / 白鹭：90 张 16 px/m 贴图 + 步道行人、骑行、飞鸟、定点场景 ----
+const peopleReady = loadPeople()
+  .then((peopleAssets) => {
+    const fleet = createPeopleFleet(peopleAssets, renderer.scene, PEOPLE_POSITIONS, {
+      seed: 20261214,
+    });
+    renderer.setPeopleFleet(fleet);
+    updateStats();
+    return fleet;
+  })
+  .catch((err) => {
+    console.warn('[people] 人物包加载失败：', err);
+    updateStats();
+    return null;
+  });
+
+// 船/车/人共用一条动画节拍；静态物只在相机变化时重排，动态物全部走 canvas。
 let lastBoatAt = performance.now();
 function boatLoop(now) {
   const dt = Math.min(0.05, Math.max(0, (now - lastBoatAt) / 1000));
   lastBoatAt = now;
-  // 手势/动画/图层缓存期间整张 SVG 是合成层纹理，不要中途 render 改 viewBox
-  renderer.tickDynamic(dt, !animBase && !wheelPreview && !drag && !renderer.viewBoxFreeze);
+  // 画不画由隐藏状态决定：图层缓存/拖拽/飞行时 canvas 也跟着 getScreenCTM 走，
+  // 反而比 SVG 冻结更顺。标签页不可见时 rAF 本来就会停，这里再兜一层。
+  renderer.tickDynamic(dt, !document.hidden);
   requestAnimationFrame(boatLoop);
 }
 requestAnimationFrame(boatLoop);
+
+// 标签页不可见：暂停模拟，回来时重置节拍，避免一次补上几十秒位移
+document.addEventListener('visibilitychange', () => {
+  const hidden = document.hidden;
+  renderer.boatFleet?.setPaused(hidden);
+  renderer.carFleet?.setPaused(hidden);
+  renderer.peopleFleet?.setPaused(hidden);
+  if (!hidden) lastBoatAt = performance.now();
+});
 
 // ---- 调试面板：?dev=1 打开，或按 h 临时开关 ----
 const devParam = (params.get('dev') || params.get('hud') || '').toLowerCase();
@@ -432,7 +481,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-window.addEventListener('resize', () => { const n = size(); camera.resize(n.w, n.h); });
+window.addEventListener('resize', () => { const n = size(); camera.resize(n.w, n.h); sizeMotion(); });
 
 // ---- 统计 ----
 const statsEl = document.getElementById('labStats');
@@ -472,11 +521,22 @@ function updateStats() {
       + ` · 车道 <b>${carFleet.lanes.length}</b> 条`
       + ` · 环线 <b>${carFleet.loop.length}</b> 段`
     : '车加载中…';
+  const peopleFleet = renderer.peopleFleet;
+  const peopleLine = peopleFleet
+    ? `人 <b>${renderer.stats.people}</b> 个 · 移动 <b>${peopleFleet.actors.filter((a) => a.moving).length}</b>`
+      + ` · 倍率 <b>×${peopleFleet.speedMult}</b>`
+    : '人物加载中…';
+  const mst = renderer.stats.motion;
+  const motionLine = mst
+    ? `canvas 绘制 <b>${mst.drawn}</b> · 位图 <b>${mst.bmp}</b> · 档 <b>${mst.band}×</b>`
+    : '运动层…';
   statsEl.innerHTML =
     `scale <b>${camera.scale.toFixed(3)}</b> px/m · FPS <b>${fps.toFixed(0)}</b><br>` +
     `模式 <b>${renderer.mode}</b> · 立体物可见 <b>${renderer.stats.actors}</b><br>` +
     `${boatLine}<br>` +
     `${carLine}<br>` +
+    `${peopleLine}<br>` +
+    `${motionLine}<br>` +
     `全湖树 <b>${s.treeCount}</b> · 灌木 <b>${s.shrubCount}</b> · 湖石 <b>${s.rockCount}</b><br>` +
     `岛 <b>${s.islandCount}</b> · 建筑/桥 <b>${s.buildingCount}</b> · 占位框 <b>${s.placeholderCount}</b><br>` +
     `道路 <b>${s.roadCount}</b> 条 · 总长 <b>${(s.roadLengthM / 1000).toFixed(1)}</b> km<br>` +
@@ -488,7 +548,7 @@ setInterval(updateStats, 600);
 
 // ---- 验收接口 ----
 window.__lab = {
-  camera, renderer, assetsReady, boatsReady, carsReady, places: PLACES, ticks: SCALE_TICKS,
+  camera, renderer, assetsReady, boatsReady, carsReady, motion, places: PLACES, ticks: SCALE_TICKS,
   goView: (i) => camera.goToView(i, true),
   goPlace,
   zoomTo: (s) => camera.zoomTo(s),
@@ -538,6 +598,41 @@ window.__lab = {
     camera.flyTo([c.x, c.y], scale);
     return { uid: c.uid, model: c.model, x: +c.x.toFixed(1), y: +c.y.toFixed(1), lane: c.lane.roadName };
   },
+  /** 人物验收：报告 / 调倍率 / 暂停 / 飞近某个（uid 或类型名）/ 运动层统计 */
+  peopleReady,
+  peopleReport: () => (renderer.peopleFleet ? renderer.peopleFleet.report() : null),
+  setPeopleSpeed: (m) => {
+    if (!renderer.peopleFleet) return null;
+    renderer.peopleFleet.setSpeedMult(m);
+    updateStats();
+    return renderer.peopleFleet.speedMult;
+  },
+  setPeoplePaused: (p) => {
+    if (!renderer.peopleFleet) return null;
+    renderer.peopleFleet.setPaused(p);
+    return renderer.peopleFleet.paused;
+  },
+  focusPerson: (uid, scale = 8) => {
+    const a = renderer.peopleFleet?.actors.find((x) => x.uid === uid)
+      || renderer.peopleFleet?.actors.find((x) => x.key === uid);
+    if (!a) return null;
+    camera.flyTo([a.x, a.y], scale);
+    return {
+      uid: a.uid, key: a.key, x: +a.x.toFixed(1), y: +a.y.toFixed(1),
+      heading: +(((a.heading % 360) + 360) % 360).toFixed(1),
+    };
+  },
+  motionReport: () => ({
+    canvas: { w: motionCanvas.width, h: motionCanvas.height, dpr: motion.dpr },
+    stats: { ...renderer.stats.motion },
+    bitmap: motion.cache.size,
+    loading: motion.loading.size,
+    lod: renderer.stats.motion ? undefined : undefined,
+    s: camera.scale,
+    lodThresholds: { ...MOTION.lod },
+    fadeMs: MOTION.fadeMs,
+    margin: MOTION.viewMargin,
+  }),
   snapshot: () => ({
     view: camera.view, scale: camera.scale, center: { ...camera.center },
     mode: renderer.mode, stats: { ...renderer.stats },
