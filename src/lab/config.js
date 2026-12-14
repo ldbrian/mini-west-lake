@@ -58,13 +58,13 @@ export const VIEWS = Object.freeze([
     hint: '苏堤六桥 · 一柳一桃 · OSM 断口',
   },
   {
-    // 街景近观：断桥东端。人物/白鹭只在 s ≥ 6 出现。
-    // 16 px/m 正好等于人物素材的原生分辨率（people.json draw_px_per_m=16）：
-    // 1.7 m 的人在这一档是 27 px 高、位图 1:1 不发虚；8 px/m 只有 14 px，
-    // 站远一点就退化成一个色点。同时这也是相机的最大缩放档。
+    // 近观：断桥东端。这是相机的最大缩放档（ZOOM_STOPS 由 VIEWS 派生）。
+    // 原档 16 是人物素材的原生 1:1（1.7 m 的人 27 px），但连堤岸、桥面一起
+    // 放大到 16 倍后整幅画面只剩几米宽的景，读不出「在哪」；8 是近观的上限：
+    // 人靠 PEOPLE.sizeBoost 补到 20 px，堤、桥、岸边仍在一个可辨的构图里。
     // 取景中心压在断桥东端的旅行团/拍照游客之间：原本 [240,-1700] 会让
     // 站在 y=-1735 的旅行团贴到画面上边缘、被裁掉半个身子。
-    id: 'closeup', name: '街景', scale: 16, center: [250, -1732],
+    id: 'closeup', name: '近观', scale: 8, center: [250, -1732],
     hint: '断桥东端 · 游人 · 白鹭',
   },
 ]);
@@ -470,7 +470,9 @@ export const MOTION = Object.freeze({
     large: 0.18, medium: 1.5, small: 1.5,
     bus: 1.5, cart: 1.5,
     sedan: 2.5, suv: 2.5, taxi: 2.5,
-    people: 6, egret: 6,
+    // 人物门槛跟最大档一起下移：最大档从 16 收到 8 后，6 会让人只在
+    // 「差一步就到顶」的窄区间里出现；5 让断桥档（5）起就能看见人。
+    people: 5, egret: 5,
   }),
   fadeMs: 300,
   viewMargin: 0.10,
@@ -482,13 +484,17 @@ export const MOTION = Object.freeze({
 /**
  * 人物 / 小动物参数
  * ------------------------------------------------------------------
- * 素材 16 px/m，缩放 = 世界 px/m ÷ 16；每人每素材 2 帧，按 people.json 的
- * fps 循环；8 向贴图取最近一张、不旋转。锚点逐图读，脚底中心贴地。
+ * 素材 16 px/m，缩放 = 世界 px/m ÷ 16 × sizeBoost；每人每素材 2 帧，按
+ * people.json 的 fps 循环；8 向贴图取最近一张、不旋转。锚点逐图读，脚底中心贴地。
+ * sizeBoost：素材是按真人 1.7 m 画的，在 8 px/m 的近观档只有 13.6 px 高，
+ * 手指大小。乘 1.5 补到 20 px（约等于 12 px/m 的观感），既看得清步态，
+ * 又不会显得比堤宽、桥栏高。要更大在这里调，改完不影响车船。
  * speedMult 与船车共用演示倍率：4 km/h 走路在 0.34 px/m 只有 0.4 px/s，
  * 不乘倍率几乎看不出在动。
  */
 export const PEOPLE = Object.freeze({
   speedMult: BOATS.speedMult,
+  sizeBoost: 1.5,
   walkers: 12,
   cyclists: 4,
   egrets: 3,

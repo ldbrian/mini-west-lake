@@ -18,7 +18,7 @@
  * 坐标：canvas 覆盖整个视口，绘制矩阵由 svg.getScreenCTM() 逐帧传入，
  * 因此图层缓存期间的 CSS 平移/缩放动画也被精确镜像，不需要两套相机状态。
  */
-import { BOATS, CARS, MOTION } from './config.js';
+import { BOATS, CARS, MOTION, PEOPLE } from './config.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -187,7 +187,11 @@ export class MotionLayer {
       const type = o.type;
       if (!type) return;
       const pxPerM = type.pxPerM || 8;
-      const boost = kind === 'boat' ? boostBoat : kind === 'car' ? boostCar : 1;
+      // 人物/鸟按 PEOPLE.sizeBoost 常量放大（跟车船的动态 boost 不同：
+      // 人不能随缩放忽大忽小，否则走近走远会看出比例跳变）。
+      const boost = kind === 'boat' ? boostBoat
+        : kind === 'car' ? boostCar
+          : PEOPLE.sizeBoost;
       const lod = kind === 'person' ? MOTION.lod.people : (MOTION.lod[o.key] ?? 0);
       const inBox = o.x >= w0 - mx && o.x <= w1 + mx && o.y >= h0 - my && o.y <= h1 + my;
       const target = inBox && s >= lod ? 1 : 0;
